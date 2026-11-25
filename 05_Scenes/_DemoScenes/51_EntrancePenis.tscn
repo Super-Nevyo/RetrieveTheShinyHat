@@ -148,6 +148,10 @@ visible = true
 position = Vector2(828, 744)
 scale = Vector2(16.68, 25.359997)
 
+[node name="Surface" parent="EnvTiles/AcidTiles" index="2" unique_id=368556039]
+position = Vector2(792, 480)
+gizmo_extents = 91.1
+
 [node name="Area2D2" type="Area2D" parent="EnvTiles/AcidTiles" unique_id=67198190 node_paths=PackedStringArray("surface")]
 position = Vector2(1356.0001, 744)
 scale = Vector2(16.68, 25.119997)
@@ -181,10 +185,6 @@ surface = NodePath("../Surface")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnvTiles/AcidTiles/Area2D4" unique_id=769846376]
 shape = SubResource("RectangleShape2D_qsmb2")
 
-[node name="Surface" parent="EnvTiles/AcidTiles" index="5" unique_id=368556039]
-position = Vector2(792, 480)
-gizmo_extents = 91.1
-
 [node name="RisingAcid" parent="." unique_id=364923058 instance=ExtResource("10_tp210")]
 
 [node name="Box" parent="." unique_id=1254739137 instance=ExtResource("11_3l5jg")]
@@ -200,7 +200,6 @@ puzzle_id = "switch51_1"
 position = Vector2(1344, 144)
 attached_ids = Array[int]([511])
 activation_amount = Array[float]([1.0])
-puzzle_id = "plate51_1"
 
 [node name="Door" parent="." unique_id=425038002 instance=ExtResource("14_bogl8")]
 position = Vector2(648, 144)

@@ -217,7 +217,6 @@ signal_id = 41
 position = Vector2(624, 720)
 attached_ids = Array[int]([41])
 activation_amount = Array[float]([1.0])
-puzzle_id = "door_open_ne"
 
 [node name="Box" parent="." unique_id=1254739137 instance=ExtResource("14_rkxre")]
 position = Vector2(1672, 987)

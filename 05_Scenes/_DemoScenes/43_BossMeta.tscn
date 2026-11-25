@@ -557,10 +557,12 @@ scale = Vector2(2.5, 2.5)
 signal_id = 107
 
 [node name="Sprite2D" parent="Light13" index="0" unique_id=87334520]
+z_index = 2
 rotation = 3.1415927
 region_rect = Rect2(32, 0, 16, 16)
 
 [node name="Sprite2D2" parent="Light13" index="1" unique_id=401355035]
+z_index = 1
 rotation = 3.1415927
 region_rect = Rect2(32, 0, 16, 16)
 
@@ -570,10 +572,12 @@ scale = Vector2(2.5, 2.5)
 signal_id = 107
 
 [node name="Sprite2D" parent="Light14" index="0" unique_id=87334520]
+z_index = 2
 rotation = 3.1415927
 region_rect = Rect2(32, 0, 16, 16)
 
 [node name="Sprite2D2" parent="Light14" index="1" unique_id=401355035]
+z_index = 1
 rotation = 3.1415927
 region_rect = Rect2(32, 0, 16, 16)
 
