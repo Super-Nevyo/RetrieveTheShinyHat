@@ -11,25 +11,37 @@
 [ext_resource type="PackedScene" uid="uid://lrifvosj6wxe" path="res://02_Prefabs/Enemies/BaseEnemy.tscn" id="9_ulwqt"]
 [ext_resource type="Script" uid="uid://d3ebyys3svqk8" path="res://01_Scripts/Enemys/base_enemy.gd" id="11_i6lf4"]
 [ext_resource type="Script" uid="uid://bxw21dkarelou" path="res://01_Scripts/Enemys/enemy_state.gd" id="12_2agyp"]
+[ext_resource type="Script" uid="uid://bwwtmvsresxag" path="res://01_Scripts/Enemys/state_splitter.gd" id="13_idhrn"]
 [ext_resource type="Script" uid="uid://cf6fa6iwmmiyj" path="res://01_Scripts/Enemys/enemy_null_swap_state.gd" id="13_jrxfx"]
 [ext_resource type="Texture2D" uid="uid://b8prbgl2nr1gq" path="res://Sprites/icon.svg" id="13_osutn"]
 [ext_resource type="Script" uid="uid://cms4ksi8ats4m" path="res://01_Scripts/Enemys/enemy_state_machine.gd" id="14_a8017"]
 [ext_resource type="Script" uid="uid://bap710rumdjav" path="res://01_Scripts/Enemys/Speaking/speaking_state.gd" id="14_jrxfx"]
 [ext_resource type="Script" uid="uid://8grosl4ybnac" path="res://01_Scripts/Enemys/Speaking/box_state_change_state.gd" id="14_vs10p"]
+[ext_resource type="Script" uid="uid://bow7qifaxeqyp" path="res://01_Scripts/Enemys/Speaking/repuation_receiver.gd" id="15_15ne5"]
 [ext_resource type="Script" uid="uid://852xshj0j6qq" path="res://01_Scripts/Enemys/Speaking/considering_state.gd" id="15_a8017"]
 [ext_resource type="Script" uid="uid://caspebr44pwla" path="res://01_Scripts/Enemys/enemy_dasher_recovery.gd" id="16_lq2ka"]
 [ext_resource type="PackedScene" uid="uid://dbj83dtmk7hmb" path="res://02_Prefabs/ItemsPrefabs/Pickup.tscn" id="18_ej553"]
 [ext_resource type="Script" uid="uid://2lt3rsc7kc3e" path="res://01_Scripts/Inventory/translator.gd" id="19_fghuj"]
+[ext_resource type="Script" uid="uid://commallgrs0bu" path="res://01_Scripts/Puzzle/reputation_manager.gd" id="21_ag07k"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ulwqt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
 size = Vector2(1144, 20)
 
-[sub_resource type="Resource" id="Resource_4aysw"]
+[sub_resource type="Resource" id="Resource_u5ysi"]
 script = ExtResource("13_jrxfx")
 swap_to = 1
 metadata/_custom_type_script = "uid://cf6fa6iwmmiyj"
+
+[sub_resource type="Resource" id="Resource_idhrn"]
+script = ExtResource("15_15ne5")
+metadata/_custom_type_script = "uid://bow7qifaxeqyp"
+
+[sub_resource type="Resource" id="Resource_ag07k"]
+script = ExtResource("13_idhrn")
+states = Array[ExtResource("12_2agyp")]([SubResource("Resource_u5ysi"), SubResource("Resource_idhrn")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
 
 [sub_resource type="Resource" id="Resource_fghuj"]
 script = ExtResource("14_vs10p")
@@ -45,31 +57,31 @@ state_machine_current_reference = "currentstate"
 requires_translator = false
 metadata/_custom_type_script = "uid://bap710rumdjav"
 
-[sub_resource type="Resource" id="Resource_ag07k"]
+[sub_resource type="Resource" id="Resource_eehi8"]
 script = ExtResource("15_a8017")
 next_state_machine_state = 4
 state_machine_current_reference = "currentstate"
 strings_to_cycle_through = Array[String](["one", "2", "this is the third"])
 metadata/_custom_type_script = "uid://852xshj0j6qq"
 
-[sub_resource type="Resource" id="Resource_u5ysi"]
+[sub_resource type="Resource" id="Resource_de0w6"]
 script = ExtResource("16_lq2ka")
 metadata/_custom_type_script = "uid://caspebr44pwla"
 
 [sub_resource type="Resource" id="Resource_p2tw8"]
 script = ExtResource("14_a8017")
 States = Dictionary[int, ExtResource("12_2agyp")]({
-0: SubResource("Resource_4aysw"),
+0: SubResource("Resource_ag07k"),
 1: SubResource("Resource_fghuj"),
 2: SubResource("Resource_vs10p"),
-3: SubResource("Resource_ag07k"),
-4: SubResource("Resource_u5ysi")
+3: SubResource("Resource_eehi8"),
+4: SubResource("Resource_de0w6")
 })
 metadata/_custom_type_script = "uid://cms4ksi8ats4m"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qsmb2"]
 
-[sub_resource type="Resource" id="Resource_idhrn"]
+[sub_resource type="Resource" id="Resource_akpu8"]
 script = ExtResource("19_fghuj")
 tex = ExtResource("13_osutn")
 metadata/_custom_type_script = "uid://2lt3rsc7kc3e"
@@ -175,9 +187,12 @@ texture = ExtResource("13_osutn")
 
 [node name="Pickup" parent="." unique_id=483234207 instance=ExtResource("18_ej553")]
 position = Vector2(418, 499)
-itemInfo = SubResource("Resource_idhrn")
+itemInfo = SubResource("Resource_akpu8")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=482623110]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1231896899]
 shape = SubResource("RectangleShape2D_p2tw8")
+
+[node name="ReputationManager" type="Node2D" parent="." unique_id=130774894]
+script = ExtResource("21_ag07k")

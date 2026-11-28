@@ -18,7 +18,6 @@ func update(enemy : Enemy, info : Dictionary):
 		info[box_id].position.x = box_position.x if info[is_facing_right_id] else -box_position.x
 	if info[box_id].has_overlapping_bodies():
 		info[state_machine_current_reference] = state_machine_state
-	return
 
 func start(enemy : Enemy, info : Dictionary):
 	if !info.has(box_id):
