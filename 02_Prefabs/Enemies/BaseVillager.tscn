@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cwenufnd0iqr2"]
+
+[ext_resource type="Script" uid="uid://d3ebyys3svqk8" path="res://01_Scripts/Enemys/base_enemy.gd" id="1_dtum3"]
+[ext_resource type="Resource" uid="uid://drnwxs1paxt4a" path="res://01_Scripts/Enemys/base_enemy_state_machine.tres" id="2_vyagm"]
+[ext_resource type="Texture2D" uid="uid://bh8g5k1ybyody" path="res://03_Art/Environment/greenunique.png" id="3_dtum3"]
+[ext_resource type="Script" uid="uid://cqul4etn4bj1" path="res://01_Scripts/Hazards/hitbox.gd" id="4_nv5b6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sb72r"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_on237"]
+radius = 7.0
+height = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
+atlas = ExtResource("3_dtum3")
+region = Rect2(192, 816, 144, 144)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qsmb2"]
+radius = 13.0
+
+[node name="BaseEnemy" type="RigidBody2D" unique_id=1227542854]
+z_index = 10
+collision_layer = 17
+physics_material_override = SubResource("PhysicsMaterial_sb72r")
+angular_damp = 100.0
+script = ExtResource("1_dtum3")
+MyStateMachine = ExtResource("2_vyagm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1235798221]
+visible = false
+shape = SubResource("RectangleShape2D_qsmb2")
+disabled = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1939703076]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_on237")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=535578695]
+texture = SubResource("AtlasTexture_kw6nx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1624833587]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_nv5b6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1753779923]
+shape = SubResource("CircleShape2D_qsmb2")
