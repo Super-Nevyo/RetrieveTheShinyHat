@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://73bcf6tlasvr"]
+
+[ext_resource type="PackedScene" uid="uid://dbj83dtmk7hmb" path="res://02_Prefabs/ItemsPrefabs/Pickup.tscn" id="1_befgx"]
+[ext_resource type="Script" uid="uid://b8a0u6tm177qa" path="res://01_Scripts/Inventory/pickup_enemy.gd" id="2_dv7w6"]
+[ext_resource type="Resource" uid="uid://yc6fyaxbjhq5" path="res://Sprites/Acidproof.tres" id="2_gbhky"]
+[ext_resource type="Texture2D" uid="uid://d0kaqmiym3ns8" path="res://03_Art/Items/Empty.png" id="3_dv7w6"]
+
+[node name="Pickup" unique_id=483234207 instance=ExtResource("1_befgx")]
+script = ExtResource("2_dv7w6")
+itemInfo = ExtResource("2_gbhky")
+
+[node name="Sprite2D" parent="." index="1" unique_id=1059875453]
+texture = ExtResource("3_dv7w6")

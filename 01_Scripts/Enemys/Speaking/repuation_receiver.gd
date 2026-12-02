@@ -5,7 +5,7 @@ class_name RepReceiver
 
 func update(enemy : Enemy, info : Dictionary):
 	if !info.has(rep_ref):
-		info[rep_ref] = 0
+		info[rep_ref] = -2
 		enemy.get_parent().get_node("ReputationManager").rep_changed_to.connect(func(new:int): 
 			
 			print("rep receved")

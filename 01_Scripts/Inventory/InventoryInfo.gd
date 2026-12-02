@@ -10,6 +10,7 @@ func _init(player: PlayerController) -> void:
 func AddItem(item: Item, slot: int) -> void:
 	var dupe = 0
 	if Items[slot] != null:
+		PuzzleSignalTransmiter.item_swap.emit(item,Items[slot])
 		for i in Items:
 			if i == Items[slot]:
 				dupe += 1

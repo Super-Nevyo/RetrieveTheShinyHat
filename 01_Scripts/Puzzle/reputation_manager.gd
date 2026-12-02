@@ -15,5 +15,4 @@ func activate_puzzle(id: RoomPersistances.meta_puzzles, new:int) -> void:
 func set_puzzle(new:int) -> void:
 	super.set_puzzle(new)
 	await get_tree().create_timer(1).timeout
-	print("here")
 	rep_changed_to.emit(new)
