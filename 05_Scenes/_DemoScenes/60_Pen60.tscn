@@ -43,12 +43,6 @@ display_name = "To_61"
 transition_id = "60_exit_se"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
-[sub_resource type="Resource" id="Resource_46swt"]
-script = ExtResource("3_4hdun")
-display_name = "To_61"
-transition_id = "60_exit_e"
-metadata/_custom_type_script = "uid://uu6skijk5c6s"
-
 [sub_resource type="Resource" id="Resource_dutt5"]
 script = ExtResource("3_4hdun")
 display_name = "To_61"
@@ -121,7 +115,7 @@ metadata/_edit_vertical_guides_ = [780.0]
 
 [node name="MapMetadata" type="Node2D" parent="." unique_id=1099898414 node_paths=PackedStringArray("transitions")]
 script = ExtResource("1_qymwy")
-transitions = [NodePath("../RoomTransition_52"), NodePath("../RoomTransition_59WMid"), NodePath("../RoomTransition_59SW_Sperm"), NodePath("../RoomTransition_61SE"), NodePath("../RoomTransition_61EE"), NodePath("../RoomTransition_61_NWShort"), NodePath("../RoomTransition_61_NEShort"), NodePath("../RoomTransition_61EUp"), NodePath("../RoomTransition_61_SpermE")]
+transitions = [NodePath("../RoomTransition_52"), NodePath("../RoomTransition_59WMid"), NodePath("../RoomTransition_59SW_Sperm"), NodePath("../RoomTransition_61SE"), NodePath("../RoomTransition_61_NWShort"), NodePath("../RoomTransition_61_NEShort"), NodePath("../RoomTransition_61EUp"), NodePath("../RoomTransition_61_SpermE")]
 
 [node name="RoomTransition_52" parent="." unique_id=306758002 instance=ExtResource("2_4hdun")]
 position = Vector2(1104, 72)
@@ -157,13 +151,6 @@ transition_data = SubResource("Resource_ki76c")
 
 [node name="ArrivalPoint" parent="RoomTransition_61SE" index="1" unique_id=1345594044]
 position = Vector2(-72, 12)
-
-[node name="RoomTransition_61EE" parent="." unique_id=1331041998 instance=ExtResource("2_4hdun")]
-position = Vector2(1856, 528)
-transition_data = SubResource("Resource_46swt")
-
-[node name="ArrivalPoint" parent="RoomTransition_61EE" index="1" unique_id=1345594044]
-position = Vector2(-72, 24)
 
 [node name="RoomTransition_61EUp" parent="." unique_id=243913277 instance=ExtResource("2_4hdun")]
 position = Vector2(1856, 336)
@@ -922,7 +909,6 @@ data = SubResource("Resource_srojb")
 [editable path="RoomTransition_59WMid"]
 [editable path="RoomTransition_59SW_Sperm"]
 [editable path="RoomTransition_61SE"]
-[editable path="RoomTransition_61EE"]
 [editable path="RoomTransition_61EUp"]
 [editable path="RoomTransition_61_SpermE"]
 [editable path="RoomTransition_61_NWShort"]
