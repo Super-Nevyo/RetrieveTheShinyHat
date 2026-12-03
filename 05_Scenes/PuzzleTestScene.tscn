@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://b20b3jrbra5l4" path="res://01_Scripts/Enemys/Speaking/trade_item.gd" id="22_akpu8"]
 [ext_resource type="Resource" uid="uid://yc6fyaxbjhq5" path="res://Sprites/Acidproof.tres" id="26_akpu8"]
 [ext_resource type="Texture2D" uid="uid://d1u4gfybi1o3l" path="res://03_Art/Items/AcidProofCarapace.png" id="27_pntij"]
+[ext_resource type="Script" uid="uid://dv4cap0xvios0" path="res://01_Scripts/Enemys/guard_nav_agent.gd" id="28_pntij"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ulwqt"]
 
@@ -237,5 +238,9 @@ itemInfo = ExtResource("26_akpu8")
 texture = ExtResource("27_pntij")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=570233519]
+debug_enabled = true
+script = ExtResource("28_pntij")
+
+[node name="Timer" type="Timer" parent="NavigationAgent2D" unique_id=1261744792]
 
 [editable path="Pickup2"]

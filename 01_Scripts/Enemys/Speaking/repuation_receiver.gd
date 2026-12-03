@@ -13,7 +13,7 @@ func update(enemy : Enemy, info : Dictionary):
 
 func start(enemy : Enemy, info : Dictionary):
 	if !info.has(rep_ref):
-		enemy.get_parent().get_node("ReputationManager").rep_changed_to.connect(func(new:int): 
+		enemy.get_node("../ReputationManager").rep_changed_to.connect(func(new:int): 
 			print("rep receved")
 			info[rep_ref] = new)
 
