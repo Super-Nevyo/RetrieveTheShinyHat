@@ -62,18 +62,19 @@ size = Vector2(500, 300)
 
 [sub_resource type="Resource" id="Resource_i2jt8"]
 script = ExtResource("9_tgpbf")
-slots = Array[bool]([true, false, false])
+move_speed = 96.0
+slots = Array[bool]([false, false, false, true])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_raskk"]
 script = ExtResource("9_tgpbf")
-move_speed = 192.0
-slots = Array[bool]([false, true, false, false, true, false])
+slots = Array[bool]([false, true, true, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_66p3u"]
 script = ExtResource("9_tgpbf")
-slots = Array[bool]([true, false, false])
+move_speed = 96.0
+slots = Array[bool]([false, true, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fnuxw"]
