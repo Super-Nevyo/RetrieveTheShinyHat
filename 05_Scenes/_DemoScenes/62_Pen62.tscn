@@ -297,24 +297,28 @@ tile_map_data = PackedByteArray("AAAHAA8ABQAEABIAAAAHABAABQAEABMAAAAHABEABQAEABI
 
 [node name="CollisionShape2D" parent="EnvTiles/BlueWater/Area2D" parent_id_path=PackedInt32Array(1959433390, 1010538046) index="0" unique_id=2003433593]
 position = Vector2(1103.0001, 787)
-scale = Vector2(1.6000068, 0.7233271)
+scale = Vector2(2.8262756, 0.38532308)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="EnvTiles/BlueWater/Area2D" parent_id_path=PackedInt32Array(1959433390, 1010538046) index="1" unique_id=1642578628]
+visible = false
 position = Vector2(1473, 912)
 scale = Vector2(0.8, 0.5999988)
 shape = SubResource("RectangleShape2D_qsmb2")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="EnvTiles/BlueWater/Area2D" parent_id_path=PackedInt32Array(1959433390, 1010538046) index="2" unique_id=566582987]
+visible = false
 position = Vector2(720, 507)
 scale = Vector2(0.23999757, 1.1599987)
 shape = SubResource("RectangleShape2D_qsmb2")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="EnvTiles/BlueWater/Area2D" parent_id_path=PackedInt32Array(1959433390, 1010538046) index="3" unique_id=32042253]
+visible = false
 position = Vector2(1416.0001, 504)
 scale = Vector2(0.19998536, 1.1599987)
 shape = SubResource("RectangleShape2D_qsmb2")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="EnvTiles/BlueWater/Area2D" parent_id_path=PackedInt32Array(1959433390, 1010538046) index="4" unique_id=765388542]
+visible = false
 position = Vector2(1079, 391)
 scale = Vector2(1.0399878, 0.35999623)
 shape = SubResource("RectangleShape2D_qsmb2")

@@ -343,11 +343,11 @@ rotation = 3.1415927
 
 [node name="Spikes7" parent="." unique_id=1913134207 instance=ExtResource("16_ihelp")]
 z_index = 0
-position = Vector2(480, 1008)
+position = Vector2(586, 1008)
 
 [node name="Spikes8" parent="." unique_id=317151393 instance=ExtResource("16_ihelp")]
 z_index = 0
-position = Vector2(480, 864)
+position = Vector2(586, 864)
 rotation = 3.1415927
 
 [node name="Spikes4" parent="." unique_id=2125597497 instance=ExtResource("16_ihelp")]
