@@ -11,61 +11,115 @@
 [ext_resource type="PackedScene" uid="uid://lrifvosj6wxe" path="res://02_Prefabs/Enemies/BaseEnemy.tscn" id="9_ulwqt"]
 [ext_resource type="Script" uid="uid://d3ebyys3svqk8" path="res://01_Scripts/Enemys/base_enemy.gd" id="11_i6lf4"]
 [ext_resource type="Script" uid="uid://bxw21dkarelou" path="res://01_Scripts/Enemys/enemy_state.gd" id="12_2agyp"]
+[ext_resource type="Script" uid="uid://bwwtmvsresxag" path="res://01_Scripts/Enemys/state_splitter.gd" id="13_idhrn"]
 [ext_resource type="Script" uid="uid://cf6fa6iwmmiyj" path="res://01_Scripts/Enemys/enemy_null_swap_state.gd" id="13_jrxfx"]
 [ext_resource type="Texture2D" uid="uid://b8prbgl2nr1gq" path="res://Sprites/icon.svg" id="13_osutn"]
 [ext_resource type="Script" uid="uid://cms4ksi8ats4m" path="res://01_Scripts/Enemys/enemy_state_machine.gd" id="14_a8017"]
 [ext_resource type="Script" uid="uid://bap710rumdjav" path="res://01_Scripts/Enemys/Speaking/speaking_state.gd" id="14_jrxfx"]
+[ext_resource type="Script" uid="uid://8grosl4ybnac" path="res://01_Scripts/Enemys/Speaking/box_state_change_state.gd" id="14_vs10p"]
+[ext_resource type="Script" uid="uid://bow7qifaxeqyp" path="res://01_Scripts/Enemys/Speaking/repuation_receiver.gd" id="15_15ne5"]
 [ext_resource type="Script" uid="uid://852xshj0j6qq" path="res://01_Scripts/Enemys/Speaking/considering_state.gd" id="15_a8017"]
 [ext_resource type="Script" uid="uid://caspebr44pwla" path="res://01_Scripts/Enemys/enemy_dasher_recovery.gd" id="16_lq2ka"]
 [ext_resource type="PackedScene" uid="uid://dbj83dtmk7hmb" path="res://02_Prefabs/ItemsPrefabs/Pickup.tscn" id="18_ej553"]
 [ext_resource type="Script" uid="uid://2lt3rsc7kc3e" path="res://01_Scripts/Inventory/translator.gd" id="19_fghuj"]
+[ext_resource type="Script" uid="uid://cpxtnwsdmitns" path="res://01_Scripts/Enemys/enemy_compare_change_state.gd" id="20_15ne5"]
+[ext_resource type="Script" uid="uid://commallgrs0bu" path="res://01_Scripts/Puzzle/reputation_manager.gd" id="21_ag07k"]
+[ext_resource type="Script" uid="uid://b20b3jrbra5l4" path="res://01_Scripts/Enemys/Speaking/trade_item.gd" id="22_akpu8"]
+[ext_resource type="Resource" uid="uid://yc6fyaxbjhq5" path="res://Sprites/Acidproof.tres" id="26_akpu8"]
+[ext_resource type="Texture2D" uid="uid://d1u4gfybi1o3l" path="res://03_Art/Items/AcidProofCarapace.png" id="27_pntij"]
+[ext_resource type="Script" uid="uid://dv4cap0xvios0" path="res://01_Scripts/Enemys/guard_nav_agent.gd" id="28_pntij"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ulwqt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
 size = Vector2(1144, 20)
 
-[sub_resource type="Resource" id="Resource_4aysw"]
+[sub_resource type="Resource" id="Resource_15ne5"]
 script = ExtResource("13_jrxfx")
-swap_to = 1
+swap_to = 6
 metadata/_custom_type_script = "uid://cf6fa6iwmmiyj"
 
-[sub_resource type="Resource" id="Resource_xqe2s"]
-script = ExtResource("14_jrxfx")
-speaking_frames = 200
+[sub_resource type="Resource" id="Resource_fghuj"]
+script = ExtResource("14_vs10p")
 state_machine_state = 2
+box_size = Vector2(300, 100)
+metadata/_custom_type_script = "uid://8grosl4ybnac"
+
+[sub_resource type="Resource" id="Resource_vs10p"]
+script = ExtResource("14_jrxfx")
+speaking_frames = 100
+state_machine_state = 3
 state_machine_current_reference = "currentstate"
-wiggle_amplitude = 0.05
-wiggle_period = 0.1
 metadata/_custom_type_script = "uid://bap710rumdjav"
 
-[sub_resource type="Resource" id="Resource_jrxfx"]
+[sub_resource type="Resource" id="Resource_eehi8"]
 script = ExtResource("15_a8017")
-next_state_machine_state = 3
+next_state_machine_state = 4
 state_machine_current_reference = "currentstate"
-strings_to_cycle_through = Array[String](["speaking1", "now speaking 2", "this is the third of 3 lines"])
+strings_to_cycle_through = Array[String](["one", "2", "this is the third"])
 metadata/_custom_type_script = "uid://852xshj0j6qq"
 
-[sub_resource type="Resource" id="Resource_a8017"]
+[sub_resource type="Resource" id="Resource_de0w6"]
 script = ExtResource("16_lq2ka")
 metadata/_custom_type_script = "uid://caspebr44pwla"
+
+[sub_resource type="Resource" id="Resource_pntij"]
+script = ExtResource("15_15ne5")
+metadata/_custom_type_script = "uid://bow7qifaxeqyp"
+
+[sub_resource type="Resource" id="Resource_akpu8"]
+script = ExtResource("20_15ne5")
+compare_to_ref = "currentreputation"
+compare = Dictionary[Variant, int]({
+true: 10,
+2: 7,
+6: 5
+})
+metadata/_custom_type_script = "uid://cpxtnwsdmitns"
+
+[sub_resource type="Resource" id="Resource_5lys2"]
+script = ExtResource("13_idhrn")
+states = Array[ExtResource("12_2agyp")]([SubResource("Resource_pntij"), SubResource("Resource_akpu8")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_nyn7l"]
+script = ExtResource("22_akpu8")
+item_cost = ExtResource("26_akpu8")
+success_state = 8
+fail_state = 1
+global_position = Vector2(600, 500)
+metadata/_custom_type_script = "uid://b20b3jrbra5l4"
+
+[sub_resource type="Resource" id="Resource_140b7"]
+script = ExtResource("14_jrxfx")
+default_text = "thank you for your translator"
+requires_translator = false
+wiggle_amplitude = 0.1
+wiggle_period = 0.2
+metadata/_custom_type_script = "uid://bap710rumdjav"
 
 [sub_resource type="Resource" id="Resource_p2tw8"]
 script = ExtResource("14_a8017")
 States = Dictionary[int, ExtResource("12_2agyp")]({
-0: SubResource("Resource_4aysw"),
-1: SubResource("Resource_xqe2s"),
-2: SubResource("Resource_jrxfx"),
-3: SubResource("Resource_a8017")
+0: SubResource("Resource_15ne5"),
+1: SubResource("Resource_fghuj"),
+2: SubResource("Resource_vs10p"),
+3: SubResource("Resource_eehi8"),
+4: SubResource("Resource_de0w6"),
+6: SubResource("Resource_5lys2"),
+7: SubResource("Resource_nyn7l"),
+8: SubResource("Resource_140b7")
 })
 metadata/_custom_type_script = "uid://cms4ksi8ats4m"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qsmb2"]
 
-[sub_resource type="Resource" id="Resource_fghuj"]
+[sub_resource type="Resource" id="Resource_e58cp"]
 script = ExtResource("19_fghuj")
 tex = ExtResource("13_osutn")
 metadata/_custom_type_script = "uid://2lt3rsc7kc3e"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2tw8"]
 
 [node name="PuzzleTestScene" type="Node2D" unique_id=1037801544]
 
@@ -166,4 +220,27 @@ texture = ExtResource("13_osutn")
 
 [node name="Pickup" parent="." unique_id=483234207 instance=ExtResource("18_ej553")]
 position = Vector2(418, 499)
-itemInfo = SubResource("Resource_fghuj")
+itemInfo = SubResource("Resource_e58cp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=482623110]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1231896899]
+shape = SubResource("RectangleShape2D_p2tw8")
+
+[node name="ReputationManager" type="Node2D" parent="." unique_id=130774894]
+script = ExtResource("21_ag07k")
+
+[node name="Pickup2" parent="." unique_id=1398304280 instance=ExtResource("18_ej553")]
+position = Vector2(350, 492)
+itemInfo = ExtResource("26_akpu8")
+
+[node name="Sprite2D" parent="Pickup2" index="1" unique_id=1059875453]
+texture = ExtResource("27_pntij")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=570233519]
+debug_enabled = true
+script = ExtResource("28_pntij")
+
+[node name="Timer" type="Timer" parent="NavigationAgent2D" unique_id=1261744792]
+
+[editable path="Pickup2"]

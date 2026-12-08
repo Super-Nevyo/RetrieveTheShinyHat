@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="10_c3k3y"]
 [ext_resource type="PackedScene" uid="uid://di2ow0eotx1by" path="res://02_Prefabs/Enemies/SpermLane.tscn" id="11_lm2vx"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="11_wsi8y"]
+[ext_resource type="Script" uid="uid://bwmrfl6xm6j47" path="res://01_Scripts/Enemys/lane_pattern.gd" id="14_wsi8y"]
 
 [sub_resource type="Resource" id="Resource_j8msg"]
 script = ExtResource("3_0fsr7")
@@ -56,6 +57,29 @@ script = ExtResource("3_0fsr7")
 display_name = "To_63"
 transition_id = "63_exit_e"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
+
+[sub_resource type="Resource" id="Resource_5epox"]
+script = ExtResource("14_wsi8y")
+move_speed = 96.0
+slots = Array[bool]([true, false, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_oj310"]
+script = ExtResource("14_wsi8y")
+enabled = false
+move_speed = 96.0
+slots = Array[bool]([true, true, false, false, true, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_57bfk"]
+script = ExtResource("14_wsi8y")
+enabled = false
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_4kyf8"]
+script = ExtResource("14_wsi8y")
+slots = Array[bool]([false, false, true])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [node name="NewRoom" type="Node2D" unique_id=1910544872]
 metadata/_edit_horizontal_guides_ = [449.0]
@@ -263,6 +287,7 @@ puzzle_id = "valve_ne"
 
 [node name="sperm_lane" parent="." unique_id=1586465063 instance=ExtResource("11_lm2vx")]
 position = Vector2(1104, 888)
+rows = Array[ExtResource("14_wsi8y")]([SubResource("Resource_5epox"), SubResource("Resource_oj310"), SubResource("Resource_57bfk"), SubResource("Resource_4kyf8")])
 
 [node name="CollisionShape2D" parent="sperm_lane/Area2D" parent_id_path=PackedInt32Array(1586465063, 2093319916) index="0" unique_id=930390904]
 scale = Vector2(0.9600025, 0.32000244)

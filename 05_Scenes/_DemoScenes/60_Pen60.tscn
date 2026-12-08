@@ -43,12 +43,6 @@ display_name = "To_61"
 transition_id = "60_exit_se"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
-[sub_resource type="Resource" id="Resource_46swt"]
-script = ExtResource("3_4hdun")
-display_name = "To_61"
-transition_id = "60_exit_e"
-metadata/_custom_type_script = "uid://uu6skijk5c6s"
-
 [sub_resource type="Resource" id="Resource_dutt5"]
 script = ExtResource("3_4hdun")
 display_name = "To_61"
@@ -73,6 +67,30 @@ display_name = "To_61"
 transition_id = "60_exit_ne"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
+[sub_resource type="Resource" id="Resource_735ex"]
+script = ExtResource("10_7hvfa")
+move_speed = 48.0
+slots = Array[bool]([true, false, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_m1k0n"]
+script = ExtResource("10_7hvfa")
+enabled = false
+slots = Array[bool]([true, true, false, false, true, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_57bfk"]
+script = ExtResource("10_7hvfa")
+enabled = false
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_sivit"]
+script = ExtResource("10_7hvfa")
+enabled = false
+move_speed = 288.0
+slots = Array[bool]([false, false, true])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
 [sub_resource type="Resource" id="Resource_13frh"]
 script = ExtResource("10_7hvfa")
 enabled = false
@@ -91,12 +109,14 @@ metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_ojs2f"]
 script = ExtResource("10_7hvfa")
+enabled = false
 slots = Array[bool]([true, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_gyhqi"]
 script = ExtResource("10_7hvfa")
-slots = Array[bool]([true, true, false, false, true, false])
+move_speed = 96.0
+slots = Array[bool]([true, false, false, false, true, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_rf17o"]
@@ -121,7 +141,7 @@ metadata/_edit_vertical_guides_ = [780.0]
 
 [node name="MapMetadata" type="Node2D" parent="." unique_id=1099898414 node_paths=PackedStringArray("transitions")]
 script = ExtResource("1_qymwy")
-transitions = [NodePath("../RoomTransition_52"), NodePath("../RoomTransition_59WMid"), NodePath("../RoomTransition_59SW_Sperm"), NodePath("../RoomTransition_61SE"), NodePath("../RoomTransition_61EE"), NodePath("../RoomTransition_61_NWShort"), NodePath("../RoomTransition_61_NEShort"), NodePath("../RoomTransition_61EUp"), NodePath("../RoomTransition_61_SpermE")]
+transitions = [NodePath("../RoomTransition_52"), NodePath("../RoomTransition_59WMid"), NodePath("../RoomTransition_59SW_Sperm"), NodePath("../RoomTransition_61SE"), NodePath("../RoomTransition_61_NWShort"), NodePath("../RoomTransition_61_NEShort"), NodePath("../RoomTransition_61EUp"), NodePath("../RoomTransition_61_SpermE")]
 
 [node name="RoomTransition_52" parent="." unique_id=306758002 instance=ExtResource("2_4hdun")]
 position = Vector2(1104, 72)
@@ -157,13 +177,6 @@ transition_data = SubResource("Resource_ki76c")
 
 [node name="ArrivalPoint" parent="RoomTransition_61SE" index="1" unique_id=1345594044]
 position = Vector2(-72, 12)
-
-[node name="RoomTransition_61EE" parent="." unique_id=1331041998 instance=ExtResource("2_4hdun")]
-position = Vector2(1856, 528)
-transition_data = SubResource("Resource_46swt")
-
-[node name="ArrivalPoint" parent="RoomTransition_61EE" index="1" unique_id=1345594044]
-position = Vector2(-72, 24)
 
 [node name="RoomTransition_61EUp" parent="." unique_id=243913277 instance=ExtResource("2_4hdun")]
 position = Vector2(1856, 336)
@@ -895,6 +908,7 @@ scale = Vector2(0.24000004, 0.31999996)
 
 [node name="sperm_lane2" parent="." unique_id=1275291340 instance=ExtResource("9_havph")]
 position = Vector2(937, 432)
+rows = Array[ExtResource("10_7hvfa")]([SubResource("Resource_735ex"), SubResource("Resource_m1k0n"), SubResource("Resource_57bfk"), SubResource("Resource_sivit")])
 
 [node name="CollisionShape2D" parent="sperm_lane2/Area2D" parent_id_path=PackedInt32Array(1275291340, 2093319916) index="0" unique_id=930390904]
 scale = Vector2(0.40000004, 0.19999996)
@@ -922,7 +936,6 @@ data = SubResource("Resource_srojb")
 [editable path="RoomTransition_59WMid"]
 [editable path="RoomTransition_59SW_Sperm"]
 [editable path="RoomTransition_61SE"]
-[editable path="RoomTransition_61EE"]
 [editable path="RoomTransition_61EUp"]
 [editable path="RoomTransition_61_SpermE"]
 [editable path="RoomTransition_61_NWShort"]

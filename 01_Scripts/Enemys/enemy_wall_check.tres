@@ -7,5 +7,6 @@ script = ExtResource("1_tkykq")
 raycast_ID = "dashwall"
 raycast_start = Vector2(18, 0)
 raycast_end = Vector2(15, 0)
+mask = 17
 collide_with_areas = false
 metadata/_custom_type_script = "uid://bkdrjr6x8vg76"

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://00jrwa5c1llj"]
+
+[ext_resource type="Texture2D" uid="uid://b4xj07x2j4dvn" path="res://03_Art/Environment/greenchar.png" id="1_76v6e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
+atlas = ExtResource("1_76v6e")
+region = Rect2(48, 624, 240, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq1vo"]
+atlas = ExtResource("1_76v6e")
+region = Rect2(288, 624, 144, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irn2g"]
+atlas = ExtResource("1_76v6e")
+region = Rect2(48, 864, 96, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnpad"]
+atlas = ExtResource("1_76v6e")
+region = Rect2(144, 864, 96, 48)
+
+[node name="Throne" type="Node2D" unique_id=1165094115]
+z_index = 25
+scale = Vector2(1.5, 1.5)
+
+[node name="main" type="Sprite2D" parent="." unique_id=2003738710]
+texture = SubResource("AtlasTexture_kw6nx")
+
+[node name="FrontFlap" type="Sprite2D" parent="." unique_id=1820046477]
+position = Vector2(-40, 0)
+texture = SubResource("AtlasTexture_jq1vo")
+
+[node name="Eye" type="Sprite2D" parent="." unique_id=2144264459]
+position = Vector2(25, 72)
+texture = SubResource("AtlasTexture_irn2g")
+
+[node name="Pupil" type="Sprite2D" parent="." unique_id=1600474035]
+position = Vector2(25, 72)
+texture = SubResource("AtlasTexture_qnpad")

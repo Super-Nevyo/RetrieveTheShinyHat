@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dympusp6ekyj1"]
+
+[ext_resource type="Script" uid="uid://d3ebyys3svqk8" path="res://01_Scripts/Enemys/base_enemy.gd" id="1_6d212"]
+[ext_resource type="Script" uid="uid://bxw21dkarelou" path="res://01_Scripts/Enemys/enemy_state.gd" id="2_o8yga"]
+[ext_resource type="Script" uid="uid://cf6fa6iwmmiyj" path="res://01_Scripts/Enemys/enemy_null_swap_state.gd" id="3_yye3w"]
+[ext_resource type="Script" uid="uid://clvqpadtk1jh8" path="res://01_Scripts/Enemys/enemy_movement_stats.gd" id="4_7f2p0"]
+[ext_resource type="Script" uid="uid://cms4ksi8ats4m" path="res://01_Scripts/Enemys/enemy_state_machine.gd" id="4_ikjtw"]
+[ext_resource type="Texture2D" uid="uid://b4ipqu56c6jg6" path="res://03_Art/UI/Oxygenui.png" id="5_7f2p0"]
+[ext_resource type="Script" uid="uid://dn0be3af1hbvm" path="res://01_Scripts/Enemys/enemy_2d_chase_state.gd" id="5_x4vb1"]
+[ext_resource type="Script" uid="uid://bap710rumdjav" path="res://01_Scripts/Enemys/Speaking/speaking_state.gd" id="6_iuqst"]
+[ext_resource type="Script" uid="uid://bwwtmvsresxag" path="res://01_Scripts/Enemys/state_splitter.gd" id="7_iuqst"]
+[ext_resource type="Script" uid="uid://bow7qifaxeqyp" path="res://01_Scripts/Enemys/Speaking/repuation_receiver.gd" id="8_63ofk"]
+[ext_resource type="Script" uid="uid://cpxtnwsdmitns" path="res://01_Scripts/Enemys/enemy_compare_change_state.gd" id="9_dewvl"]
+
+[sub_resource type="Resource" id="Resource_4aysw"]
+script = ExtResource("3_yye3w")
+swap_to = 6
+metadata/_custom_type_script = "uid://cf6fa6iwmmiyj"
+
+[sub_resource type="Resource" id="Resource_63ofk"]
+script = ExtResource("4_7f2p0")
+metadata/_custom_type_script = "uid://clvqpadtk1jh8"
+
+[sub_resource type="Resource" id="Resource_x4vb1"]
+script = ExtResource("5_x4vb1")
+target_ref = null
+nav_agent_ref = null
+timer_ref = null
+distance_to_attack = null
+state_ref = null
+attack_state = null
+layer_to_remove = null
+movement_stats = SubResource("Resource_63ofk")
+min_timer_time = null
+timer_rate_of_change = null
+metadata/_custom_type_script = "uid://dn0be3af1hbvm"
+
+[sub_resource type="Resource" id="Resource_iuqst"]
+script = ExtResource("6_iuqst")
+speaking_frames = 100
+state_machine_state = 2
+state_machine_current_reference = "currentstate"
+default_text = "Attacking"
+requires_translator = false
+metadata/_custom_type_script = "uid://bap710rumdjav"
+
+[sub_resource type="Resource" id="Resource_whf0b"]
+script = ExtResource("8_63ofk")
+metadata/_custom_type_script = "uid://bow7qifaxeqyp"
+
+[sub_resource type="Resource" id="Resource_j7e1h"]
+script = ExtResource("9_dewvl")
+compare_to_ref = "currentreputation"
+compare = Dictionary[Variant, int]({
+2: 2
+})
+metadata/_custom_type_script = "uid://cpxtnwsdmitns"
+
+[sub_resource type="Resource" id="Resource_ppmpe"]
+script = ExtResource("7_iuqst")
+states = Array[ExtResource("2_o8yga")]([SubResource("Resource_whf0b"), SubResource("Resource_j7e1h")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_p2tw8"]
+script = ExtResource("4_ikjtw")
+States = Dictionary[int, ExtResource("2_o8yga")]({
+0: SubResource("Resource_4aysw"),
+2: SubResource("Resource_x4vb1"),
+3: SubResource("Resource_iuqst"),
+6: SubResource("Resource_ppmpe")
+})
+metadata/_custom_type_script = "uid://cms4ksi8ats4m"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qsmb2"]
+radius = 122.0041
+
+[node name="Guard" type="RigidBody2D" unique_id=97863653]
+collision_layer = 17
+gravity_scale = 0.0
+script = ExtResource("1_6d212")
+MyStateMachine = SubResource("Resource_p2tw8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863374901]
+scale = Vector2(0.2, 0.2)
+shape = SubResource("CircleShape2D_qsmb2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=794275355]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_7f2p0")
