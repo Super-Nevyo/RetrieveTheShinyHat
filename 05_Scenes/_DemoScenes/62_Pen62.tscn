@@ -690,7 +690,7 @@ move_speed = 1.0
 signal_id = 621
 
 [node name="Door10" parent="Doors" unique_id=1915074834 instance=ExtResource("9_g77nw")]
-position = Vector2(1856, 144)
+position = Vector2(1680, 144)
 DoorMovePosition = Vector2(0, -500)
 move_speed = 1.0
 signal_id = 624
