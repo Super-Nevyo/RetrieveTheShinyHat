@@ -58,13 +58,51 @@ display_name = "To_59"
 transition_id = "58_exit_se"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
+[sub_resource type="Resource" id="Resource_bf1i8"]
+script = ExtResource("9_hdjj0")
+move_speed = 96.0
+slots = Array[bool]([false, true, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_82nil"]
+script = ExtResource("9_hdjj0")
+enabled = false
+move_speed = 192.0
+slots = Array[bool]([false, true, false, false, true, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_p4qh3"]
+script = ExtResource("9_hdjj0")
+slots = Array[bool]([true, false, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_oxfpl"]
+script = ExtResource("9_hdjj0")
+slots = Array[bool]([true, false, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_6tthe"]
+script = ExtResource("9_hdjj0")
+enabled = false
+slots = Array[bool]([false, true, false, false, true, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_ixnv3"]
+script = ExtResource("9_hdjj0")
+enabled = false
+move_speed = 96.0
+slots = Array[bool]([true, true, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
 [sub_resource type="Resource" id="Resource_i2jt8"]
 script = ExtResource("9_hdjj0")
+move_speed = 96.0
 slots = Array[bool]([true, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_raskk"]
 script = ExtResource("9_hdjj0")
+enabled = false
 move_speed = 192.0
 slots = Array[bool]([false, true, false, false, true, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
@@ -208,7 +246,7 @@ scale = Vector2(0.5250044, 0.52000123)
 
 [node name="sperm_lane" parent="." unique_id=1586465063 instance=ExtResource("8_a1c5v")]
 position = Vector2(825, 220)
-rows = Array[ExtResource("9_hdjj0")]([SubResource("Resource_i2jt8"), SubResource("Resource_raskk"), SubResource("Resource_66p3u")])
+rows = Array[ExtResource("9_hdjj0")]([SubResource("Resource_bf1i8"), SubResource("Resource_82nil"), SubResource("Resource_p4qh3")])
 
 [node name="Area2D" parent="sperm_lane" index="0" unique_id=2093319916]
 position = Vector2(16, 64)
@@ -216,7 +254,7 @@ scale = Vector2(0.55999756, 0.27999943)
 
 [node name="sperm_lane3" parent="." unique_id=1586948721 instance=ExtResource("8_a1c5v")]
 position = Vector2(1080, 876)
-rows = Array[ExtResource("9_hdjj0")]([SubResource("Resource_i2jt8"), SubResource("Resource_raskk"), SubResource("Resource_66p3u")])
+rows = Array[ExtResource("9_hdjj0")]([SubResource("Resource_oxfpl"), SubResource("Resource_6tthe"), SubResource("Resource_ixnv3")])
 
 [node name="Area2D" parent="sperm_lane3" index="0" unique_id=2093319916]
 position = Vector2(16, 64)

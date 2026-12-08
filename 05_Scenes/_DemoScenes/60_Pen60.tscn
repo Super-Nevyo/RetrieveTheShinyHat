@@ -67,6 +67,30 @@ display_name = "To_61"
 transition_id = "60_exit_ne"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
+[sub_resource type="Resource" id="Resource_735ex"]
+script = ExtResource("10_7hvfa")
+move_speed = 48.0
+slots = Array[bool]([true, false, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_m1k0n"]
+script = ExtResource("10_7hvfa")
+enabled = false
+slots = Array[bool]([true, true, false, false, true, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_57bfk"]
+script = ExtResource("10_7hvfa")
+enabled = false
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_sivit"]
+script = ExtResource("10_7hvfa")
+enabled = false
+move_speed = 288.0
+slots = Array[bool]([false, false, true])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
 [sub_resource type="Resource" id="Resource_13frh"]
 script = ExtResource("10_7hvfa")
 enabled = false
@@ -85,12 +109,14 @@ metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_ojs2f"]
 script = ExtResource("10_7hvfa")
+enabled = false
 slots = Array[bool]([true, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_gyhqi"]
 script = ExtResource("10_7hvfa")
-slots = Array[bool]([true, true, false, false, true, false])
+move_speed = 96.0
+slots = Array[bool]([true, false, false, false, true, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_rf17o"]
@@ -882,6 +908,7 @@ scale = Vector2(0.24000004, 0.31999996)
 
 [node name="sperm_lane2" parent="." unique_id=1275291340 instance=ExtResource("9_havph")]
 position = Vector2(937, 432)
+rows = Array[ExtResource("10_7hvfa")]([SubResource("Resource_735ex"), SubResource("Resource_m1k0n"), SubResource("Resource_57bfk"), SubResource("Resource_sivit")])
 
 [node name="CollisionShape2D" parent="sperm_lane2/Area2D" parent_id_path=PackedInt32Array(1275291340, 2093319916) index="0" unique_id=930390904]
 scale = Vector2(0.40000004, 0.19999996)

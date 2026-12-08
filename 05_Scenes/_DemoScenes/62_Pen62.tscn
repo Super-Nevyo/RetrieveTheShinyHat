@@ -71,18 +71,22 @@ size = Vector2(952.0989, 300)
 
 [sub_resource type="Resource" id="Resource_ubbif"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_pmgyv"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_6phc3"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_gbi8a"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_1dw5p"]
@@ -126,15 +130,18 @@ _bundled = {
 [sub_resource type="Resource" id="Resource_v5vna"]
 script = ExtResource("15_ubbif")
 enabled = false
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_jsnss"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_axkr6"]
 script = ExtResource("15_ubbif")
 enabled = false
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="PackedScene" id="PackedScene_axkr6"]
@@ -184,18 +191,22 @@ _bundled = {
 
 [sub_resource type="Resource" id="Resource_4xnvn"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_p6v1q"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_o7tjt"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_a3cy3"]
 script = ExtResource("15_ubbif")
+move_speed = 96.0
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="PackedScene" id="PackedScene_oabcx"]

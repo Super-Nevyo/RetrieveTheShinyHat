@@ -43,34 +43,36 @@ metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
 [sub_resource type="Resource" id="Resource_i2jt8"]
 script = ExtResource("9_re8mh")
-slots = Array[bool]([true, false, false])
+move_speed = 98.0
+slots = Array[bool]([false, true, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_raskk"]
 script = ExtResource("9_re8mh")
+enabled = false
 move_speed = 192.0
 slots = Array[bool]([false, true, false, false, true, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_66p3u"]
 script = ExtResource("9_re8mh")
-slots = Array[bool]([true, false, false])
+slots = Array[bool]([false, false, true])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_e85x6"]
 script = ExtResource("9_re8mh")
-slots = Array[bool]([true, false, false])
+slots = Array[bool]([false, true, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_oacch"]
 script = ExtResource("9_re8mh")
-move_speed = 192.0
+move_speed = 96.0
 slots = Array[bool]([false, true, false, false, true, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="Resource" id="Resource_edgh0"]
 script = ExtResource("9_re8mh")
-slots = Array[bool]([true, false, false])
+slots = Array[bool]([true, false, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [node name="NewRoom" type="Node2D" unique_id=1910544872]

@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="12_ucuk5"]
 [ext_resource type="PackedScene" uid="uid://78o2q62vv8dq" path="res://02_Prefabs/PuzzlePrefabs/pipe_piece.tscn" id="13_5jyj5"]
 [ext_resource type="PackedScene" uid="uid://di2ow0eotx1by" path="res://02_Prefabs/Enemies/SpermLane.tscn" id="15_m3g6w"]
+[ext_resource type="Script" uid="uid://bwmrfl6xm6j47" path="res://01_Scripts/Enemys/lane_pattern.gd" id="17_68c3o"]
 [ext_resource type="PackedScene" uid="uid://bjxrdf1t11kav" path="res://02_Prefabs/Collectibles/CollectiblePickup.tscn" id="17_itjsm"]
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="18_k4ogj"]
 [ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="19_68c3o"]
@@ -64,6 +65,30 @@ metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
 size = Vector2(512.4995, 300)
+
+[sub_resource type="Resource" id="Resource_0nx2r"]
+script = ExtResource("17_68c3o")
+enabled = false
+move_speed = 48.0
+slots = Array[bool]([true, false, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_htmdm"]
+script = ExtResource("17_68c3o")
+move_speed = 96.0
+slots = Array[bool]([true, true, false, false, true, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_68c3o"]
+script = ExtResource("17_68c3o")
+enabled = false
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="Resource" id="Resource_a65ke"]
+script = ExtResource("17_68c3o")
+move_speed = 96.0
+slots = Array[bool]([false, false, true])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k5kcx"]
 atlas = ExtResource("19_68c3o")
@@ -644,17 +669,17 @@ scale = Vector2(0.23999998, 0.6)
 
 [node name="sperm_lane2" parent="." unique_id=530170230 instance=ExtResource("15_m3g6w")]
 position = Vector2(1570, 794)
-scale = Vector2(1.16, 1.4800024)
+scale = Vector2(1.0078434, 1)
+rows = Array[ExtResource("17_68c3o")]([SubResource("Resource_0nx2r"), SubResource("Resource_htmdm"), SubResource("Resource_68c3o"), SubResource("Resource_a65ke")])
 
 [node name="CollisionShape2D" parent="sperm_lane2/Area2D" parent_id_path=PackedInt32Array(530170230, 2093319916) index="0" unique_id=930390904]
 scale = Vector2(0.32000244, 0.28000003)
 
 [node name="sperm_lane3" parent="." unique_id=1189201697 instance=ExtResource("15_m3g6w")]
 position = Vector2(1024, 312)
-scale = Vector2(1.2, 1.52)
 
 [node name="CollisionShape2D" parent="sperm_lane3/Area2D" parent_id_path=PackedInt32Array(1189201697, 2093319916) index="0" unique_id=930390904]
-scale = Vector2(0.48, 0.24000064)
+scale = Vector2(0.52, 0.32000065)
 
 [node name="CollectiblePickup" parent="." unique_id=200780628 instance=ExtResource("17_itjsm")]
 position = Vector2(1271, 984)
