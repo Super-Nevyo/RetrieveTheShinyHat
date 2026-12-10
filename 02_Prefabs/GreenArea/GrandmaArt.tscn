@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://b51ld2t5qcmx5"]
+
+[ext_resource type="Texture2D" uid="uid://b4xj07x2j4dvn" path="res://03_Art/Environment/greenchar.png" id="1_3wb7r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5gfx"]
+atlas = ExtResource("1_3wb7r")
+region = Rect2(1152, 1872, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iy52"]
+atlas = ExtResource("1_3wb7r")
+region = Rect2(1440, 1440, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7jyp"]
+atlas = ExtResource("1_3wb7r")
+region = Rect2(1728, 1008, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwkfc"]
+atlas = ExtResource("1_3wb7r")
+region = Rect2(1584, 1008, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgewv"]
+atlas = ExtResource("1_3wb7r")
+region = Rect2(1872, 1584, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sklp1"]
+atlas = ExtResource("1_3wb7r")
+region = Rect2(1728, 1584, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7rk8"]
+atlas = ExtResource("1_3wb7r")
+region = Rect2(1872, 1728, 144, 144)
+
+[sub_resource type="Animation" id="Animation_2iy52"]
+resource_name = "Idle"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wwkfc"]
+_data = {
+&"Idle": SubResource("Animation_2iy52")
+}
+
+[node name="NPC" type="Node2D" unique_id=1165094115]
+z_index = 25
+scale = Vector2(1.5, 1.5)
+
+[node name="full_art" type="Sprite2D" parent="." unique_id=2070923657]
+visible = false
+texture = SubResource("AtlasTexture_f5gfx")
+
+[node name="body" type="Sprite2D" parent="." unique_id=1134838932]
+texture = SubResource("AtlasTexture_2iy52")
+
+[node name="extras" type="Sprite2D" parent="body" unique_id=506898172]
+
+[node name="wings" type="Sprite2D" parent="body/extras" unique_id=164719413]
+texture = SubResource("AtlasTexture_o7jyp")
+
+[node name="head" type="Sprite2D" parent="body" unique_id=762552591]
+texture = SubResource("AtlasTexture_wwkfc")
+
+[node name="legs_1" type="Sprite2D" parent="body" unique_id=1190079609]
+texture = SubResource("AtlasTexture_bgewv")
+
+[node name="legs_2" type="Sprite2D" parent="body" unique_id=1628177557]
+texture = SubResource("AtlasTexture_sklp1")
+
+[node name="legs_3" type="Sprite2D" parent="body" unique_id=180911507]
+texture = SubResource("AtlasTexture_n7rk8")
+
+[node name="pieces_animation" type="AnimationPlayer" parent="." unique_id=1587871622]
+libraries/ = SubResource("AnimationLibrary_wwkfc")

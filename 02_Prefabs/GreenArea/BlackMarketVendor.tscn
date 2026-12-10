@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://byadlpb5u1m1i"]
+
+[ext_resource type="Texture2D" uid="uid://b4xj07x2j4dvn" path="res://03_Art/Environment/greenchar.png" id="1_f5gfx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
+atlas = ExtResource("1_f5gfx")
+region = Rect2(864, 1296, 240, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5gfx"]
+atlas = ExtResource("1_f5gfx")
+region = Rect2(1104, 1296, 240, 240)
+
+[node name="Vendor" type="Node2D" unique_id=1165094115]
+z_index = 25
+scale = Vector2(1.5, 1.5)
+
+[node name="vendor_hidden" type="Sprite2D" parent="." unique_id=2003738710]
+visible = false
+texture = SubResource("AtlasTexture_kw6nx")
+
+[node name="vendor_active" type="Sprite2D" parent="." unique_id=2070923657]
+texture = SubResource("AtlasTexture_f5gfx")

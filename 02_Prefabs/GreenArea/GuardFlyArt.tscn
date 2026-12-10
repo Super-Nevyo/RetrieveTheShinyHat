@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://8lj6ed3g4muu"]
+
+[ext_resource type="Texture2D" uid="uid://b4xj07x2j4dvn" path="res://03_Art/Environment/greenchar.png" id="1_7vb2d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5gfx"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(864, 1584, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vb2d"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(1728, 864, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7xet"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(1872, 864, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iy52"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(1728, 576, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptxfr"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(1440, 1008, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxyp0"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(1440, 864, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwkfc"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(1872, 576, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7jyp"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(1296, 576, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0omhu"]
+atlas = ExtResource("1_7vb2d")
+region = Rect2(1440, 576, 144, 144)
+
+[sub_resource type="Animation" id="Animation_2iy52"]
+resource_name = "Idle"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wwkfc"]
+_data = {
+&"Idle": SubResource("Animation_2iy52")
+}
+
+[node name="NPC" type="Node2D" unique_id=1165094115]
+z_index = 25
+scale = Vector2(1.5, 1.5)
+
+[node name="guard_full" type="Sprite2D" parent="." unique_id=2070923657]
+visible = false
+texture = SubResource("AtlasTexture_f5gfx")
+
+[node name="wings" type="Sprite2D" parent="." unique_id=506898172]
+
+[node name="wings_1" type="Sprite2D" parent="wings" unique_id=164719413]
+texture = SubResource("AtlasTexture_7vb2d")
+
+[node name="wings_2" type="Sprite2D" parent="wings" unique_id=1948408175]
+texture = SubResource("AtlasTexture_v7xet")
+
+[node name="body" type="Sprite2D" parent="." unique_id=1134838932]
+texture = SubResource("AtlasTexture_2iy52")
+
+[node name="armor" type="Sprite2D" parent="body" unique_id=631594094]
+texture = SubResource("AtlasTexture_ptxfr")
+
+[node name="scarf" type="Sprite2D" parent="body" unique_id=318564960]
+visible = false
+texture = SubResource("AtlasTexture_yxyp0")
+
+[node name="head" type="Sprite2D" parent="body" unique_id=762552591]
+texture = SubResource("AtlasTexture_wwkfc")
+
+[node name="hat" type="Sprite2D" parent="body/head" unique_id=1514239730]
+visible = false
+texture = SubResource("AtlasTexture_o7jyp")
+
+[node name="helm" type="Sprite2D" parent="body/head" unique_id=745356457]
+texture = SubResource("AtlasTexture_0omhu")
+
+[node name="pieces_animation" type="AnimationPlayer" parent="." unique_id=1587871622]
+libraries/ = SubResource("AnimationLibrary_wwkfc")
