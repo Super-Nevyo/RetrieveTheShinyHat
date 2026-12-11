@@ -43,7 +43,6 @@ z_index = 25
 scale = Vector2(1.5, 1.5)
 
 [node name="full_art" type="Sprite2D" parent="." unique_id=2070923657]
-visible = false
 texture = SubResource("AtlasTexture_f5gfx")
 
 [node name="body" type="Sprite2D" parent="." unique_id=1134838932]

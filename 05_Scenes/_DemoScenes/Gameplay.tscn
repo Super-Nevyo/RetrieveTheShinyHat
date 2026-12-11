@@ -17,15 +17,27 @@
 [ext_resource type="AudioStream" uid="uid://6t72uphiygqo" path="res://04_Audio/BGMusic/king_bgmusic.mp3" id="7_ibwij"]
 [ext_resource type="PackedScene" uid="uid://bpga0md4y38jd" path="res://05_Scenes/_DemoScenes/46_SecondMeta.tscn" id="8_82ie3"]
 [ext_resource type="PackedScene" uid="uid://b37xkpmfjh6nx" path="res://05_Scenes/_DemoScenes/44_StartingRoom.tscn" id="8_d06w4"]
+[ext_resource type="AudioStream" uid="uid://c6h1ubq7g40wk" path="res://04_Audio/ambience/acidamb.mp3" id="8_nhoo5"]
 [ext_resource type="PackedScene" uid="uid://bvcua432id2v8" path="res://05_Scenes/_DemoScenes/35_BossRoom.tscn" id="8_qfl1h"]
+[ext_resource type="AudioStream" uid="uid://bo8jkq8lnt64n" path="res://04_Audio/ambience/acid_ambience.mp3" id="9_4ca2m"]
 [ext_resource type="Script" uid="uid://dvmlf5pudw6e2" path="res://01_Scripts/WorldInteractions/RoomPersistances.gd" id="9_e2ro4"]
 [ext_resource type="PackedScene" uid="uid://cn2rn15pdxosc" path="res://02_Prefabs/UIPrefabs/GameHud.tscn" id="9_e8wdy"]
+[ext_resource type="AudioStream" uid="uid://yukleu3axwoa" path="res://04_Audio/ambience/wetcave_ambience.mp3" id="10_smpwi"]
 [ext_resource type="PackedScene" uid="uid://cmpt0gso53exw" path="res://05_Scenes/_DemoScenes/54_FirstMeta_02.tscn" id="11_d06w4"]
+[ext_resource type="AudioStream" uid="uid://ql16x7gpbdvq" path="res://04_Audio/ambience/wet_ambience.mp3" id="11_tr21w"]
+[ext_resource type="AudioStream" uid="uid://be8fw1rkba7f5" path="res://04_Audio/ambience/bosspenis_ambience_pulse.mp3" id="12_oeg4x"]
+[ext_resource type="AudioStream" uid="uid://ck0xnanuvdh08" path="res://04_Audio/ambience/cave_ambience.mp3" id="13_eyag1"]
+[ext_resource type="AudioStream" uid="uid://dbvhjvdlvarh2" path="res://04_Audio/ambience/garbage_area.mp3" id="14_cfq8d"]
 [ext_resource type="PackedScene" uid="uid://d2i8vbrj3i1ef" path="res://05_Scenes/_DemoScenes/45_Umbrella.tscn" id="14_oox6v"]
 [ext_resource type="PackedScene" uid="uid://nyyphufl30f1" path="res://05_Scenes/_DemoScenes/38_SnorkelItem.tscn" id="15_83f4y"]
 [ext_resource type="PackedScene" uid="uid://6jj1jnesar2e" path="res://05_Scenes/_DemoScenes/36_Trachea.tscn" id="15_j5g1l"]
+[ext_resource type="AudioStream" uid="uid://bwm8gj6hafku" path="res://04_Audio/ambience/greenarea_overalambience.mp3" id="15_pos2f"]
 [ext_resource type="PackedScene" uid="uid://crgcipow1e6ju" path="res://05_Scenes/_DemoScenes/37_DoubleRoom.tscn" id="16_d06w4"]
+[ext_resource type="AudioStream" uid="uid://b04ukv2vh0g5d" path="res://04_Audio/ambience/penis_ambience.mp3" id="16_qg18k"]
+[ext_resource type="AudioStream" uid="uid://p3c7uu5eeafp" path="res://04_Audio/ambience/prison_ambience.mp3" id="17_l5occ"]
+[ext_resource type="AudioStream" uid="uid://bfqjwgersw4lb" path="res://04_Audio/ambience/pulsating_inside.mp3" id="18_k4xhv"]
 [ext_resource type="PackedScene" uid="uid://dtgjc7knqfqjo" path="res://05_Scenes/_DemoScenes/43_BossMeta.tscn" id="18_xfc6e"]
+[ext_resource type="AudioStream" uid="uid://cp2jmv4nwiq0" path="res://04_Audio/ambience/village_ambience.mp3" id="19_s62l3"]
 [ext_resource type="PackedScene" uid="uid://bj7ujjc4t7fue" path="res://05_Scenes/_DemoScenes/28_Mouth.tscn" id="20_pi4ka"]
 [ext_resource type="PackedScene" uid="uid://di8vip0hhu47o" path="res://05_Scenes/_DemoScenes/39_Tumor39.tscn" id="21_3c0bm"]
 [ext_resource type="PackedScene" uid="uid://3o34fo4v4e6l" path="res://05_Scenes/_DemoScenes/49_Pen_Boss.tscn" id="21_ttv8s"]
@@ -116,12 +128,53 @@ loop = true
 streams_count = 1
 stream_0/stream = SubResource("AudioStreamMP3_o7nea")
 
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_8807i"]
+clip_count = 12
+clip_0/name = &"Acid"
+clip_0/stream = ExtResource("8_nhoo5")
+clip_0/auto_advance = 0
+clip_1/name = &"AcidBlob"
+clip_1/stream = ExtResource("9_4ca2m")
+clip_1/auto_advance = 0
+clip_2/name = &"Bosspenis Ambience Pulse"
+clip_2/stream = ExtResource("12_oeg4x")
+clip_2/auto_advance = 0
+clip_3/name = &"Penis_Amb"
+clip_3/stream = ExtResource("16_qg18k")
+clip_3/auto_advance = 0
+clip_4/name = &"Garbage"
+clip_4/stream = ExtResource("14_cfq8d")
+clip_4/auto_advance = 0
+clip_5/name = &"Prison"
+clip_5/stream = ExtResource("17_l5occ")
+clip_5/auto_advance = 0
+clip_6/name = &"Village_Amb"
+clip_6/stream = ExtResource("15_pos2f")
+clip_6/auto_advance = 0
+clip_7/name = &"Village_Amb2"
+clip_7/stream = ExtResource("19_s62l3")
+clip_7/auto_advance = 0
+clip_8/name = &"Pulsating"
+clip_8/stream = ExtResource("18_k4xhv")
+clip_8/auto_advance = 0
+clip_9/name = &"Cave"
+clip_9/stream = ExtResource("13_eyag1")
+clip_9/auto_advance = 0
+clip_10/name = &"WetCave"
+clip_10/stream = ExtResource("10_smpwi")
+clip_10/auto_advance = 0
+clip_11/name = &"WetNormal"
+clip_11/stream = ExtResource("11_tr21w")
+clip_11/auto_advance = 0
+initial_clip = 10
+
 [node name="Gameplay" type="Node2D" unique_id=1255228697]
 metadata/_edit_horizontal_guides_ = [1040.0]
 
-[node name="AudioManager" type="Node" parent="." unique_id=1648110041 node_paths=PackedStringArray("bg_music_player")]
+[node name="AudioManager" type="Node" parent="." unique_id=1648110041 node_paths=PackedStringArray("bg_music_player", "ambience_audio")]
 script = ExtResource("1_82ie3")
-bg_music_player = NodePath("BgMusicPlayer")
+bg_music_player = NodePath("BgMusic")
+ambience_audio = NodePath("Ambience")
 bg_music = Dictionary[int, StringName]({
 0: &"stomach_music",
 1: &"stomach_boss",
@@ -130,8 +183,19 @@ bg_music = Dictionary[int, StringName]({
 7: &"tumor_music",
 8: &"tumor_boss"
 })
+ambience = Dictionary[int, StringName]({
+0: &"penis_boss",
+1: &"cave",
+2: &"garbage_area",
+3: &"green_village",
+4: &"green_town",
+5: &"penis_amb",
+7: &"acid_norm",
+8: &"wet_cave",
+9: &"normal_wet"
+})
 
-[node name="BgMusicPlayer" type="AudioStreamPlayer" parent="AudioManager" unique_id=1141927300]
+[node name="BgMusic" type="AudioStreamPlayer" parent="AudioManager" unique_id=1141927300]
 stream = SubResource("AudioStreamInteractive_82ie3")
 volume_db = -20.0
 autoplay = true
@@ -140,8 +204,13 @@ bus = &"music"
 [node name="BgSFX" type="AudioStreamPlayer" parent="AudioManager" unique_id=1752572404]
 stream = SubResource("AudioStreamRandomizer_17uru")
 volume_db = -25.0
-autoplay = true
 bus = &"sfx"
+
+[node name="Ambience" type="AudioStreamPlayer" parent="AudioManager" unique_id=1437915595]
+stream = SubResource("AudioStreamInteractive_8807i")
+volume_db = -20.0
+autoplay = true
+bus = &"ambience"
 
 [node name="PlayerCharacter" parent="." unique_id=1797284452 instance=ExtResource("1_kmjnh")]
 z_index = 15
@@ -165,6 +234,7 @@ position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "mouth"
 room_scene = ExtResource("20_pi4ka")
+ambience = 1
 
 [node name="35_Boss" type="Node2D" parent="WorldMap" unique_id=846925463]
 position = Vector2(-4, 0)
@@ -172,24 +242,28 @@ script = ExtResource("5_khsvw")
 room_id = "boss_stomach"
 room_scene = ExtResource("8_qfl1h")
 music_area = 1
+ambience = 1
 
 [node name="36_Trachea" type="Node2D" parent="WorldMap" unique_id=1098969906]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "traquea"
 room_scene = ExtResource("15_j5g1l")
+ambience = 1
 
 [node name="37_Double" type="Node2D" parent="WorldMap" unique_id=1196599849]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "double"
 room_scene = ExtResource("16_d06w4")
+ambience = 1
 
 [node name="38_SnorkelItem" type="Node2D" parent="WorldMap" unique_id=238952071]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "item_snorkel"
 room_scene = ExtResource("15_83f4y")
+ambience = 1
 
 [node name="39_TumGarbage" type="Node2D" parent="WorldMap" unique_id=2094880139]
 position = Vector2(-4, 0)
@@ -197,6 +271,7 @@ script = ExtResource("5_khsvw")
 room_id = "39"
 room_scene = ExtResource("21_3c0bm")
 music_area = 7
+ambience = 1
 
 [node name="40_TumMarket" type="Node2D" parent="WorldMap" unique_id=281209793]
 position = Vector2(-4, 0)
@@ -204,29 +279,34 @@ script = ExtResource("5_khsvw")
 room_id = "40"
 room_scene = ExtResource("22_f82dh")
 music_area = 7
+ambience = 1
 
 [node name="43_Meta03" type="Node2D" parent="WorldMap" unique_id=2110985307]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "meta03"
 room_scene = ExtResource("18_xfc6e")
+ambience = 1
 
 [node name="44_StartingRoom" type="Node2D" parent="WorldMap" unique_id=566807680]
 script = ExtResource("5_khsvw")
 room_id = "starting"
 room_scene = ExtResource("8_d06w4")
+ambience = 1
 
 [node name="45_Umbrella" type="Node2D" parent="WorldMap" unique_id=1014386229]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "item_umbrella"
 room_scene = ExtResource("14_oox6v")
+ambience = 1
 
 [node name="46_Meta02" type="Node2D" parent="WorldMap" unique_id=1641044012]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "meta02"
 room_scene = ExtResource("8_82ie3")
+ambience = 1
 
 [node name="47_TumKing" type="Node2D" parent="WorldMap" unique_id=395911405]
 position = Vector2(-4, 0)
@@ -234,6 +314,7 @@ script = ExtResource("5_khsvw")
 room_id = "47"
 room_scene = ExtResource("23_3n6cw")
 music_area = 8
+ambience = 1
 
 [node name="48_TumPrison" type="Node2D" parent="WorldMap" unique_id=562638103]
 position = Vector2(-4, 0)
@@ -241,6 +322,7 @@ script = ExtResource("5_khsvw")
 room_id = "48"
 room_scene = ExtResource("24_tpl70")
 music_area = 7
+ambience = 1
 
 [node name="49_PenBoss" type="Node2D" parent="WorldMap" unique_id=1399436137]
 position = Vector2(-4, 0)
@@ -248,6 +330,7 @@ script = ExtResource("5_khsvw")
 room_id = "49"
 room_scene = ExtResource("21_ttv8s")
 music_area = 6
+ambience = 1
 
 [node name="50_PenFirst" type="Node2D" parent="WorldMap" unique_id=168250500]
 position = Vector2(-4, 0)
@@ -255,29 +338,34 @@ script = ExtResource("5_khsvw")
 room_id = "50"
 room_scene = ExtResource("22_3c0bm")
 music_area = 5
+ambience = 1
 
 [node name="51_NewItem" type="Node2D" parent="WorldMap" unique_id=1850739881]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "item_something"
 room_scene = ExtResource("5_6ij2g")
+ambience = 1
 
 [node name="52_Puzzle1" type="Node2D" parent="WorldMap" unique_id=1770045339]
 script = ExtResource("5_khsvw")
 room_id = "puzzle1"
 room_scene = ExtResource("5_e2ro4")
+ambience = 1
 
 [node name="53_Meta01" type="Node2D" parent="WorldMap" unique_id=221931391]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "meta01"
 room_scene = ExtResource("7_6ij2g")
+ambience = 1
 
 [node name="54_Meta011" type="Node2D" parent="WorldMap" unique_id=818333461]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "meta011"
 room_scene = ExtResource("11_d06w4")
+ambience = 1
 
 [node name="55_TumEntrance" type="Node2D" parent="WorldMap" unique_id=832230853]
 position = Vector2(-4, 0)
@@ -285,6 +373,7 @@ script = ExtResource("5_khsvw")
 room_id = "55"
 room_scene = ExtResource("27_i1rhv")
 music_area = 7
+ambience = 1
 
 [node name="56_TumKid" type="Node2D" parent="WorldMap" unique_id=1189352876]
 position = Vector2(-4, 0)
@@ -292,6 +381,7 @@ script = ExtResource("5_khsvw")
 room_id = "56"
 room_scene = ExtResource("28_srojb")
 music_area = 7
+ambience = 1
 
 [node name="57_PenFinal" type="Node2D" parent="WorldMap" unique_id=1437626455]
 position = Vector2(-4, 0)
@@ -299,6 +389,7 @@ script = ExtResource("5_khsvw")
 room_id = "57"
 room_scene = ExtResource("23_f82dh")
 music_area = 5
+ambience = 1
 
 [node name="58_StartTube" type="Node2D" parent="WorldMap" unique_id=2081228128]
 position = Vector2(-4, 1)
@@ -306,6 +397,7 @@ script = ExtResource("5_khsvw")
 room_id = "58"
 room_scene = ExtResource("24_3n6cw")
 music_area = 5
+ambience = 1
 
 [node name="59_Rubx" type="Node2D" parent="WorldMap" unique_id=1784084216]
 position = Vector2(-4, 0)
@@ -313,6 +405,7 @@ script = ExtResource("5_khsvw")
 room_id = "59"
 room_scene = ExtResource("25_tpl70")
 music_area = 5
+ambience = 1
 
 [node name="60_PenShort" type="Node2D" parent="WorldMap" unique_id=1015780961]
 position = Vector2(-4, 0)
@@ -320,6 +413,7 @@ script = ExtResource("5_khsvw")
 room_id = "60"
 room_scene = ExtResource("26_i1rhv")
 music_area = 5
+ambience = 1
 
 [node name="61_PenChoice" type="Node2D" parent="WorldMap" unique_id=1132205866]
 position = Vector2(-4, 0)
@@ -327,6 +421,7 @@ script = ExtResource("5_khsvw")
 room_id = "61"
 room_scene = ExtResource("27_srojb")
 music_area = 5
+ambience = 1
 
 [node name="62_PenFlow" type="Node2D" parent="WorldMap" unique_id=1136390630]
 position = Vector2(-4, 0)
@@ -334,6 +429,7 @@ script = ExtResource("5_khsvw")
 room_id = "62"
 room_scene = ExtResource("28_04q2y")
 music_area = 5
+ambience = 1
 
 [node name="63_3Platforms" type="Node2D" parent="WorldMap" unique_id=639253340]
 position = Vector2(-4, 1)
@@ -341,6 +437,7 @@ script = ExtResource("5_khsvw")
 room_id = "63"
 room_scene = ExtResource("29_2pbjt")
 music_area = 5
+ambience = 1
 
 [node name="64_PenEnd" type="Node2D" parent="WorldMap" unique_id=1481155996]
 position = Vector2(-4, -1)
@@ -348,6 +445,7 @@ script = ExtResource("5_khsvw")
 room_id = "64"
 room_scene = ExtResource("30_l0afi")
 music_area = 5
+ambience = 1
 
 [node name="Connections_Stomach" type="Node2D" parent="WorldMap" unique_id=1648242519]
 
