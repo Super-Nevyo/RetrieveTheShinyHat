@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dc1twfdva4fk"]
+
+[ext_resource type="Texture2D" uid="uid://buwlq4tdntn3d" path="res://03_Art/Environment/acid.png" id="1_6vdcn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vdcn"]
+atlas = ExtResource("1_6vdcn")
+region = Rect2(98, 144, 49, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgk8l"]
+atlas = ExtResource("1_6vdcn")
+region = Rect2(147, 144, 49, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg37c"]
+atlas = ExtResource("1_6vdcn")
+region = Rect2(196, 144, 49, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pkyk"]
+atlas = ExtResource("1_6vdcn")
+region = Rect2(245, 144, 49, 144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kw6nx"]
+animations = [{
+"frames": [{
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_6vdcn")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_xgk8l")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_dg37c")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_8pkyk")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[node name="StomachWaterfall" type="Node2D" unique_id=2047632928]
+
+[node name="waterfall" type="AnimatedSprite2D" parent="." unique_id=2085438435]
+sprite_frames = SubResource("SpriteFrames_kw6nx")
+animation = &"normal"
+autoplay = "normal"
+frame = 2
+frame_progress = 0.10671994

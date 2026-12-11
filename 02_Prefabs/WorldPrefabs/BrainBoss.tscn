@@ -73,13 +73,13 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.5,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_be3a2")
 }, {
-"duration": 1.5,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_r1td2")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_81pmo")
 }],
 "loop": 1,
@@ -94,7 +94,7 @@ script = ExtResource("1_tgd2t")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1075912230]
 sprite_frames = SubResource("SpriteFrames_kw6nx")
 animation = &"TumorBoss"
-frame_progress = 0.59842384
+frame_progress = 0.78646684
 
 [node name="BitePoint" type="Marker2D" parent="." unique_id=1193860379]
 position = Vector2(-22, 161)
