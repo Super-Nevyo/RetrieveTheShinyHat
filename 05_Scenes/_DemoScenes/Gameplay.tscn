@@ -3,14 +3,18 @@
 [ext_resource type="Script" uid="uid://drueonr3kwoju" path="res://01_Scripts/_Manager/audio_manager.gd" id="1_82ie3"]
 [ext_resource type="PackedScene" uid="uid://cgubd8cqbbchk" path="res://02_Prefabs/_PlayerPrefabs/player_character.tscn" id="1_kmjnh"]
 [ext_resource type="Script" uid="uid://c65san5kq2b3e" path="res://01_Scripts/_Manager/RoomManager.gd" id="2_8w24r"]
-[ext_resource type="AudioStream" uid="uid://b6jcofyuw56vs" path="res://04_Audio/BGMusic/calm_bgmusic.mp3" id="2_o7nea"]
+[ext_resource type="AudioStream" uid="uid://cqr6q06hf3eua" path="res://04_Audio/BGMusic/stomach_bgmusic.mp3" id="2_o7nea"]
 [ext_resource type="AudioStream" uid="uid://bw7vusbjacame" path="res://04_Audio/BGMusic/bg_music.mp3" id="3_3xmti"]
+[ext_resource type="AudioStream" uid="uid://bmnf0l06xtvm2" path="res://04_Audio/BGMusic/eerie_bgmusic.mp3" id="4_ebmx3"]
 [ext_resource type="PackedScene" uid="uid://d16myrmq1kru" path="res://05_Scenes/_DemoScenes/51_EntrancePenis.tscn" id="5_6ij2g"]
+[ext_resource type="AudioStream" uid="uid://di6xv3r5ufm6e" path="res://04_Audio/BGMusic/penisboss_music.mp3" id="5_8807i"]
 [ext_resource type="PackedScene" uid="uid://ceo7k687ylrlw" path="res://05_Scenes/_DemoScenes/52_FirstPuzzle.tscn" id="5_e2ro4"]
 [ext_resource type="Script" uid="uid://bvyll42gdi632" path="res://01_Scripts/WorldInteractions/MapRoom.gd" id="5_khsvw"]
 [ext_resource type="Script" uid="uid://cvitv2plkwb3d" path="res://01_Scripts/WorldInteractions/WorldMap.gd" id="5_wg5p8"]
+[ext_resource type="AudioStream" uid="uid://cfwq8tevipg3k" path="res://04_Audio/BGMusic/greenarea_bg.mp3" id="6_3vlxy"]
 [ext_resource type="Script" uid="uid://cjlfmchl8gn8" path="res://01_Scripts/WorldInteractions/MapTransition.gd" id="6_jsr1b"]
 [ext_resource type="PackedScene" uid="uid://dixvl57y0khmo" path="res://05_Scenes/_DemoScenes/53_FirstMeta_01.tscn" id="7_6ij2g"]
+[ext_resource type="AudioStream" uid="uid://6t72uphiygqo" path="res://04_Audio/BGMusic/king_bgmusic.mp3" id="7_ibwij"]
 [ext_resource type="PackedScene" uid="uid://bpga0md4y38jd" path="res://05_Scenes/_DemoScenes/46_SecondMeta.tscn" id="8_82ie3"]
 [ext_resource type="PackedScene" uid="uid://b37xkpmfjh6nx" path="res://05_Scenes/_DemoScenes/44_StartingRoom.tscn" id="8_d06w4"]
 [ext_resource type="PackedScene" uid="uid://bvcua432id2v8" path="res://05_Scenes/_DemoScenes/35_BossRoom.tscn" id="8_qfl1h"]
@@ -50,14 +54,43 @@ stream_0 = ExtResource("2_o7nea")
 stream_count = 1
 stream_0 = ExtResource("3_3xmti")
 
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_2pbjt"]
+fade_time = 0.6
+stream_count = 1
+stream_0 = ExtResource("4_ebmx3")
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_l0afi"]
+stream_count = 1
+stream_0 = ExtResource("5_8807i")
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_arpcq"]
+stream_count = 1
+stream_0 = ExtResource("6_3vlxy")
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_ebmx3"]
+stream_count = 1
+stream_0 = ExtResource("7_ibwij")
+
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_82ie3"]
-clip_count = 2
+clip_count = 6
 clip_0/name = &"stomach_music"
 clip_0/stream = SubResource("AudioStreamPlaylist_76a1v")
 clip_0/auto_advance = 0
-clip_1/name = &"boss_music"
+clip_1/name = &"stomach_boss"
 clip_1/stream = SubResource("AudioStreamPlaylist_oox6v")
 clip_1/auto_advance = 0
+clip_2/name = &"penis_music"
+clip_2/stream = SubResource("AudioStreamPlaylist_2pbjt")
+clip_2/auto_advance = 0
+clip_3/name = &"penis_boss"
+clip_3/stream = SubResource("AudioStreamPlaylist_l0afi")
+clip_3/auto_advance = 0
+clip_4/name = &"tumor_music"
+clip_4/stream = SubResource("AudioStreamPlaylist_arpcq")
+clip_4/auto_advance = 0
+clip_5/name = &"tumor_boss"
+clip_5/stream = SubResource("AudioStreamPlaylist_ebmx3")
+clip_5/auto_advance = 0
 _transitions = {
 Vector2i(0, 0): {
 "fade_beats": 1.0,
@@ -89,6 +122,14 @@ metadata/_edit_horizontal_guides_ = [1040.0]
 [node name="AudioManager" type="Node" parent="." unique_id=1648110041 node_paths=PackedStringArray("bg_music_player")]
 script = ExtResource("1_82ie3")
 bg_music_player = NodePath("BgMusicPlayer")
+bg_music = Dictionary[int, StringName]({
+0: &"stomach_music",
+1: &"stomach_boss",
+5: &"penis_music",
+6: &"penis_boss",
+7: &"tumor_music",
+8: &"tumor_boss"
+})
 
 [node name="BgMusicPlayer" type="AudioStreamPlayer" parent="AudioManager" unique_id=1141927300]
 stream = SubResource("AudioStreamInteractive_82ie3")
@@ -150,17 +191,19 @@ script = ExtResource("5_khsvw")
 room_id = "item_snorkel"
 room_scene = ExtResource("15_83f4y")
 
-[node name="39" type="Node2D" parent="WorldMap" unique_id=2094880139]
+[node name="39_TumGarbage" type="Node2D" parent="WorldMap" unique_id=2094880139]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "39"
 room_scene = ExtResource("21_3c0bm")
+music_area = 7
 
-[node name="40" type="Node2D" parent="WorldMap" unique_id=281209793]
+[node name="40_TumMarket" type="Node2D" parent="WorldMap" unique_id=281209793]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "40"
 room_scene = ExtResource("22_f82dh")
+music_area = 7
 
 [node name="43_Meta03" type="Node2D" parent="WorldMap" unique_id=2110985307]
 position = Vector2(-4, 0)
@@ -185,26 +228,28 @@ script = ExtResource("5_khsvw")
 room_id = "meta02"
 room_scene = ExtResource("8_82ie3")
 
-[node name="47" type="Node2D" parent="WorldMap" unique_id=395911405]
+[node name="47_TumKing" type="Node2D" parent="WorldMap" unique_id=395911405]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "47"
 room_scene = ExtResource("23_3n6cw")
+music_area = 8
 
-[node name="48" type="Node2D" parent="WorldMap" unique_id=562638103]
+[node name="48_TumPrison" type="Node2D" parent="WorldMap" unique_id=562638103]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "48"
 room_scene = ExtResource("24_tpl70")
+music_area = 7
 
-[node name="49" type="Node2D" parent="WorldMap" unique_id=1399436137]
+[node name="49_PenBoss" type="Node2D" parent="WorldMap" unique_id=1399436137]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "49"
 room_scene = ExtResource("21_ttv8s")
 music_area = 6
 
-[node name="50" type="Node2D" parent="WorldMap" unique_id=168250500]
+[node name="50_PenFirst" type="Node2D" parent="WorldMap" unique_id=168250500]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "50"
@@ -234,69 +279,71 @@ script = ExtResource("5_khsvw")
 room_id = "meta011"
 room_scene = ExtResource("11_d06w4")
 
-[node name="55" type="Node2D" parent="WorldMap" unique_id=832230853]
+[node name="55_TumEntrance" type="Node2D" parent="WorldMap" unique_id=832230853]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "55"
 room_scene = ExtResource("27_i1rhv")
+music_area = 7
 
-[node name="56" type="Node2D" parent="WorldMap" unique_id=1189352876]
+[node name="56_TumKid" type="Node2D" parent="WorldMap" unique_id=1189352876]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "56"
 room_scene = ExtResource("28_srojb")
+music_area = 7
 
-[node name="57" type="Node2D" parent="WorldMap" unique_id=1437626455]
+[node name="57_PenFinal" type="Node2D" parent="WorldMap" unique_id=1437626455]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "57"
 room_scene = ExtResource("23_f82dh")
 music_area = 5
 
-[node name="58" type="Node2D" parent="WorldMap" unique_id=2081228128]
-position = Vector2(-4, 0)
+[node name="58_StartTube" type="Node2D" parent="WorldMap" unique_id=2081228128]
+position = Vector2(-4, 1)
 script = ExtResource("5_khsvw")
 room_id = "58"
 room_scene = ExtResource("24_3n6cw")
 music_area = 5
 
-[node name="59" type="Node2D" parent="WorldMap" unique_id=1784084216]
+[node name="59_Rubx" type="Node2D" parent="WorldMap" unique_id=1784084216]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "59"
 room_scene = ExtResource("25_tpl70")
 music_area = 5
 
-[node name="60" type="Node2D" parent="WorldMap" unique_id=1015780961]
+[node name="60_PenShort" type="Node2D" parent="WorldMap" unique_id=1015780961]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "60"
 room_scene = ExtResource("26_i1rhv")
 music_area = 5
 
-[node name="61" type="Node2D" parent="WorldMap" unique_id=1132205866]
+[node name="61_PenChoice" type="Node2D" parent="WorldMap" unique_id=1132205866]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "61"
 room_scene = ExtResource("27_srojb")
 music_area = 5
 
-[node name="62" type="Node2D" parent="WorldMap" unique_id=1136390630]
+[node name="62_PenFlow" type="Node2D" parent="WorldMap" unique_id=1136390630]
 position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "62"
 room_scene = ExtResource("28_04q2y")
 music_area = 5
 
-[node name="63" type="Node2D" parent="WorldMap" unique_id=639253340]
-position = Vector2(-4, 0)
+[node name="63_3Platforms" type="Node2D" parent="WorldMap" unique_id=639253340]
+position = Vector2(-4, 1)
 script = ExtResource("5_khsvw")
 room_id = "63"
 room_scene = ExtResource("29_2pbjt")
 music_area = 5
 
-[node name="64" type="Node2D" parent="WorldMap" unique_id=1481155996]
-position = Vector2(-4, 0)
+[node name="64_PenEnd" type="Node2D" parent="WorldMap" unique_id=1481155996]
+position = Vector2(-4, -1)
 script = ExtResource("5_khsvw")
 room_id = "64"
 room_scene = ExtResource("30_l0afi")
@@ -364,7 +411,7 @@ exit_b_id = "meta1_exit_w"
 script = ExtResource("6_jsr1b")
 room_a = NodePath("../../52_Puzzle1")
 exit_a_id = "52_exit_s"
-room_b = NodePath("../../60")
+room_b = NodePath("../../60_PenShort")
 exit_b_id = "60_exit_n"
 
 [node name="53_54_S" type="Node2D" parent="WorldMap/Connections_Stomach" unique_id=248581934 node_paths=PackedStringArray("room_a", "room_b")]
@@ -385,14 +432,14 @@ exit_b_id = "54_exit_nw"
 script = ExtResource("6_jsr1b")
 room_a = NodePath("../../54_Meta011")
 exit_a_id = "54_exit_se"
-room_b = NodePath("../../55")
+room_b = NodePath("../../55_TumEntrance")
 exit_b_id = "55_exit_w"
 
 [node name="54_62_ToPenisShortcut" type="Node2D" parent="WorldMap/Connections_Stomach" unique_id=1333928946 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
 room_a = NodePath("../../54_Meta011")
 exit_a_id = "54_exit_ss"
-room_b = NodePath("../../62")
+room_b = NodePath("../../62_PenFlow")
 exit_b_id = "62_exit_n"
 
 [node name="Meta01_Umbrella" type="Node2D" parent="WorldMap/Connections_Stomach" unique_id=80725252 node_paths=PackedStringArray("room_a", "room_b")]
@@ -469,263 +516,263 @@ exit_b_id = "meta3_exit_n"
 script = ExtResource("6_jsr1b")
 room_a = NodePath("../../38_SnorkelItem")
 exit_a_id = "38_exit_e"
-room_b = NodePath("../../39")
+room_b = NodePath("../../39_TumGarbage")
 exit_b_id = "39_exit_w"
 
 [node name="Connections_Tumor" type="Node2D" parent="WorldMap" unique_id=2142901846]
 
 [node name="39_40" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=408921937 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../39")
+room_a = NodePath("../../39_TumGarbage")
 exit_a_id = "39_exit_e"
-room_b = NodePath("../../40")
+room_b = NodePath("../../40_TumMarket")
 exit_b_id = "40_exit_w"
 
 [node name="39_47" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=1225010041 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../39")
+room_a = NodePath("../../39_TumGarbage")
 exit_a_id = "39_exit_s"
-room_b = NodePath("../../47")
+room_b = NodePath("../../47_TumKing")
 exit_b_id = "47_exit_n"
 
 [node name="40_48" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=173687878 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../40")
+room_a = NodePath("../../40_TumMarket")
 exit_a_id = "40_exit_s"
-room_b = NodePath("../../48")
+room_b = NodePath("../../48_TumPrison")
 exit_b_id = "48_exit_n"
 
 [node name="47_48" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=170738524 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../47")
+room_a = NodePath("../../47_TumKing")
 exit_a_id = "47_exit_e"
-room_b = NodePath("../../48")
+room_b = NodePath("../../48_TumPrison")
 exit_b_id = "48_exit_w"
 
 [node name="47_55" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=591260435 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../47")
+room_a = NodePath("../../47_TumKing")
 exit_a_id = "47_exit_s"
-room_b = NodePath("../../55")
+room_b = NodePath("../../55_TumEntrance")
 exit_b_id = "55_exit_n"
 
 [node name="48_56" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=525933740 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../48")
+room_a = NodePath("../../48_TumPrison")
 exit_a_id = "48_exit_s"
-room_b = NodePath("../../56")
+room_b = NodePath("../../56_TumKid")
 exit_b_id = "56_exit_n"
 
 [node name="55_56" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=13945170 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../55")
+room_a = NodePath("../../55_TumEntrance")
 exit_a_id = "55_exit_e"
-room_b = NodePath("../../56")
+room_b = NodePath("../../56_TumKid")
 exit_b_id = "56_exit_w"
 
 [node name="55_63" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=670626776 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../55")
+room_a = NodePath("../../55_TumEntrance")
 exit_a_id = "55_exit_s"
-room_b = NodePath("../../63")
+room_b = NodePath("../../63_3Platforms")
 exit_b_id = "63_exit_n"
 
 [node name="56_64" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=2063028151 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../56")
+room_a = NodePath("../../56_TumKid")
 exit_a_id = "56_exit_s"
-room_b = NodePath("../../64")
+room_b = NodePath("../../64_PenEnd")
 exit_b_id = "64_exit_n"
 
 [node name="Connections_Penis" type="Node2D" parent="WorldMap" unique_id=305495626]
 
 [node name="49_50" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=868200622 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../49")
+room_a = NodePath("../../49_PenBoss")
 exit_a_id = "49_exit_e"
-room_b = NodePath("../../50")
+room_b = NodePath("../../50_PenFirst")
 exit_b_id = "50_exit_w"
 
 [node name="49_57" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1863221681 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../49")
+room_a = NodePath("../../49_PenBoss")
 exit_a_id = "49_exit_sw"
-room_b = NodePath("../../57")
+room_b = NodePath("../../57_PenFinal")
 exit_b_id = "57_exit_n"
 
 [node name="49_57_E" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1146379707 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../49")
+room_a = NodePath("../../49_PenBoss")
 exit_a_id = "49_exit_se"
-room_b = NodePath("../../57")
+room_b = NodePath("../../57_PenFinal")
 exit_b_id = "57_exit_ne"
 
 [node name="50_51" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1683799124 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../50")
+room_a = NodePath("../../50_PenFirst")
 exit_a_id = "50_exit_e"
 room_b = NodePath("../../51_NewItem")
 exit_b_id = "51_exit_sw"
 
 [node name="50_58_Sperm" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1083655864 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../50")
+room_a = NodePath("../../50_PenFirst")
 exit_a_id = "50_exit_sw"
-room_b = NodePath("../../58")
+room_b = NodePath("../../58_StartTube")
 exit_b_id = "58_exit_nw"
 
 [node name="57_58" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=880279144 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../57")
+room_a = NodePath("../../57_PenFinal")
 exit_a_id = "57_exit_e"
-room_b = NodePath("../../58")
+room_b = NodePath("../../58_StartTube")
 exit_b_id = "58_exit_w"
 
 [node name="57_58_Sperm" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=222673861 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../57")
+room_a = NodePath("../../57_PenFinal")
 exit_a_id = "57_exit_se"
-room_b = NodePath("../../58")
+room_b = NodePath("../../58_StartTube")
 exit_b_id = "58_exit_sw"
 
 [node name="58_59" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1597636443 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../58")
+room_a = NodePath("../../58_StartTube")
 exit_a_id = "58_exit_e"
-room_b = NodePath("../../59")
+room_b = NodePath("../../59_Rubx")
 exit_b_id = "59_exit_w"
 
 [node name="58_59_Short" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=147424725 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../58")
+room_a = NodePath("../../58_StartTube")
 exit_a_id = "58_exit_upper_e"
-room_b = NodePath("../../59")
+room_b = NodePath("../../59_Rubx")
 exit_b_id = "59_exit_nw"
 
 [node name="58_59_Sperm" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=738020223 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../58")
+room_a = NodePath("../../58_StartTube")
 exit_a_id = "58_exit_se"
-room_b = NodePath("../../59")
+room_b = NodePath("../../59_Rubx")
 exit_b_id = "59_exit_sw"
 
 [node name="59_60" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1700120159 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../59")
+room_a = NodePath("../../59_Rubx")
 exit_a_id = "59_exit_e"
-room_b = NodePath("../../60")
+room_b = NodePath("../../60_PenShort")
 exit_b_id = "60_exit_w"
 
 [node name="59_60_Short" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1717333959 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../59")
+room_a = NodePath("../../59_Rubx")
 exit_a_id = "59_exit_ne"
-room_b = NodePath("../../60")
+room_b = NodePath("../../60_PenShort")
 exit_b_id = "60_exit_nw"
 
 [node name="59_60_Sperm" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1040682514 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../59")
+room_a = NodePath("../../59_Rubx")
 exit_a_id = "59_exit_se"
-room_b = NodePath("../../60")
+room_b = NodePath("../../60_PenShort")
 exit_b_id = "60_exit_sw"
 
 [node name="60_61_Short" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1933259089 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../60")
+room_a = NodePath("../../60_PenShort")
 exit_a_id = "60_exit_ne"
-room_b = NodePath("../../61")
+room_b = NodePath("../../61_PenChoice")
 exit_b_id = "61_exit_nw"
 
 [node name="60_61" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1370534769 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../60")
+room_a = NodePath("../../60_PenShort")
 exit_a_id = "60_exit_e"
-room_b = NodePath("../../61")
+room_b = NodePath("../../61_PenChoice")
 exit_b_id = "61_exit_w"
 
 [node name="60_61_Upper" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=431956668 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../60")
+room_a = NodePath("../../60_PenShort")
 exit_a_id = "60_exit_e_up"
-room_b = NodePath("../../61")
+room_b = NodePath("../../61_PenChoice")
 exit_b_id = "61_exit_w_up"
 
 [node name="60_61_Lower" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=279725714 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../60")
+room_a = NodePath("../../60_PenShort")
 exit_a_id = "60_exit_e_lower"
-room_b = NodePath("../../61")
+room_b = NodePath("../../61_PenChoice")
 exit_b_id = "61_exit_w_lower"
 
 [node name="60_61_Sperm" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1509244177 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../60")
+room_a = NodePath("../../60_PenShort")
 exit_a_id = "60_exit_se"
-room_b = NodePath("../../61")
+room_b = NodePath("../../61_PenChoice")
 exit_b_id = "61_exit_sw"
 
 [node name="61_62" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=318199917 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../61")
+room_a = NodePath("../../61_PenChoice")
 exit_a_id = "61_exit_e"
-room_b = NodePath("../../62")
+room_b = NodePath("../../62_PenFlow")
 exit_b_id = "62_exit_w"
 
 [node name="61_62Sperm" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1748676711 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../61")
+room_a = NodePath("../../61_PenChoice")
 exit_a_id = "61_exit_se"
-room_b = NodePath("../../62")
+room_b = NodePath("../../62_PenFlow")
 exit_b_id = "62_exit_sw"
 
 [node name="61_62_Short" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=973820143 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../61")
+room_a = NodePath("../../61_PenChoice")
 exit_a_id = "61_exit_ne"
-room_b = NodePath("../../62")
+room_b = NodePath("../../62_PenFlow")
 exit_b_id = "62_exit_nw"
 
 [node name="62_63" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1874362713 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../62")
+room_a = NodePath("../../62_PenFlow")
 exit_a_id = "62_exit_e"
-room_b = NodePath("../../63")
+room_b = NodePath("../../63_3Platforms")
 exit_b_id = "63_exit_w"
 
 [node name="62_63_Sperm" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1926150899 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../62")
+room_a = NodePath("../../62_PenFlow")
 exit_a_id = "62_exit_se"
-room_b = NodePath("../../63")
+room_b = NodePath("../../63_3Platforms")
 exit_b_id = "63_exit_sw"
 
 [node name="62_63_Short" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=593063977 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../62")
+room_a = NodePath("../../62_PenFlow")
 exit_a_id = "62_exit_ne"
-room_b = NodePath("../../63")
+room_b = NodePath("../../63_3Platforms")
 exit_b_id = "63_exit_nw"
 
 [node name="63_64" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1875402790 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../63")
+room_a = NodePath("../../63_3Platforms")
 exit_a_id = "63_exit_e"
-room_b = NodePath("../../64")
+room_b = NodePath("../../64_PenEnd")
 exit_b_id = "64_exit_sw"
 
 [node name="63_64_Sperm" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=2015197255 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../63")
+room_a = NodePath("../../63_3Platforms")
 exit_a_id = "63_exit_se"
-room_b = NodePath("../../64")
+room_b = NodePath("../../64_PenEnd")
 exit_b_id = "64_exit_s"
 
 [node name="63_64_Short" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1901167309 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
-room_a = NodePath("../../63")
+room_a = NodePath("../../63_3Platforms")
 exit_a_id = "63_exit_ne"
-room_b = NodePath("../../64")
+room_b = NodePath("../../64_PenEnd")
 exit_b_id = "64_exit_nw"
 
 [node name="RoomPersistances" type="Node2D" parent="." unique_id=944023517 groups=["room_persistance"]]
