@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cw788ukxy3772"
+path="res://.godot/imported/ES_User Interface, Click, Button, Double Click, Fast, Phone Tap - Epidemic Sound - 0979-1975.wav-8593925febd25a2c2f0f0455d72495d9.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_User Interface, Click, Button, Double Click, Fast, Phone Tap - Epidemic Sound - 0979-1975.wav"
+dest_files=["res://.godot/imported/ES_User Interface, Click, Button, Double Click, Fast, Phone Tap - Epidemic Sound - 0979-1975.wav-8593925febd25a2c2f0f0455d72495d9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

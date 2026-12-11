@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cucpvf6lb3xlm"
+path="res://.godot/imported/ES_Creatures, Small, Small Creature, Designed, Glitch, Talking, Whispering, Insect 02 - Epidemic Sound - 6712-8286.wav-612e6e632fdd4fd94ed3a4f22f58544f.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Creatures, Small, Small Creature, Designed, Glitch, Talking, Whispering, Insect 02 - Epidemic Sound - 6712-8286.wav"
+dest_files=["res://.godot/imported/ES_Creatures, Small, Small Creature, Designed, Glitch, Talking, Whispering, Insect 02 - Epidemic Sound - 6712-8286.wav-612e6e632fdd4fd94ed3a4f22f58544f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

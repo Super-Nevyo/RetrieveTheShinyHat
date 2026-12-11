@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dkicpscpiig1l"
+path="res://.godot/imported/ES_Air, Suction, Air Pump, Pull - Epidemic Sound - 0000-0210.wav-fb33063f5cf571aad8cf9e1118cfc6d9.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Air, Suction, Air Pump, Pull - Epidemic Sound - 0000-0210.wav"
+dest_files=["res://.godot/imported/ES_Air, Suction, Air Pump, Pull - Epidemic Sound - 0000-0210.wav-fb33063f5cf571aad8cf9e1118cfc6d9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

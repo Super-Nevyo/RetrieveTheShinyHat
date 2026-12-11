@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bqn3w11mpv0bo"
+path="res://.godot/imported/ES_Weapons, Whip, Short Whip, Tonal, Tight, High, Fast - Epidemic Sound - 0747-1200.wav-8c0724de765bdcf857c4bcb08eea71e0.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Weapons, Whip, Short Whip, Tonal, Tight, High, Fast - Epidemic Sound - 0747-1200.wav"
+dest_files=["res://.godot/imported/ES_Weapons, Whip, Short Whip, Tonal, Tight, High, Fast - Epidemic Sound - 0747-1200.wav-8c0724de765bdcf857c4bcb08eea71e0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d2mrgedqp53qf"
+path="res://.godot/imported/ES_Cartoon, Pop, Designed Bubbles, Ringing - Epidemic Sound - 12719-13432.wav-39ac3060c940ada70f6ba06964018533.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Cartoon, Pop, Designed Bubbles, Ringing - Epidemic Sound - 12719-13432.wav"
+dest_files=["res://.godot/imported/ES_Cartoon, Pop, Designed Bubbles, Ringing - Epidemic Sound - 12719-13432.wav-39ac3060c940ada70f6ba06964018533.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

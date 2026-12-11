@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://l0gf7qyxvvt3"
+path="res://.godot/imported/ES_Creatures, Small, Snarl - Epidemic Sound - 9916-11863.wav-1d1de5b7f8fc15f64c769ef54feab534.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Creatures, Small, Snarl - Epidemic Sound - 9916-11863.wav"
+dest_files=["res://.godot/imported/ES_Creatures, Small, Snarl - Epidemic Sound - 9916-11863.wav-1d1de5b7f8fc15f64c769ef54feab534.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

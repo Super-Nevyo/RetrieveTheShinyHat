@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dtnb3tf5gfk24"
+path="res://.godot/imported/ES_Water, Splash, Throw Water From Bucket Into Water, Lake, MKH8060 MS 03 - Epidemic Sound - 5263-5677.wav-554715c38d41b4633f72ff84e0184916.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Water, Splash, Throw Water From Bucket Into Water, Lake, MKH8060 MS 03 - Epidemic Sound - 5263-5677.wav"
+dest_files=["res://.godot/imported/ES_Water, Splash, Throw Water From Bucket Into Water, Lake, MKH8060 MS 03 - Epidemic Sound - 5263-5677.wav-554715c38d41b4633f72ff84e0184916.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
