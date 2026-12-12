@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/penisboss_music.mp3-32372cc009ed45e29d792e874
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/fetus_bgmusic.mp3-37d3e50100cf21d75fc778346c2
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

@@ -23,11 +23,13 @@ enum AmbienceMusic
 	penis,
 	prison,
 	acid,
+	acidblob,
 	wet_cave,
-	wet_normal
+	normal_wet,
+	pulsating
 }
 
 var current_area: BodyAreaMusic = BodyAreaMusic.stomach #what area of the world the player is at
-var current_ambience: AmbienceMusic = AmbienceMusic.wet_normal
+var current_ambience: AmbienceMusic = AmbienceMusic.normal_wet
 var music_volume: int
 var sfx_volume: int

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/garbage_area.mp3-ee2d34c2e77fda0ee3e7404685f7
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

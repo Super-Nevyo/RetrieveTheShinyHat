@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/acid_ambience.mp3-34b6c7a691190a70a459fedff07
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

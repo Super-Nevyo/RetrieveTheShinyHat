@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/prison_ambience.mp3-e4019df26548fa81dbc89eba5
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

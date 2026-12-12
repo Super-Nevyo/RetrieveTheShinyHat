@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/acidamb.mp3-6b6fcff729c988d1172df4c564ff9f6d.
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

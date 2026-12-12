@@ -38,6 +38,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kw6nx"]
+size = Vector2(11, 137)
+
 [node name="StomachWaterfall" type="Node2D" unique_id=2047632928]
 
 [node name="waterfall" type="AnimatedSprite2D" parent="." unique_id=2085438435]
@@ -46,3 +49,9 @@ animation = &"normal"
 autoplay = "normal"
 frame = 2
 frame_progress = 0.10671994
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1920823069]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=833442228]
+position = Vector2(-4, -3)
+shape = SubResource("RectangleShape2D_kw6nx")

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/penis_ambience.mp3-f84259ced875cb0e122978d6d6
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

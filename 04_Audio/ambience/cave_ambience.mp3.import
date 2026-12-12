@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/cave_ambience.mp3-84fd91125dc9a056492ac1df7dd
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

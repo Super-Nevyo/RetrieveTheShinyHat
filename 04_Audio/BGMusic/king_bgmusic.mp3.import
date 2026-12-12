@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/king_bgmusic.mp3-21fd96e83b1d4a1a261bb21dc04e
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
