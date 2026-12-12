@@ -125,6 +125,9 @@ position = Vector2(814, 935)
 rotation = 1.5707964
 DoorMovePosition = Vector2(-244, 0)
 move_speed = 0.25
+stops_at_player = true
+player_crush_check_size = Vector2(60, 30)
+ray_start_offsets = Array[Vector2]([Vector2(0, -42), Vector2(0, 42), Vector2(0, 0)])
 signal_id = 42
 
 [node name="Door5" parent="." unique_id=1364895112 instance=ExtResource("13_rg0cf")]

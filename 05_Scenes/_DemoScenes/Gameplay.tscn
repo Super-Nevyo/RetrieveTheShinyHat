@@ -325,6 +325,13 @@ exit_a_id = "starting_exit_e"
 room_b = NodePath("../../45_Umbrella")
 exit_b_id = "umbrella_exit_w"
 
+[node name="Starting_Boss" type="Node2D" parent="WorldMap/Connections_Stomach" unique_id=1546071209 node_paths=PackedStringArray("room_a", "room_b")]
+script = ExtResource("6_jsr1b")
+room_a = NodePath("../../44_StartingRoom")
+exit_a_id = "starting_exit_w"
+room_b = NodePath("../../43_Meta03")
+exit_b_id = "boss_exit_e"
+
 [node name="Starting_DoorSecret" type="Node2D" parent="WorldMap/Connections_Stomach" unique_id=1878016424 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
 room_a = NodePath("../../44_StartingRoom")
