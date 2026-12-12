@@ -8,6 +8,7 @@
 [node name="AcidTiles" unique_id=1959433390 instance=ExtResource("1_a1qg8")]
 
 [node name="AcidTiles" type="TileMapLayer" parent="." index="0" unique_id=298198251]
+z_index = 5
 tile_set = ExtResource("2_hmn6h")
 
 [node name="Area2D" parent="." index="1" unique_id=1010538046]
@@ -18,8 +19,8 @@ acid_tick_dmg = 0.05
 
 [node name="AcidSFX" type="AudioStreamPlayer2D" parent="Surface" parent_id_path=PackedInt32Array(368556039) index="0" unique_id=1321945609]
 stream = ExtResource("4_4yuhq")
-volume_db = -8.0
-pitch_scale = 0.9
+volume_db = -10.0
+pitch_scale = 0.6
 autoplay = true
-max_distance = 1500.0
+max_distance = 1000.0
 bus = &"sfx"

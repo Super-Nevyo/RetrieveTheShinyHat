@@ -22,7 +22,7 @@
 [ext_resource type="Script" uid="uid://dvmlf5pudw6e2" path="res://01_Scripts/WorldInteractions/RoomPersistances.gd" id="9_e2ro4"]
 [ext_resource type="PackedScene" uid="uid://cn2rn15pdxosc" path="res://02_Prefabs/UIPrefabs/GameHud.tscn" id="9_e8wdy"]
 [ext_resource type="AudioStream" uid="uid://bo8jkq8lnt64n" path="res://04_Audio/ambience/acid_ambience.mp3" id="9_nhoo5"]
-[ext_resource type="AudioStream" uid="uid://yukleu3axwoa" path="res://04_Audio/ambience/wetcave_ambience.mp3" id="10_4ca2m"]
+[ext_resource type="AudioStream" uid="uid://cy5bvn4lfddv5" path="res://04_Audio/ambience/wetcave_ambience_vol25.mp3" id="10_qul75"]
 [ext_resource type="PackedScene" uid="uid://cmpt0gso53exw" path="res://05_Scenes/_DemoScenes/54_FirstMeta_02.tscn" id="11_d06w4"]
 [ext_resource type="AudioStream" uid="uid://ql16x7gpbdvq" path="res://04_Audio/ambience/wet_ambience.mp3" id="11_smpwi"]
 [ext_resource type="AudioStream" uid="uid://b04ukv2vh0g5d" path="res://04_Audio/ambience/penis_ambience.mp3" id="12_qul75"]
@@ -35,7 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://crgcipow1e6ju" path="res://05_Scenes/_DemoScenes/37_DoubleRoom.tscn" id="16_d06w4"]
 [ext_resource type="AudioStream" uid="uid://cp2jmv4nwiq0" path="res://04_Audio/ambience/village_ambience.mp3" id="16_pos2f"]
 [ext_resource type="AudioStream" uid="uid://bfqjwgersw4lb" path="res://04_Audio/ambience/pulsating_inside.mp3" id="17_qg18k"]
-[ext_resource type="AudioStream" uid="uid://ck0xnanuvdh08" path="res://04_Audio/ambience/cave_ambience.mp3" id="18_l5occ"]
+[ext_resource type="AudioStream" uid="uid://bli6ujj2xoixd" path="res://04_Audio/ambience/cave_ambience_vol25.mp3" id="18_qul75"]
 [ext_resource type="PackedScene" uid="uid://dtgjc7knqfqjo" path="res://05_Scenes/_DemoScenes/43_BossMeta.tscn" id="18_xfc6e"]
 [ext_resource type="PackedScene" uid="uid://bj7ujjc4t7fue" path="res://05_Scenes/_DemoScenes/28_Mouth.tscn" id="20_pi4ka"]
 [ext_resource type="PackedScene" uid="uid://di8vip0hhu47o" path="res://05_Scenes/_DemoScenes/39_Tumor39.tscn" id="21_3c0bm"]
@@ -126,10 +126,10 @@ clip_8/name = &"pulsating"
 clip_8/stream = ExtResource("17_qg18k")
 clip_8/auto_advance = 0
 clip_9/name = &"cave"
-clip_9/stream = ExtResource("18_l5occ")
+clip_9/stream = ExtResource("18_qul75")
 clip_9/auto_advance = 0
 clip_10/name = &"wet_cave"
-clip_10/stream = ExtResource("10_4ca2m")
+clip_10/stream = ExtResource("10_qul75")
 clip_10/auto_advance = 0
 clip_11/name = &"normal_wet"
 clip_11/stream = ExtResource("11_smpwi")
@@ -166,7 +166,7 @@ ambience = Dictionary[int, StringName]({
 
 [node name="BgMusic" type="AudioStreamPlayer" parent="AudioManager" unique_id=1141927300]
 stream = SubResource("AudioStreamInteractive_82ie3")
-volume_db = -25.0
+volume_db = -20.0
 autoplay = true
 bus = &"music"
 
@@ -642,13 +642,6 @@ room_a = NodePath("../../55_TumEntrance")
 exit_a_id = "55_exit_s"
 room_b = NodePath("../../63_3Platforms")
 exit_b_id = "63_exit_n"
-
-[node name="56_64" type="Node2D" parent="WorldMap/Connections_Tumor" unique_id=2063028151 node_paths=PackedStringArray("room_a", "room_b")]
-script = ExtResource("6_jsr1b")
-room_a = NodePath("../../56_TumKid")
-exit_a_id = "56_exit_s"
-room_b = NodePath("../../64_PenEnd")
-exit_b_id = "64_exit_n"
 
 [node name="Connections_Penis" type="Node2D" parent="WorldMap" unique_id=305495626]
 

@@ -201,6 +201,12 @@ position = Vector2(1344, 144)
 attached_ids = Array[int]([511])
 activation_amount = Array[float]([1.0])
 
+[node name="PressurePlate2" parent="." unique_id=60007014 instance=ExtResource("13_yjdwt")]
+position = Vector2(864, 113)
+rotation = 3.1415927
+attached_ids = Array[int]([512, 513, 514])
+activation_amount = Array[float]([1.0, 1.0, 1.0])
+
 [node name="Door" parent="." unique_id=425038002 instance=ExtResource("14_bogl8")]
 position = Vector2(648, 144)
 DoorMovePosition = Vector2(0, 0)
