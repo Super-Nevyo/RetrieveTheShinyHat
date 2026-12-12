@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/insectfly_2.mp3-25178ddf44fcae438e629000b1a65
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

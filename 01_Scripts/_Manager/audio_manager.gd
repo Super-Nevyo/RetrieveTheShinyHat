@@ -16,6 +16,11 @@ var current_ambience_area: int = -1
 	##GlobalAudio.BodyAreaMusic.penis_boss: "boss_music"
 	#}
 	
+func _ready() -> void:
+	var target_volume = bg_music_player.volume_db
+	bg_music_player.volume_db = -60
+	var fade = create_tween()
+	fade.tween_property(bg_music_player, "volume_db", target_volume, 1.2)
 
 func _process(_delta: float) -> void:
 	if current_area != GlobalAudio.current_area:

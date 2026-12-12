@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dc1twfdva4fk"]
 
 [ext_resource type="Texture2D" uid="uid://buwlq4tdntn3d" path="res://03_Art/Environment/acid.png" id="1_6vdcn"]
+[ext_resource type="Script" uid="uid://cqul4etn4bj1" path="res://01_Scripts/Hazards/hitbox.gd" id="2_xgk8l"]
+[ext_resource type="AudioStream" uid="uid://b7sw4tyvdrye2" path="res://04_Audio/SFX/waterfall.mp3" id="3_dg37c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6vdcn"]
 atlas = ExtResource("1_6vdcn")
@@ -51,7 +53,17 @@ frame = 2
 frame_progress = 0.10671994
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1920823069]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_xgk8l")
+damage = 5.0
+enemy_dmg = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=833442228]
 position = Vector2(-4, -3)
 shape = SubResource("RectangleShape2D_kw6nx")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1771572580]
+stream = ExtResource("3_dg37c")
+autoplay = true
+bus = &"sfx"

@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://8lj6ed3g4muu"]
 
 [ext_resource type="Texture2D" uid="uid://b4xj07x2j4dvn" path="res://03_Art/Environment/greenchar.png" id="1_7vb2d"]
+[ext_resource type="AudioStream" uid="uid://cfgwhsr0v54ux" path="res://04_Audio/SFX/insectfly_1.mp3" id="2_yxyp0"]
+[ext_resource type="AudioStream" uid="uid://drq2infqyxdcu" path="res://04_Audio/SFX/insectfly_2.mp3" id="3_npfca"]
+[ext_resource type="AudioStream" uid="uid://81gvp67uyntc" path="res://04_Audio/SFX/insectfly_3.mp3" id="4_7xjof"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f5gfx"]
 atlas = ExtResource("1_7vb2d")
-region = Rect2(864, 1584, 144, 144)
+region = Rect2(48, 48, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vb2d"]
 atlas = ExtResource("1_7vb2d")
@@ -46,15 +49,22 @@ _data = {
 &"Idle": SubResource("Animation_2iy52")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hh606"]
+random_pitch = 1.0656005
+streams_count = 3
+stream_0/stream = ExtResource("2_yxyp0")
+stream_1/stream = ExtResource("3_npfca")
+stream_2/stream = ExtResource("4_7xjof")
+
 [node name="NPC" type="Node2D" unique_id=1165094115]
 z_index = 25
 scale = Vector2(1.5, 1.5)
 
 [node name="guard_full" type="Sprite2D" parent="." unique_id=2070923657]
-visible = false
 texture = SubResource("AtlasTexture_f5gfx")
 
 [node name="wings" type="Sprite2D" parent="." unique_id=506898172]
+visible = false
 
 [node name="wings_1" type="Sprite2D" parent="wings" unique_id=164719413]
 texture = SubResource("AtlasTexture_7vb2d")
@@ -63,6 +73,7 @@ texture = SubResource("AtlasTexture_7vb2d")
 texture = SubResource("AtlasTexture_v7xet")
 
 [node name="body" type="Sprite2D" parent="." unique_id=1134838932]
+visible = false
 texture = SubResource("AtlasTexture_2iy52")
 
 [node name="armor" type="Sprite2D" parent="body" unique_id=631594094]
@@ -84,3 +95,11 @@ texture = SubResource("AtlasTexture_0omhu")
 
 [node name="pieces_animation" type="AnimationPlayer" parent="." unique_id=1587871622]
 libraries/ = SubResource("AnimationLibrary_wwkfc")
+
+[node name="FlySFX" type="AudioStreamPlayer2D" parent="." unique_id=1736822246]
+stream = SubResource("AudioStreamRandomizer_hh606")
+volume_db = 2.0
+pitch_scale = 1.3
+autoplay = true
+max_distance = 1000.0
+bus = &"sfx"

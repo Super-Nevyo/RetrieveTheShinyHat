@@ -166,7 +166,7 @@ ambience = Dictionary[int, StringName]({
 
 [node name="BgMusic" type="AudioStreamPlayer" parent="AudioManager" unique_id=1141927300]
 stream = SubResource("AudioStreamInteractive_82ie3")
-volume_db = -21.0
+volume_db = -25.0
 autoplay = true
 bus = &"music"
 
@@ -177,7 +177,7 @@ bus = &"sfx"
 
 [node name="Ambience" type="AudioStreamPlayer" parent="AudioManager" unique_id=1437915595]
 stream = SubResource("AudioStreamInteractive_8807i")
-volume_db = -17.0
+volume_db = -10.0
 autoplay = true
 bus = &"ambience"
 
@@ -290,7 +290,7 @@ position = Vector2(-4, 0)
 script = ExtResource("5_khsvw")
 room_id = "48"
 room_scene = ExtResource("24_tpl70")
-music_area = 7
+music_area = 6
 ambience = 6
 
 [node name="49_PenBoss" type="Node2D" parent="WorldMap" unique_id=1399436137]

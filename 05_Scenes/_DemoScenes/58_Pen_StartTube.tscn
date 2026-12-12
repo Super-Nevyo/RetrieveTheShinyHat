@@ -285,13 +285,9 @@ position = Vector2(948, 972)
 z_index = 0
 position = Vector2(816, 972)
 
-[node name="Spikes4" parent="." unique_id=895135187 instance=ExtResource("10_hdjj0")]
-z_index = 0
-position = Vector2(1440, 972)
-
 [node name="Spikes5" parent="." unique_id=1284057173 instance=ExtResource("10_hdjj0")]
 z_index = 0
-position = Vector2(1584, 972)
+position = Vector2(1680, 972)
 
 [node name="pipes" type="Node" parent="." unique_id=736678440]
 
@@ -524,10 +520,10 @@ exit_side = 3
 position = Vector2(1032, 888)
 
 [node name="Door5" parent="." unique_id=1685783483 instance=ExtResource("12_u8g2s")]
-position = Vector2(1512, 876)
+position = Vector2(1464, 876)
 
 [node name="Door6" parent="." unique_id=1291491366 instance=ExtResource("12_u8g2s")]
-position = Vector2(1512, 876)
+position = Vector2(1464, 876)
 DoorMovePosition = Vector2(0, 100)
 move_speed = 1.0
 signal_id = 583
@@ -582,11 +578,11 @@ puzzle_id = "switch58_2"
 
 [node name="Spikes10" parent="." unique_id=827291398 instance=ExtResource("14_sfbnq")]
 z_index = 0
-position = Vector2(1212, 192)
+position = Vector2(1188, 192)
 
 [node name="Spikes11" parent="." unique_id=621805281 instance=ExtResource("14_sfbnq")]
 z_index = 0
-position = Vector2(1096, 96)
+position = Vector2(1032, 96)
 rotation = 3.1415927
 
 [node name="PressurePlate" parent="." unique_id=1796088267 instance=ExtResource("15_clryb")]

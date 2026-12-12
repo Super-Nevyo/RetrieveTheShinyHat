@@ -313,11 +313,21 @@ position = Vector2(1392, 192)
 
 [node name="Spikes22" parent="Spikes" unique_id=974064926 instance=ExtResource("9_1dono")]
 z_index = -1
-position = Vector2(552, 1008)
+position = Vector2(564, 1008)
 
 [node name="Spikes23" parent="Spikes" unique_id=1762956898 instance=ExtResource("9_1dono")]
 z_index = -1
 position = Vector2(588, 1008)
+
+[node name="Spikes26" parent="Spikes" unique_id=948757684 instance=ExtResource("9_1dono")]
+z_index = -1
+position = Vector2(807, 912)
+rotation = 3.1415927
+
+[node name="Spikes27" parent="Spikes" unique_id=1117332164 instance=ExtResource("9_1dono")]
+z_index = -1
+position = Vector2(792, 912)
+rotation = 3.1415927
 
 [node name="Spikes13" parent="Spikes" unique_id=1231903395 instance=ExtResource("9_1dono")]
 z_index = -1
@@ -334,11 +344,6 @@ position = Vector2(671, 192)
 [node name="Spikes16" parent="Spikes" unique_id=1351412950 instance=ExtResource("9_1dono")]
 z_index = -1
 position = Vector2(695, 192)
-
-[node name="Spikes9" parent="Spikes" unique_id=1720627 instance=ExtResource("12_ucuk5")]
-z_index = -1
-position = Vector2(743, 948)
-rotation = -3.1415925
 
 [node name="Spikes10" parent="Spikes" unique_id=1031130345 instance=ExtResource("12_ucuk5")]
 z_index = -1
@@ -582,18 +587,12 @@ z_index = 1
 position = Vector2(432, 480)
 rotation = 1.5707964
 shape = 0
+exit_side = 2
 
 [node name="pipe_piece51" parent="Pipes" unique_id=1354258660 instance=ExtResource("13_5jyj5")]
 z_index = 1
 position = Vector2(432, 432)
 shape = 1
-
-[node name="pipe_piece14" parent="Pipes" unique_id=2020793912 instance=ExtResource("13_5jyj5")]
-z_index = 1
-position = Vector2(432, 528)
-rotation = 1.5707964
-shape = 0
-exit_side = 2
 
 [node name="pipe_piece2" parent="Pipes" unique_id=1332156290 instance=ExtResource("13_5jyj5")]
 z_index = 1

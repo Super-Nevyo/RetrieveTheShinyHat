@@ -29,6 +29,10 @@ func _physics_process(delta: float) -> void:
 			Door.position = lerp(DoorStartPosition, DoorMovePosition, step)
 			if abs((DoorMovePosition - Door.position).length())<0.1:
 				has_reached_position = true
+			if has_reached_position:
+				$StaticBody2D/SFX.stop()
+			elif not $StaticBody2D/SFX.playing:
+				$StaticBody2D/SFX.play()
 		else:
 			step = clamp(step - move_speed * delta,0,1)
 			#Door.position = Vector2(smoothstep(Door.position.x, DoorStartPosition.x, abs(DoorStartPosition.x - DoorMovePosition.x) * move_speed),smoothstep(Door.position.y, DoorStartPosition.y, abs(DoorStartPosition.y - DoorMovePosition.y) * move_speed))

@@ -5,7 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://drylhe8xfyw8m" path="res://03_Art/UI/_Branding/bgwavy.png" id="3_3hdrx"]
 [ext_resource type="FontFile" uid="uid://btay63b8ca008" path="res://06_Extras/Fonts/BubbleStone-5yAXB.otf" id="4_mjlf4"]
 [ext_resource type="Texture2D" uid="uid://bkjr4b7le7nvc" path="res://03_Art/UI/_Branding/buttons.png" id="5_om0uv"]
+[ext_resource type="FontFile" uid="uid://mnrlcjoprmnp" path="res://06_Extras/Fonts/MBJ Chunky.ttf" id="5_yqkip"]
 [ext_resource type="Script" uid="uid://cvucxfbhkiu28" path="res://01_Scripts/SpecialThings/buttons.gd" id="6_yqkip"]
+[ext_resource type="AudioStream" uid="uid://bwf6mbf0ugwbs" path="res://04_Audio/BGMusic/fetus_bgmusic.mp3" id="7_mjlf4"]
+[ext_resource type="AudioStream" uid="uid://b0wiiloxqqv7g" path="res://04_Audio/SFX/button_menu.mp3" id="8_om0uv"]
+[ext_resource type="AudioStream" uid="uid://b10e4ojxdy54n" path="res://04_Audio/SFX/youwin_screen_sfx.mp3" id="10_yqkip"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xpr34"]
 shader = ExtResource("2_plv5g")
@@ -97,8 +101,34 @@ theme_override_constants/outline_size = 45
 theme_override_constants/shadow_outline_size = 50
 theme_override_fonts/font = ExtResource("4_mjlf4")
 theme_override_font_sizes/font_size = 150
-text = "THANKS FOR
-PLAYING!"
+text = "YOU WON!"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Subtitle" type="Label" parent="." unique_id=670396135]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -683.0
+offset_top = -140.0
+offset_right = 683.0
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8095043, 0.93821955, 0.98462194, 1)
+theme_override_colors/font_outline_color = Color(0.027742447, 0.1061456, 0.13145399, 1)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 45
+theme_override_constants/shadow_outline_size = 50
+theme_override_fonts/font = ExtResource("5_yqkip")
+theme_override_font_sizes/font_size = 60
+text = "Thanks for Playing!"
 horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
@@ -157,6 +187,28 @@ stretch_mode = 5
 script = ExtResource("6_yqkip")
 hover_scale = 1.4
 duration = 0.1
+
+[node name="MainMusic" type="AudioStreamPlayer2D" parent="." unique_id=301348519]
+stream = ExtResource("7_mjlf4")
+pitch_scale = 0.8
+autoplay = true
+bus = &"music"
+
+[node name="ButtonsSFX" type="AudioStreamPlayer2D" parent="." unique_id=291256742]
+stream = ExtResource("8_om0uv")
+volume_db = -1.0
+pitch_scale = 0.8
+bus = &"music"
+
+[node name="HoverSFX" type="AudioStreamPlayer2D" parent="." unique_id=24926457]
+stream = ExtResource("8_om0uv")
+bus = &"music"
+
+[node name="WinSFX" type="AudioStreamPlayer2D" parent="." unique_id=1264902807]
+stream = ExtResource("10_yqkip")
+volume_db = 12.0
+autoplay = true
+bus = &"sfx"
 
 [connection signal="pressed" from="VContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VContainer/Quit" to="." method="_on_quit_button_pressed"]

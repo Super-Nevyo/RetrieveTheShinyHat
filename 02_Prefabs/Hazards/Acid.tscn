@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://vcn01q1ejf05" path="res://02_Prefabs/Hazards/Liquid.tscn" id="1_a1qg8"]
 [ext_resource type="Script" uid="uid://dkwp36q5o6wvu" path="res://01_Scripts/Hazards/Acid.gd" id="2_c7ygb"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="2_hmn6h"]
+[ext_resource type="AudioStream" uid="uid://bo8jkq8lnt64n" path="res://04_Audio/ambience/acid_ambience.mp3" id="4_4yuhq"]
 
 [node name="AcidTiles" unique_id=1959433390 instance=ExtResource("1_a1qg8")]
 
@@ -14,3 +15,11 @@ visible = false
 collision_mask = 95
 script = ExtResource("2_c7ygb")
 acid_tick_dmg = 0.05
+
+[node name="AcidSFX" type="AudioStreamPlayer2D" parent="Surface" parent_id_path=PackedInt32Array(368556039) index="0" unique_id=1321945609]
+stream = ExtResource("4_4yuhq")
+volume_db = -8.0
+pitch_scale = 0.9
+autoplay = true
+max_distance = 1500.0
+bus = &"sfx"

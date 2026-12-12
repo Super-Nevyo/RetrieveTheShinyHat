@@ -7,6 +7,9 @@
 [ext_resource type="FontFile" uid="uid://mnrlcjoprmnp" path="res://06_Extras/Fonts/MBJ Chunky.ttf" id="3_nif83"]
 [ext_resource type="FontFile" uid="uid://btay63b8ca008" path="res://06_Extras/Fonts/BubbleStone-5yAXB.otf" id="3_p0pf2"]
 [ext_resource type="Script" uid="uid://cvucxfbhkiu28" path="res://01_Scripts/SpecialThings/buttons.gd" id="7_qafwo"]
+[ext_resource type="AudioStream" uid="uid://bwf6mbf0ugwbs" path="res://04_Audio/BGMusic/fetus_bgmusic.mp3" id="8_1jmy5"]
+[ext_resource type="AudioStream" uid="uid://b0wiiloxqqv7g" path="res://04_Audio/SFX/button_menu.mp3" id="9_umwtk"]
+[ext_resource type="AudioStream" uid="uid://bxlreuu41heuc" path="res://04_Audio/SFX/player_dead.mp3" id="10_umwtk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1jmy5"]
 shader = ExtResource("2_s5lql")
@@ -184,6 +187,29 @@ stretch_mode = 5
 script = ExtResource("7_qafwo")
 hover_scale = 1.4
 duration = 0.1
+
+[node name="MainMusic" type="AudioStreamPlayer2D" parent="." unique_id=1608544168]
+stream = ExtResource("8_1jmy5")
+pitch_scale = 0.4
+autoplay = true
+bus = &"music"
+
+[node name="ButtonsSFX" type="AudioStreamPlayer2D" parent="." unique_id=712575779]
+stream = ExtResource("9_umwtk")
+volume_db = -1.0
+pitch_scale = 0.8
+bus = &"music"
+
+[node name="HoverSFX" type="AudioStreamPlayer2D" parent="." unique_id=1249397769]
+stream = ExtResource("9_umwtk")
+bus = &"music"
+
+[node name="WinSFX" type="AudioStreamPlayer2D" parent="." unique_id=2141775235]
+stream = ExtResource("10_umwtk")
+volume_db = 20.0
+pitch_scale = 0.7
+autoplay = true
+bus = &"sfx"
 
 [connection signal="pressed" from="VContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VContainer/Quit" to="." method="_on_quit_button_pressed"]

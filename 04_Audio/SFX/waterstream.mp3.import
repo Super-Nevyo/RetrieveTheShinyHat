@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/waterstream.mp3-f4d916a73971c146fea95bacbaa13
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj381g2apxkgs" path="res://01_Scripts/Puzzle/door.gd" id="1_q8kmd"]
 [ext_resource type="Texture2D" uid="uid://cu34m48slx3he" path="res://03_Art/Environment/unique.png" id="2_w2kht"]
+[ext_resource type="AudioStream" uid="uid://dh2xatvmdew1" path="res://04_Audio/SFX/doormove.mp3" id="3_6brht"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_w2kht"]
 
@@ -25,3 +26,8 @@ position = Vector2(-2, 0)
 texture = ExtResource("2_w2kht")
 region_enabled = true
 region_rect = Rect2(384, 336, 48, 96)
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="StaticBody2D" unique_id=739172300]
+stream = ExtResource("3_6brht")
+volume_db = 5.0
+bus = &"sfx"

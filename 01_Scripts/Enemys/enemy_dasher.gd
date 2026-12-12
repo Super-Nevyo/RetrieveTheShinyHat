@@ -34,6 +34,7 @@ func update(enemy : Enemy, info : Dictionary):
 
 func start(enemy : Enemy, info : Dictionary):
 	info["dash_hit_wall"] = false
+	enemy.get_node("SFX").play()
 	enemy.gravity_scale = 0
 	info["dash"] = enemy.global_position
 	enemy.linear_velocity = Vector2.ZERO

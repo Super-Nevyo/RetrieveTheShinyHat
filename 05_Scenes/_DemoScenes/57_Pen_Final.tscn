@@ -357,7 +357,7 @@ rotation = -1.5707964
 
 [node name="Spikes12" parent="Spikes" unique_id=362188909 instance=ExtResource("17_e85x6")]
 z_index = -1
-position = Vector2(648, 384)
+position = Vector2(648, 347)
 rotation = -1.5707964
 
 [node name="Door" parent="." unique_id=1422853810 instance=ExtResource("13_ac7fn")]
