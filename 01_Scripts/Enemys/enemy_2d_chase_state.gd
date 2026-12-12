@@ -7,13 +7,13 @@ class_name ChaseState
 @export var distance_to_attack : float = 100
 @export var state_ref : String = "currentstate"
 @export var attack_state : enums.enemy_states = enums.enemy_states.ATTACK
+@export var unreachable_state : enums.enemy_states = enums.enemy_states.RETURN
 @export var layer_to_remove : int = 1
 @export var movement_stats : EnemyMovmentStats
 @export var damping : float = 5
 @export var min_timer_time : float = 0.5
 @export var timer_rate_of_change : float = 0.002
 
-const _script = preload("res://01_Scripts/Enemys/guard_nav_agent.gd")
 
 func update(enemy : Enemy, info : Dictionary):
 	var dir = enemy.to_local(info[nav_agent_ref].get_next_path_position())
@@ -21,6 +21,10 @@ func update(enemy : Enemy, info : Dictionary):
 	enemy.linear_velocity += dir * (movement_stats.move_speed - enemy.linear_velocity.length()) * movement_stats.accel_ratio
 	var temp_distance = info[nav_agent_ref].get_path_length()
 	if temp_distance != 0:
+		if info[nav_agent_ref].is_navigation_finished():
+			if !info[nav_agent_ref].is_target_reachable():
+				info[state_ref] = unreachable_state
+				return
 		#info[timer_ref].wait_time = temp_distance * timer_rate_of_change + min_timer_time
 		if temp_distance < distance_to_attack:
 			info[state_ref] = attack_state

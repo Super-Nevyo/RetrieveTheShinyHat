@@ -208,7 +208,7 @@ layout_mode = 2
 text = "text goes here"
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1170304834]
-position = Vector2(777, 425)
+position = Vector2(796, 425)
 script = ExtResource("11_i6lf4")
 MyStateMachine = SubResource("Resource_p2tw8")
 
