@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b4u0hoylc66be"
+path="res://.godot/imported/ES_Animals, Insect, Unknown Insect, Fly Around, Buzz - Epidemic Sound - 4623-8355.wav-5534160f04b579c44867b7800322cdde.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Animals, Insect, Unknown Insect, Fly Around, Buzz - Epidemic Sound - 4623-8355.wav"
+dest_files=["res://.godot/imported/ES_Animals, Insect, Unknown Insect, Fly Around, Buzz - Epidemic Sound - 4623-8355.wav-5534160f04b579c44867b7800322cdde.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

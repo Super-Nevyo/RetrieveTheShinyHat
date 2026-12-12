@@ -5,7 +5,7 @@ load_path = "res://.godot/imported/greenunique.png-2fa847ddc373727873118b3400725
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
 atlas = SubResource("CompressedTexture2D_ovgsa")
-region = Rect2(96, 48, 528, 336)
+region = Rect2(96, 48, 528, 384)
 
 [node name="House01" type="Node2D" unique_id=2082656056]
 

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/swimming1.mp3-0126de18617b54261c3f29436bd3519
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

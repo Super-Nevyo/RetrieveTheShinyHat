@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="1_31x07"]
 [ext_resource type="Script" uid="uid://bnje7iyop20vr" path="res://01_Scripts/Hazards/Liquid.gd" id="1_g654g"]
+[ext_resource type="AudioStream" uid="uid://cvocpn7lgtke5" path="res://04_Audio/SFX/waterstream.mp3" id="3_wfci1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
 size = Vector2(500, 300)
@@ -22,6 +23,12 @@ shape = SubResource("RectangleShape2D_qsmb2")
 
 [node name="Surface" type="Marker2D" parent="." unique_id=368556039]
 position = Vector2(0, -10)
+
+[node name="WaterSFX" type="AudioStreamPlayer2D" parent="Surface" unique_id=227500491]
+stream = ExtResource("3_wfci1")
+autoplay = true
+max_distance = 1000.0
+bus = &"sfx"
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]

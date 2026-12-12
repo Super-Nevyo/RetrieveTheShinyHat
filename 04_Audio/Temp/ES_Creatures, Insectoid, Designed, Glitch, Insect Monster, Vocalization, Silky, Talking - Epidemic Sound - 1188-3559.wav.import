@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d0fw85wmomlji"
+path="res://.godot/imported/ES_Creatures, Insectoid, Designed, Glitch, Insect Monster, Vocalization, Silky, Talking - Epidemic Sound - 1188-3559.wav-0ae8a166ef68e8cb713cd9380a2980ee.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Creatures, Insectoid, Designed, Glitch, Insect Monster, Vocalization, Silky, Talking - Epidemic Sound - 1188-3559.wav"
+dest_files=["res://.godot/imported/ES_Creatures, Insectoid, Designed, Glitch, Insect Monster, Vocalization, Silky, Talking - Epidemic Sound - 1188-3559.wav-0ae8a166ef68e8cb713cd9380a2980ee.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -4,19 +4,28 @@
 [ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="3_aydsc"]
 [ext_resource type="Script" uid="uid://c8jhfob34xjcm" path="res://01_Scripts/WorldInteractions/AttackHitbox.gd" id="3_md7ae"]
 [ext_resource type="AudioStream" uid="uid://bv5lxximpw3k1" path="res://04_Audio/SFX/PlayerSFX/jump1.mp3" id="6_0gpal"]
+[ext_resource type="AudioStream" uid="uid://1ul7d57w42nr" path="res://04_Audio/SFX/walk1.mp3" id="6_5lr4t"]
 [ext_resource type="AudioStream" uid="uid://clhcrsb6lx5wb" path="res://04_Audio/SFX/PlayerSFX/swimming1.mp3" id="6_qslpj"]
 [ext_resource type="AudioStream" uid="uid://by4b4ry8rr8oc" path="res://04_Audio/SFX/PlayerSFX/alienjump.mp3" id="6_xc1es"]
 [ext_resource type="AudioStream" uid="uid://inb6ui6pwu3e" path="res://04_Audio/SFX/PlayerSFX/swimming2.mp3" id="7_0eu4l"]
+[ext_resource type="AudioStream" uid="uid://dacyodjl83qai" path="res://04_Audio/SFX/walk2.mp3" id="7_ewfnj"]
 [ext_resource type="AudioStream" uid="uid://bjsp8enfr1g3w" path="res://04_Audio/SFX/PlayerSFX/jump2.mp3" id="7_nt5uo"]
 [ext_resource type="AudioStream" uid="uid://dkhuq10osms64" path="res://04_Audio/SFX/PlayerSFX/alienjump1.mp3" id="7_sudbt"]
 [ext_resource type="AudioStream" uid="uid://digtlj4rc32kv" path="res://04_Audio/SFX/PlayerSFX/alienjump2.mp3" id="8_0gpal"]
+[ext_resource type="AudioStream" uid="uid://cej17i1yg1y1s" path="res://04_Audio/SFX/walk3.mp3" id="8_f5tbo"]
 [ext_resource type="AudioStream" uid="uid://cu6qdj0nspq01" path="res://04_Audio/SFX/PlayerSFX/swimming3.mp3" id="8_kb8hf"]
 [ext_resource type="Script" uid="uid://nehtne8q7s46" path="res://01_Scripts/Inventory/item_interactor.gd" id="9_0eu4l"]
+[ext_resource type="AudioStream" uid="uid://daay8gal0xxjs" path="res://04_Audio/SFX/walk4.mp3" id="9_huvl2"]
 [ext_resource type="Texture2D" uid="uid://ch874kyhwaxoq" path="res://03_Art/Items/PlayerVisible/HeadUmbrella.png" id="10_kb8hf"]
 [ext_resource type="AudioStream" uid="uid://cwtr73nvx7l65" path="res://04_Audio/SFX/PlayerSFX/ouchy.mp3" id="11_dmcxg"]
 [ext_resource type="AudioStream" uid="uid://df2p33wrxqsi8" path="res://04_Audio/SFX/PlayerSFX/alientakedamage.mp3" id="12_gpf37"]
 [ext_resource type="AudioStream" uid="uid://bft3p3gcsyc7d" path="res://04_Audio/SFX/PlayerSFX/alienouch.mp3" id="13_5qys1"]
+[ext_resource type="AudioStream" uid="uid://bf4hh33w3t16j" path="res://04_Audio/SFX/whip1.mp3" id="14_hng6t"]
+[ext_resource type="AudioStream" uid="uid://dydkc2qivk2po" path="res://04_Audio/SFX/whip2.mp3" id="15_4af73"]
 [ext_resource type="Texture2D" uid="uid://brxf5idiokidd" path="res://03_Art/Items/PlayerVisible/Snorkel.png" id="16_gpf37"]
+[ext_resource type="AudioStream" uid="uid://ci540yv7dpuym" path="res://04_Audio/SFX/splush1.mp3" id="16_ii0vn"]
+[ext_resource type="AudioStream" uid="uid://c0ekvc4gj8wx1" path="res://04_Audio/SFX/splush2.mp3" id="17_awa51"]
+[ext_resource type="AudioStream" uid="uid://ct0ty7y3samp7" path="res://04_Audio/SFX/splush3.mp3" id="18_4msjd"]
 [ext_resource type="Script" uid="uid://tgdae14h1bd" path="res://01_Scripts/Player/player_animations.gd" id="18_5qys1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8wdy"]
@@ -340,6 +349,14 @@ stream_0/stream = ExtResource("6_qslpj")
 stream_1/stream = ExtResource("7_0eu4l")
 stream_2/stream = ExtResource("8_kb8hf")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5lr4t"]
+random_pitch = 1.0656005
+streams_count = 4
+stream_0/stream = ExtResource("6_5lr4t")
+stream_1/stream = ExtResource("7_ewfnj")
+stream_2/stream = ExtResource("8_f5tbo")
+stream_3/stream = ExtResource("9_huvl2")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2ol6n"]
 random_pitch = 1.0656005
 streams_count = 2
@@ -359,6 +376,19 @@ streams_count = 3
 stream_0/stream = ExtResource("11_dmcxg")
 stream_1/stream = ExtResource("12_gpf37")
 stream_2/stream = ExtResource("13_5qys1")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xv848"]
+random_pitch = 1.0656005
+streams_count = 2
+stream_0/stream = ExtResource("14_hng6t")
+stream_1/stream = ExtResource("15_4af73")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5lnuv"]
+random_pitch = 1.0656005
+streams_count = 3
+stream_0/stream = ExtResource("16_ii0vn")
+stream_1/stream = ExtResource("17_awa51")
+stream_2/stream = ExtResource("18_4msjd")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qsmb2"]
 
@@ -914,11 +944,21 @@ scale = Vector2(0.8, 0.8)
 
 [node name="Swim" type="AudioStreamPlayer2D" parent="PlayerAudio" unique_id=2073053707]
 stream = SubResource("AudioStreamRandomizer_kw6nx")
+volume_db = -2.0
+pitch_scale = 0.6
+max_distance = 100.0
+bus = &"sfx"
+
+[node name="Steps" type="AudioStreamPlayer2D" parent="PlayerAudio" unique_id=2050714441]
+stream = SubResource("AudioStreamRandomizer_5lr4t")
+volume_db = 6.0
+pitch_scale = 0.5
+max_distance = 300.0
 bus = &"sfx"
 
 [node name="Jump" type="AudioStreamPlayer2D" parent="PlayerAudio" unique_id=94710159]
 stream = SubResource("AudioStreamRandomizer_2ol6n")
-volume_db = -10.0
+volume_db = -8.0
 bus = &"sfx"
 
 [node name="JumpVoice" type="AudioStreamPlayer2D" parent="PlayerAudio" unique_id=1942217042]
@@ -929,6 +969,18 @@ bus = &"sfx"
 [node name="Hit" type="AudioStreamPlayer2D" parent="PlayerAudio" unique_id=1007436008]
 stream = SubResource("AudioStreamRandomizer_2jelw")
 volume_db = -5.0
+bus = &"sfx"
+
+[node name="Smack" type="AudioStreamPlayer2D" parent="PlayerAudio" unique_id=1343464566]
+stream = SubResource("AudioStreamRandomizer_xv848")
+volume_db = -10.0
+bus = &"sfx"
+
+[node name="Splash" type="AudioStreamPlayer2D" parent="PlayerAudio" unique_id=1317313579]
+stream = SubResource("AudioStreamRandomizer_5lnuv")
+volume_db = -5.0
+pitch_scale = 0.2
+max_distance = 1000.0
 bus = &"sfx"
 
 [node name="ItemInteractor" type="Area2D" parent="." unique_id=346615785]

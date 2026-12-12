@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://btn63lkbpm7sr"]
+
+[ext_resource type="PackedScene" uid="uid://c6edj3qh4klik" path="res://02_Prefabs/GreenArea/House_01.tscn" id="1_k5ygs"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ovgsa"]
+load_path = "res://.godot/imported/greenunique.png-2fa847ddc373727873118b3400725427.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vtjc"]
+atlas = SubResource("CompressedTexture2D_ovgsa")
+region = Rect2(96, 480, 528, 384)
+
+[node name="House01" unique_id=2082656056 instance=ExtResource("1_k5ygs")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1313689656]
+texture = SubResource("AtlasTexture_3vtjc")

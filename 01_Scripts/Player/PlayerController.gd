@@ -110,12 +110,15 @@ func _ready() -> void:
 	player_animations.item_animation()
 	attack_anim.animation_finished.connect(_on_attack_animation_finished)
 	finish_attack()
+	liquid_counter.water_entered.connect($PlayerAudio/Splash.play)
+	liquid_counter.water_exited.connect($PlayerAudio/Splash.play)
+	player_anim.frame_changed.connect(footsteps_anim)
 
 func _physics_process(delta: float) -> void:
 	if isdead:
 		return
 	
-	if bodies_of_water > 0:
+	if liquid_counter.bodies_of_water > 0:
 		if not swim_audio.playing:
 			swim_audio.play()
 	else:
@@ -173,6 +176,7 @@ func start_attack() -> void:
 	update_side()
 	is_attacking = true
 	attack_anim.play("Attack")
+	$PlayerAudio/Smack.play()
 	attack_anim.advance(0)
 
 func finish_attack():
@@ -185,6 +189,10 @@ func finish_attack():
 func _on_attack_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"Attack":
 		finish_attack()
+
+func footsteps_anim() -> void:
+	if player_anim.animation == &"Walk" and player_anim.frame == 1 and is_on_floor():
+		$PlayerAudio/Steps.play()
 
 func update_side()-> void:
 	if input_handler.direction.x !=0:

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dmf4et6ifb7yn"
+path="res://.godot/imported/ES_Water, Bubbles, Bubble Burst, Drip - Epidemic Sound - 1713-2102.wav-e5eacfce8a714474ab64da0e5b15ff74.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Water, Bubbles, Bubble Burst, Drip - Epidemic Sound - 1713-2102.wav"
+dest_files=["res://.godot/imported/ES_Water, Bubbles, Bubble Burst, Drip - Epidemic Sound - 1713-2102.wav-e5eacfce8a714474ab64da0e5b15ff74.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

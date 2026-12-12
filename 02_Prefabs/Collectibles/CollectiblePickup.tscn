@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c22jkd8brw0ic" path="res://01_Scripts/Collectibles/collectible_pickup.gd" id="1_sv01a"]
 [ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="2_p34lg"]
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="2_yl0rt"]
+[ext_resource type="AudioStream" uid="uid://di7s3b056h3ds" path="res://04_Audio/SFX/pop.mp3" id="4_uyonm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k5kcx"]
 atlas = ExtResource("2_p34lg")
@@ -32,3 +33,9 @@ texture = SubResource("AtlasTexture_srojb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=939049978]
 shape = SubResource("CircleShape2D_orkpj")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1889456544]
+stream = ExtResource("4_uyonm")
+volume_db = -9.0
+max_distance = 1000.0
+bus = &"music"

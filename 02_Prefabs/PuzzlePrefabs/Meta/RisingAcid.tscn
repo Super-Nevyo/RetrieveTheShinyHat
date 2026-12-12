@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bbwf1ljnfi7lu" path="res://01_Scripts/Puzzle/rising_acid.gd" id="1_pcag1"]
 [ext_resource type="PackedScene" uid="uid://da85jdonec7tu" path="res://02_Prefabs/Hazards/Acid.tscn" id="2_toi5b"]
+[ext_resource type="AudioStream" uid="uid://v67kpbpnow1m" path="res://04_Audio/SFX/rising_acid.mp3" id="3_tjuv2"]
+[ext_resource type="AudioStream" uid="uid://cxismie27onv5" path="res://04_Audio/SFX/waterdrain_2.mp3" id="4_j0m44"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_j0m44"]
+random_pitch = 1.0717734
+streams_count = 1
+stream_0/stream = ExtResource("3_tjuv2")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xn24b"]
+random_pitch = 1.0717734
+streams_count = 1
+stream_0/stream = ExtResource("4_j0m44")
 
 [node name="RisingAcid" type="Node2D" unique_id=364923058]
 z_index = 12
@@ -26,5 +38,19 @@ scale = Vector2(76.28, 51.079994)
 [node name="Surface" parent="LiquidTransform/Liquid" index="2" unique_id=368556039]
 position = Vector2(0, -533)
 gizmo_extents = 179.0
+
+[node name="SFXFill" type="AudioStreamPlayer2D" parent="." unique_id=347375046]
+stream = SubResource("AudioStreamRandomizer_j0m44")
+volume_db = 8.0
+pitch_scale = 0.8
+max_distance = 1200.0
+bus = &"sfx"
+
+[node name="SFXDrain" type="AudioStreamPlayer2D" parent="." unique_id=1608280486]
+stream = SubResource("AudioStreamRandomizer_xn24b")
+volume_db = 8.0
+pitch_scale = 0.8
+max_distance = 1200.0
+bus = &"sfx"
 
 [editable path="LiquidTransform/Liquid"]

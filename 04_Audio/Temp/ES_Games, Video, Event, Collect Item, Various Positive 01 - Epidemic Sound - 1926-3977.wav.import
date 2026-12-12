@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dcxar4hwsjs1d"
+path="res://.godot/imported/ES_Games, Video, Event, Collect Item, Various Positive 01 - Epidemic Sound - 1926-3977.wav-40b8aa5028278aeab3fa20dc7b9bc781.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Games, Video, Event, Collect Item, Various Positive 01 - Epidemic Sound - 1926-3977.wav"
+dest_files=["res://.godot/imported/ES_Games, Video, Event, Collect Item, Various Positive 01 - Epidemic Sound - 1926-3977.wav-40b8aa5028278aeab3fa20dc7b9bc781.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

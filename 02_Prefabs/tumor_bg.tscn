@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cftxccwkklnfd"]
+
+[ext_resource type="TileSet" uid="uid://07dl5o3vc8p6" path="res://03_Art/Environment/Stomach/bgstomach.tres" id="1_rpgl6"]
+[ext_resource type="Shader" uid="uid://bg7pgd1n7qb1p" path="res://06_Extras/Shaders/menu_bg.tres" id="2_kvt32"]
+[ext_resource type="Texture2D" uid="uid://in1roa5fnkwc" path="res://03_Art/Environment/GreenAreaEnv.png" id="3_rpgl6"]
+[ext_resource type="Texture2D" uid="uid://drylhe8xfyw8m" path="res://03_Art/UI/_Branding/bgwavy.png" id="4_kvt32"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o7nea"]
+shader = ExtResource("2_kvt32")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvt32"]
+atlas = ExtResource("3_rpgl6")
+region = Rect2(0, 0, 1536, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ls3jb"]
+atlas = ExtResource("4_kvt32")
+region = Rect2(0, 0, 1536, 1000)
+
+[node name="GreenBG" type="TileMapLayer" unique_id=1613371522]
+z_index = -10
+tile_set = ExtResource("1_rpgl6")
+collision_enabled = false
+collision_visibility_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="BackgroundArea" type="Sprite2D" parent="." unique_id=1999783040]
+modulate = Color(0.5040213, 0.025347952, 0.09850479, 1)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_o7nea")
+position = Vector2(1107, 553)
+texture = SubResource("AtlasTexture_kvt32")
+
+[node name="Darker" type="Sprite2D" parent="." unique_id=722689931]
+modulate = Color(0.101960786, 0.2784314, 0.14509805, 0.78431374)
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(1107, 553)
+texture = SubResource("AtlasTexture_ls3jb")

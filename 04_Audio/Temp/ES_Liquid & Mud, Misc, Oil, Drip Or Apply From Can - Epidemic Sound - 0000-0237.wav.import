@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bfmf717k6dktk"
+path="res://.godot/imported/ES_Liquid & Mud, Misc, Oil, Drip Or Apply From Can - Epidemic Sound - 0000-0237.wav-4b5e6bea3ac9bba1884085a61c40dcfc.sample"
+
+[deps]
+
+source_file="res://04_Audio/Temp/ES_Liquid & Mud, Misc, Oil, Drip Or Apply From Can - Epidemic Sound - 0000-0237.wav"
+dest_files=["res://.godot/imported/ES_Liquid & Mud, Misc, Oil, Drip Or Apply From Can - Epidemic Sound - 0000-0237.wav-4b5e6bea3ac9bba1884085a61c40dcfc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

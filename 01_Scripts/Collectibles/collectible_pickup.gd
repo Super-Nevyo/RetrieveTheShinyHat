@@ -14,4 +14,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and collection != null:
 		collection.collect_collectible(data.collectible_id)
+		hide()
+		$SFX.play()
+		await $SFX.finished
 		queue_free()

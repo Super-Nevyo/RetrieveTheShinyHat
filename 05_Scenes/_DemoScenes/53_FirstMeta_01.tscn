@@ -108,7 +108,7 @@ scale = Vector2(1.0134708, 0.43497887)
 scale = Vector2(1, 0.91629046)
 
 [node name="BaseEnemy" parent="." unique_id=350937313 instance=ExtResource("15_m51s7")]
-position = Vector2(1750, 886)
+position = Vector2(1750, 879)
 
 [node name="transition_puzzle1" parent="." unique_id=306758002 instance=ExtResource("3_6udno")]
 position = Vector2(352, 720)
@@ -236,7 +236,7 @@ position = Vector2(395, 248)
 rotation = 1.5707964
 
 [node name="BaseEnemy2" parent="." unique_id=1227542854 instance=ExtResource("15_m51s7")]
-position = Vector2(528, 892)
+position = Vector2(528, 879)
 
 [editable path="tiles/FleshBg"]
 [editable path="tiles/AcidTiles"]

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://lu0j5so87mhl"]
+
+[ext_resource type="Texture2D" uid="uid://bh8g5k1ybyody" path="res://03_Art/Environment/greenunique.png" id="1_8gjg0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
+atlas = ExtResource("1_8gjg0")
+region = Rect2(960, 672, 528, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gjg0"]
+atlas = ExtResource("1_8gjg0")
+region = Rect2(1536, 384, 480, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljj6m"]
+atlas = ExtResource("1_8gjg0")
+region = Rect2(1488, 672, 336, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifnnh"]
+atlas = ExtResource("1_8gjg0")
+region = Rect2(1488, 240, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_372yw"]
+atlas = ExtResource("1_8gjg0")
+region = Rect2(1824, 96, 192, 96)
+
+[node name="GarbageScene" type="Node2D" unique_id=1165094115]
+z_index = 25
+scale = Vector2(1.5, 1.5)
+
+[node name="Garb1" type="Sprite2D" parent="." unique_id=2003738710]
+position = Vector2(7.3333335, 0)
+texture = SubResource("AtlasTexture_kw6nx")
+
+[node name="Garb2" type="Sprite2D" parent="." unique_id=843047803]
+z_index = 25
+position = Vector2(0, 160)
+texture = SubResource("AtlasTexture_8gjg0")
+
+[node name="Garb3" type="Sprite2D" parent="." unique_id=156741614]
+position = Vector2(576, 160)
+texture = SubResource("AtlasTexture_ljj6m")
+
+[node name="Garb4" type="Sprite2D" parent="." unique_id=609509385]
+position = Vector2(576, -256)
+texture = SubResource("AtlasTexture_ifnnh")
+
+[node name="Garb5" type="Sprite2D" parent="." unique_id=436117219]
+z_index = -5
+position = Vector2(384, 207.33333)
+texture = SubResource("AtlasTexture_372yw")

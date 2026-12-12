@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cnpt20eb2lexw" path="res://03_Art/Environment/penisart.png" id="11_cxftj"]
 [ext_resource type="PackedScene" uid="uid://i26khqhnbjke" path="res://02_Prefabs/liquid_detector.tscn" id="12_cxftj"]
 [ext_resource type="Script" uid="uid://cekns0gxrmdab" path="res://02_Prefabs/Enemies/liquid_signal.gd" id="12_dndbi"]
+[ext_resource type="AudioStream" uid="uid://bqqjuyxko8f58" path="res://04_Audio/SFX/fish_dash.mp3" id="14_gcirp"]
 
 [sub_resource type="Resource" id="Resource_obi83"]
 script = ExtResource("3_gnwes")
@@ -124,3 +125,8 @@ shape = SubResource("RectangleShape2D_qsmb2")
 [node name="LiquidSignal" type="Node2D" parent="." unique_id=879548525 node_paths=PackedStringArray("detector")]
 script = ExtResource("12_dndbi")
 detector = NodePath("../LiquidDetector")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=901346167]
+stream = ExtResource("14_gcirp")
+volume_db = -1.0
+bus = &"sfx"

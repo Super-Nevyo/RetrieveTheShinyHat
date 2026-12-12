@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/liquidy_bg.mp3-814a5a9578a9c8fe73ff1d89076d5a
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

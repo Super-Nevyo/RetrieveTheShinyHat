@@ -7,6 +7,13 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o7nea"]
 shader = ExtResource("2_mpn2t")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l4rup"]
+load_path = "res://.godot/imported/fullbgtest.png-35a5dcecd46b135818899ba987132eec.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpn2t"]
+atlas = SubResource("CompressedTexture2D_l4rup")
+region = Rect2(0, 0, 1536, 1000)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
 atlas = ExtResource("2_l4rup")
 region = Rect2(0, 0, 1536, 1000)
@@ -24,7 +31,7 @@ texture_filter = 1
 texture_repeat = 2
 material = SubResource("ShaderMaterial_o7nea")
 position = Vector2(1107, 553)
-texture = SubResource("AtlasTexture_kw6nx")
+texture = SubResource("AtlasTexture_mpn2t")
 
 [node name="Darker" type="Sprite2D" parent="." unique_id=722689931]
 modulate = Color(0.38039216, 0.015686275, 0.07450981, 0.5882353)

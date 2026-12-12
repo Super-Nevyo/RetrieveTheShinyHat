@@ -17,6 +17,7 @@ var current_room_id: String
 
 func _ready() -> void:
 	GlobalAudio.current_area = starting_room.music_area
+	GlobalAudio.current_ambience = starting_room.ambience
 	load_room(starting_room.room_scene, starting_room.room_id)
 func load_room(room_scene: PackedScene, room_id: String) -> void:
 	
@@ -87,6 +88,7 @@ func _on_transition_started(transition_id: String) -> void: #Signals the world m
 		_destination_exit_id = connection.exit_a_id
 	
 	GlobalAudio.current_area = _new_destination.music_area
+	GlobalAudio.current_ambience = _new_destination.ambience
 	await load_room(_new_destination.room_scene, _new_destination.room_id)
 
 	var room_metadata = current_room.get_node("MapMetadata") as MapMetadata

@@ -6,6 +6,7 @@ class_name MapRoom
 @export var room_id: String
 @export var room_scene: PackedScene
 @export var music_area: GlobalAudio.BodyAreaMusic
+@export var ambience: GlobalAudio.AmbienceMusic
 
 func get_all_exits() -> Array[RoomTransitionData]: #always start with an empty list
 	var exits: Array[RoomTransitionData] = []
