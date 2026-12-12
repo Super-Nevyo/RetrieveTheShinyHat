@@ -8,15 +8,15 @@ region = Rect2(48, 624, 240, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jq1vo"]
 atlas = ExtResource("1_76v6e")
-region = Rect2(288, 624, 144, 192)
+region = Rect2(48, 912, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_irn2g"]
 atlas = ExtResource("1_76v6e")
-region = Rect2(48, 864, 96, 48)
+region = Rect2(384, 624, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qnpad"]
 atlas = ExtResource("1_76v6e")
-region = Rect2(144, 864, 96, 48)
+region = Rect2(384, 720, 96, 96)
 
 [node name="Throne" type="Node2D" unique_id=1165094115]
 z_index = 25
@@ -26,13 +26,13 @@ scale = Vector2(1.5, 1.5)
 texture = SubResource("AtlasTexture_kw6nx")
 
 [node name="FrontFlap" type="Sprite2D" parent="." unique_id=1820046477]
-position = Vector2(-40, 0)
+position = Vector2(-64, 48)
 texture = SubResource("AtlasTexture_jq1vo")
 
 [node name="Eye" type="Sprite2D" parent="." unique_id=2144264459]
-position = Vector2(25, 72)
+position = Vector2(25, 48)
 texture = SubResource("AtlasTexture_irn2g")
 
 [node name="Pupil" type="Sprite2D" parent="." unique_id=1600474035]
-position = Vector2(25, 72)
+position = Vector2(25, 48)
 texture = SubResource("AtlasTexture_qnpad")
