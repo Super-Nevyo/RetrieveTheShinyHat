@@ -26,10 +26,12 @@ func Enter():
 	Player.player_anim.position = hitbox.position
 	
 	Player.player_anim.play("InPipe")
+	Player.player_animations.item_anim.play("InPipe")
 	pipe_direction = -current_pipe.exit_direction()
 
 func Exit():
 	Player.player_anim.position = sprite_pipe
+	Player.player_animations.head_mark.scale = Vector2.ONE
 	current_pipe = null
 
 func Update(delta:float):

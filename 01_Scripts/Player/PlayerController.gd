@@ -265,6 +265,7 @@ func die():
 	
 	finish_attack()
 	player_anim.play("Death")
+	$ItemsAnimations.play("death")
 	await player_anim.animation_finished
 	
 	get_tree().change_scene_to_file("res://05_Scenes/_DemoScenes/LoseScene.tscn")

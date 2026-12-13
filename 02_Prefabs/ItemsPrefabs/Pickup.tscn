@@ -1,14 +1,9 @@
 [gd_scene format=3 uid="uid://dbj83dtmk7hmb"]
 
 [ext_resource type="Script" uid="uid://b4x025f135lyu" path="res://01_Scripts/Inventory/pickup.gd" id="1_i5qnj"]
-[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="2_hkggw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
 size = Vector2(50, 50)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qul75"]
-atlas = ExtResource("2_hkggw")
-region = Rect2(576, 48, 96, 96)
 
 [node name="Pickup" type="Node2D" unique_id=483234207]
 script = ExtResource("1_i5qnj")
@@ -21,4 +16,3 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_qsmb2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1059875453]
-texture = SubResource("AtlasTexture_qul75")
