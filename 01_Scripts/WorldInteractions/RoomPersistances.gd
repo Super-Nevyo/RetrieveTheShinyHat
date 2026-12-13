@@ -8,6 +8,7 @@ enum meta_puzzles {NULL, RISING_ACID, REPUTATION}
 var meta_puzzle_values : Dictionary[meta_puzzles,int] = {meta_puzzles.NULL : 0, meta_puzzles.RISING_ACID : 0, meta_puzzles.REPUTATION : 2}
 var revealedsecrets = {} #dictionary of secret rooms
 var collectibles_found = {} #collectibles dictionary
+var healing_found = {}
 signal collectible_count_up(total:int)
 
 #records the puzzle that was activated

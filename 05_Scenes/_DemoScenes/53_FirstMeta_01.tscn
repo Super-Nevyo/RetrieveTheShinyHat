@@ -14,7 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="12_q6v13"]
 [ext_resource type="PackedScene" uid="uid://lrifvosj6wxe" path="res://02_Prefabs/Enemies/BaseEnemy.tscn" id="15_m51s7"]
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="15_plfiy"]
+[ext_resource type="PackedScene" uid="uid://bjxrdf1t11kav" path="res://02_Prefabs/Collectibles/CollectiblePickup.tscn" id="16_bwdx8"]
 [ext_resource type="PackedScene" uid="uid://chwm57nxsyons" path="res://02_Prefabs/Hazards/single_spike.tscn" id="16_plfiy"]
+[ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="17_ia0nv"]
+[ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="18_te1v2"]
+[ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="19_te1v2"]
+[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="20_xk4ih"]
 
 [sub_resource type="Resource" id="Resource_sh0j4"]
 script = ExtResource("4_khd4a")
@@ -39,6 +44,28 @@ script = ExtResource("4_khd4a")
 display_name = "To_Umbrella"
 transition_id = "meta1_exit_n"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5kcx"]
+atlas = ExtResource("18_te1v2")
+region = Rect2(144, 112, 48, 48)
+
+[sub_resource type="Resource" id="Resource_xk4ih"]
+script = ExtResource("17_ia0nv")
+collectible_id = "collectible_531"
+display_name = "CollectUpper"
+description = "Im a wormy!!"
+texture = SubResource("AtlasTexture_k5kcx")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
+atlas = ExtResource("20_xk4ih")
+region = Rect2(48, 720, 96, 96)
+
+[sub_resource type="Resource" id="Resource_sxi2o"]
+script = ExtResource("17_ia0nv")
+collectible_id = "heal_05"
+texture = SubResource("AtlasTexture_bqdrj")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
 
 [node name="Meta1" type="Node2D" unique_id=1910544872]
 metadata/_edit_horizontal_guides_ = [449.0]
@@ -235,8 +262,13 @@ z_index = 21
 position = Vector2(395, 248)
 rotation = 1.5707964
 
-[node name="BaseEnemy2" parent="." unique_id=1227542854 instance=ExtResource("15_m51s7")]
-position = Vector2(528, 879)
+[node name="CollectiblePickup" parent="." unique_id=200780628 instance=ExtResource("16_bwdx8")]
+position = Vector2(960, 192)
+data = SubResource("Resource_xk4ih")
+
+[node name="Healing" parent="." unique_id=2123645505 instance=ExtResource("19_te1v2")]
+position = Vector2(523, 879)
+data = SubResource("Resource_sxi2o")
 
 [editable path="tiles/FleshBg"]
 [editable path="tiles/AcidTiles"]

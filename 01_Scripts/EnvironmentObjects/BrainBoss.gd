@@ -2,13 +2,17 @@ extends Node2D
 class_name BrainBoss
 
 @onready var brain_anim: AnimatedSprite2D = $AnimatedSprite2D
+const Area = GlobalAudio.BodyAreaMusic
 
 func _ready() -> void:
 	match GlobalAudio.current_area:
-		GlobalAudio.BodyAreaMusic.penis, GlobalAudio.BodyAreaMusic.penis_boss:
+		
+		Area.penis_boss:
 			brain_anim.play("PenisBoss")
-		GlobalAudio.BodyAreaMusic.stomach, GlobalAudio.BodyAreaMusic.stomach_boss:
+		Area.stomach_boss:
 			brain_anim.play("StomachBoss")
+		Area.tumor_boss:
+			brain_anim.play("TumorBoss")
 	
 #func ending_animation() -> void:
 	#brain_anim.play("Idle")

@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bjxrdf1t11kav" path="res://02_Prefabs/Collectibles/CollectiblePickup.tscn" id="20_xt701"]
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="21_48ye2"]
 [ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="22_1bkh2"]
+[ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="24_48ye2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ju7u5"]
 atlas = ExtResource("5_pqrrg")
@@ -124,6 +125,11 @@ collectible_id = "room_44"
 display_name = "Egg_Test"
 description = "Lalalalal"
 texture = SubResource("AtlasTexture_uyonm")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
+
+[sub_resource type="Resource" id="Resource_48ye2"]
+script = ExtResource("21_48ye2")
+collectible_id = "heal_01"
 metadata/_custom_type_script = "uid://ci84dnnmaryqs"
 
 [node name="StartingRoom" type="Node2D" unique_id=1910544872]
@@ -368,6 +374,10 @@ position = Vector2(864, -400)
 [node name="CollectiblePickup" parent="." unique_id=200780628 instance=ExtResource("20_xt701")]
 position = Vector2(1740, 264)
 data = SubResource("Resource_srojb")
+
+[node name="Healing" parent="." unique_id=1534528968 instance=ExtResource("24_48ye2")]
+position = Vector2(1520, 624)
+data = SubResource("Resource_48ye2")
 
 [editable path="Environment/FleshBg"]
 [editable path="Environment/SecretAreaUmbrella"]

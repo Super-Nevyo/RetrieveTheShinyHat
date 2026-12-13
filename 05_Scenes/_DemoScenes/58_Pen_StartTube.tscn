@@ -227,6 +227,7 @@ texture = SubResource("AtlasTexture_dbf16")
 texture = SubResource("AtlasTexture_lhhc6")
 
 [node name="BlueWater" parent="EnvTiles" unique_id=1959433390 instance=ExtResource("8_bf1i8")]
+z_index = 0
 position = Vector2(840, 276)
 scale = Vector2(1.12, 1)
 
@@ -237,6 +238,7 @@ tile_map_data = PackedByteArray("AAD4//z/BQAEABMAAAD4//3/BQAEABIAAAD4//7/BQAEABM
 scale = Vector2(1.52, 0.44000125)
 
 [node name="BlueWater3" parent="EnvTiles" unique_id=15839010 instance=ExtResource("8_bf1i8")]
+z_index = 0
 position = Vector2(1104, 936)
 scale = Vector2(1.12, 1)
 
@@ -244,6 +246,7 @@ scale = Vector2(1.12, 1)
 scale = Vector2(2.7342846, 0.63999885)
 
 [node name="BlueWater2" parent="EnvTiles" unique_id=1710503572 instance=ExtResource("8_bf1i8")]
+z_index = 0
 position = Vector2(1176, 612)
 rotation = 1.5707964
 scale = Vector2(1.12, 1)
@@ -252,6 +255,7 @@ scale = Vector2(1.12, 1)
 scale = Vector2(1.4178618, 0.52000123)
 
 [node name="BlueWater4" parent="EnvTiles" unique_id=1796183305 instance=ExtResource("8_bf1i8")]
+z_index = 0
 position = Vector2(504, 195.99998)
 rotation = 1.5707964
 scale = Vector2(1.12, 1)
@@ -578,18 +582,18 @@ activation_amount = Array[float]([1.0, 1.0, 0.5, 1.0])
 puzzle_id = "switch59_1"
 
 [node name="Switch2" parent="." unique_id=237504866 instance=ExtResource("13_exndq")]
-position = Vector2(1032, 168)
+position = Vector2(1020, 168)
 attached_ids = Array[int]([584, 583, 585, 589, 5812])
 activation_amount = Array[float]([1.0, -1.0, 1.0, 0.5, 1.0])
 puzzle_id = "switch58_2"
 
 [node name="Spikes10" parent="." unique_id=827291398 instance=ExtResource("14_sfbnq")]
 z_index = 0
-position = Vector2(1188, 192)
+position = Vector2(1176, 192)
 
 [node name="Spikes11" parent="." unique_id=621805281 instance=ExtResource("14_sfbnq")]
 z_index = 0
-position = Vector2(1032, 96)
+position = Vector2(1020, 96)
 rotation = 3.1415927
 
 [node name="PressurePlate" parent="." unique_id=1796088267 instance=ExtResource("15_clryb")]

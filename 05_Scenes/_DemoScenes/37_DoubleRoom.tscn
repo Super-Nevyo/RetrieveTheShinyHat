@@ -329,7 +329,7 @@ disappear_active = true
 signal_id = 61
 
 [node name="BaseEnemy" parent="." unique_id=1227542854 instance=ExtResource("16_u5aha")]
-position = Vector2(1452, 180)
+position = Vector2(1452, 156)
 lock_rotation = true
 
 [node name="Spikes" parent="." unique_id=1094872775 instance=ExtResource("16_getme")]

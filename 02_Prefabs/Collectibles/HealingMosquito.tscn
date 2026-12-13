@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://bo4saqorjeja"]
+
+[ext_resource type="Script" uid="uid://5rmct4ebb5qg" path="res://01_Scripts/Collectibles/healing_mosquito.gd" id="1_4ajan"]
+[ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="2_vtb2i"]
+[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="3_0xr88"]
+[ext_resource type="AudioStream" uid="uid://b10e4ojxdy54n" path="res://04_Audio/SFX/youwin_screen_sfx.mp3" id="3_4ajan"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
+atlas = ExtResource("3_0xr88")
+region = Rect2(48, 720, 96, 96)
+
+[sub_resource type="Resource" id="Resource_4ajan"]
+script = ExtResource("2_vtb2i")
+collectible_id = "heal_"
+texture = SubResource("AtlasTexture_bqdrj")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_srojb"]
+atlas = ExtResource("3_0xr88")
+region = Rect2(48, 720, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xr88"]
+atlas = ExtResource("3_0xr88")
+region = Rect2(48, 672, 48, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_orkpj"]
+radius = 16.0
+
+[sub_resource type="Animation" id="Animation_0xr88"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("heart:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-21.000002, -11)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("heart:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("heart:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.2901961)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("heart:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.75, 0.75)]
+}
+
+[sub_resource type="Animation" id="Animation_vtb2i"]
+resource_name = "heartbloo"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("heart:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-21.000002, -11), Vector2(-14.000002, -23), Vector2(-3.000001, -34)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("heart:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("heart:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.2901961)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("heart:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7335173, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.6, 0.6), Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_khgjc"]
+_data = {
+&"RESET": SubResource("Animation_0xr88"),
+&"heartbloo": SubResource("Animation_vtb2i")
+}
+
+[node name="Healing" type="Area2D" unique_id=200780628]
+z_index = 5
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_4ajan")
+data = SubResource("Resource_4ajan")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1758480265]
+scale = Vector2(0.75, 0.75)
+texture = SubResource("AtlasTexture_srojb")
+
+[node name="heart" type="Sprite2D" parent="." unique_id=32450701]
+modulate = Color(1, 1, 1, 0.2901961)
+position = Vector2(-21.000002, -11)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("AtlasTexture_0xr88")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=939049978]
+shape = SubResource("CircleShape2D_orkpj")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1889456544]
+stream = ExtResource("3_4ajan")
+volume_db = -9.0
+pitch_scale = 1.5
+max_distance = 1000.0
+bus = &"music"
+
+[node name="LittleHeart" type="AnimationPlayer" parent="." unique_id=413571187]
+libraries/ = SubResource("AnimationLibrary_khgjc")
+autoplay = &"heartbloo"

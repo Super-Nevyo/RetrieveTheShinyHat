@@ -28,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://c0ekvc4gj8wx1" path="res://04_Audio/SFX/splush2.mp3" id="17_awa51"]
 [ext_resource type="AudioStream" uid="uid://ct0ty7y3samp7" path="res://04_Audio/SFX/splush3.mp3" id="18_4msjd"]
 [ext_resource type="Script" uid="uid://tgdae14h1bd" path="res://01_Scripts/Player/player_animations.gd" id="18_5qys1"]
+[ext_resource type="Shader" uid="uid://bnxfj2tvrj82t" path="res://06_Extras/Shaders/healinglight.gdshader" id="29_f5tbo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8wdy"]
 size = Vector2(56, 37.179)
@@ -1099,6 +1100,34 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 1), Color(0.3647059, 0.3647059, 0.3647059, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_huvl2"]
+resource_name = "Player_Heal"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HealLight:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.50000002375]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HealLight:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+
 [sub_resource type="Animation" id="Animation_qslpj"]
 resource_name = "Player_HealThreshold"
 length = 0.5
@@ -1181,10 +1210,35 @@ tracks/3/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HealLight:material:shader_parameter/progress")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HealLight:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_urycm"]
 _data = {
 &"Player_DmgThreshold": SubResource("Animation_urycm"),
+&"Player_Heal": SubResource("Animation_huvl2"),
 &"Player_HealThreshold": SubResource("Animation_qslpj"),
 &"Player_TakeDamage": SubResource("Animation_g7cil"),
 &"RESET": SubResource("Animation_aydsc")
@@ -1274,6 +1328,22 @@ _data = {
 &"Attack": SubResource("Animation_0eu4l"),
 &"RESET": SubResource("Animation_2ol6n")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f5tbo"]
+shader = ExtResource("29_f5tbo")
+shader_parameter/color_main = Color(0.44705883, 0.6627451, 0.49019608, 1)
+shader_parameter/color_core = Color(0.2784314, 0.7529412, 0.42745098, 1)
+shader_parameter/progress = 0.0
+shader_parameter/beam_width = 0.24000001000297
+shader_parameter/beam_height = 0.51000002096512
+shader_parameter/ground_y = 0.8850000182875
+shader_parameter/rect_aspect = 2.0
+shader_parameter/energy = 0.89600004256
+shader_parameter/speed = 0.89600004256
+shader_parameter/sparkle_amount = 0.0850000040375
+shader_parameter/rings = 3
+shader_parameter/ring_perspective = 0.28
+shader_parameter/ground_glow = 0.9010000427975
 
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=1797284452 groups=["player"]]
 scale = Vector2(0.8, 0.8)
@@ -1432,6 +1502,15 @@ head_mark = NodePath("../HeadAnchor")
 snorkel = NodePath("../HeadAnchor/Snorkel")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=933120063]
+
+[node name="HealLight" type="ColorRect" parent="." unique_id=1534889312]
+material = SubResource("ShaderMaterial_f5tbo")
+custom_minimum_size = Vector2(96, 192)
+offset_left = -45.0
+offset_top = -130.0
+offset_right = 51.0
+offset_bottom = 62.0
+mouse_filter = 2
 
 [connection signal="area_entered" from="ItemInteractor" to="ItemInteractor" method="_on_area_entered"]
 [connection signal="area_exited" from="ItemInteractor" to="ItemInteractor" method="_on_area_exited"]

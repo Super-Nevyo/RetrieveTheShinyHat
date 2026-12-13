@@ -16,16 +16,13 @@ func _on_body_entered (body: Node2D) -> void:
 		
 	if body is PlayerController:
 		
-		has_started = true		
-		print("trigger touched")
+		has_started = true
 		
 		body.set_physics_process(false)
 		body.velocity = Vector2.ZERO
 		body.visible = false
 		
 		cinematic_player.visible = true
-
 		set_deferred("monitoring", false)
 		timeline.play("EndingAnimation")
 		await timeline.animation_finished
-		get_tree().change_scene_to_file("res://05_Scenes/_DemoScenes/WinScene.tscn")

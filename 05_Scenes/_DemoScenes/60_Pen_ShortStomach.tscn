@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="17_rf17o"]
 [ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="18_13frh"]
 [ext_resource type="PackedScene" uid="uid://dc1twfdva4fk" path="res://02_Prefabs/WorldPrefabs/StomachWaterfall.tscn" id="19_rnyi1"]
+[ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="21_aes8k"]
+[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="22_74jua"]
 
 [sub_resource type="Resource" id="Resource_4hdun"]
 script = ExtResource("3_4hdun")
@@ -143,6 +145,16 @@ collectible_id = "Collectible60_1"
 display_name = "Bow Bae"
 description = "Lalalalalaaaaa"
 texture = SubResource("AtlasTexture_04q2y")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
+atlas = ExtResource("22_74jua")
+region = Rect2(48, 720, 96, 96)
+
+[sub_resource type="Resource" id="Resource_rucbx"]
+script = ExtResource("17_rf17o")
+collectible_id = "heal_04"
+texture = SubResource("AtlasTexture_bqdrj")
 metadata/_custom_type_script = "uid://ci84dnnmaryqs"
 
 [node name="NewRoom" type="Node2D" unique_id=1910544872]
@@ -979,6 +991,10 @@ position = Vector2(996, 120)
 
 [node name="StomachWaterfall2" parent="." unique_id=988850220 instance=ExtResource("19_rnyi1")]
 position = Vector2(1224, 120)
+
+[node name="Healing" parent="." unique_id=1434896668 instance=ExtResource("21_aes8k")]
+position = Vector2(636, 156)
+data = SubResource("Resource_rucbx")
 
 [editable path="RoomTransition_52"]
 [editable path="RoomTransition_59WMid"]
