@@ -21,7 +21,7 @@ metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
 [sub_resource type="Resource" id="Resource_sh0j4"]
 script = ExtResource("5_hgay3")
-display_name = "To_PreviousArea"
+display_name = "To_Trachea"
 transition_id = "boss_exit_e"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
@@ -154,7 +154,7 @@ metadata/_edit_horizontal_guides_ = [449.0, 200.0]
 
 [node name="MapMetadata" type="Node2D" parent="." unique_id=1099898414 node_paths=PackedStringArray("transitions")]
 script = ExtResource("1_5o0x7")
-transitions = [NodePath("../transition_outstomach"), NodePath("../transition_toprevious"), NodePath("../transition_waterpuzzle")]
+transitions = [NodePath("../transition_outstomach"), NodePath("../transition_36W"), NodePath("../transition_waterpuzzle")]
 metadata/_edit_lock_ = true
 
 [node name="EnvTiles" type="Node" parent="." unique_id=112544893]
@@ -201,11 +201,11 @@ transition_data = SubResource("Resource_hgay3")
 [node name="ArrivalPoint" parent="transition_outstomach" index="1" unique_id=1345594044]
 position = Vector2(54, 0)
 
-[node name="transition_toprevious" parent="." unique_id=712771333 instance=ExtResource("4_blv6u")]
+[node name="transition_36W" parent="." unique_id=712771333 instance=ExtResource("4_blv6u")]
 position = Vector2(1855, 720)
 transition_data = SubResource("Resource_sh0j4")
 
-[node name="ArrivalPoint" parent="transition_toprevious" index="1" unique_id=1345594044]
+[node name="ArrivalPoint" parent="transition_36W" index="1" unique_id=1345594044]
 position = Vector2(-70, 0)
 
 [node name="transition_waterpuzzle" parent="." unique_id=306758002 instance=ExtResource("4_blv6u")]
@@ -256,5 +256,5 @@ position = Vector2(552, 276)
 
 [editable path="EnvTiles/AcidTiles"]
 [editable path="transition_outstomach"]
-[editable path="transition_toprevious"]
+[editable path="transition_36W"]
 [editable path="transition_waterpuzzle"]
