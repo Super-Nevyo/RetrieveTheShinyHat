@@ -45,8 +45,8 @@ metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
 [sub_resource type="Resource" id="Resource_qsmb2"]
 script = ExtResource("6_ssbjt")
-display_name = "Anti_Soft_Lock"
-transition_id = "boss_exit_e"
+display_name = "To_Start"
+transition_id = "meta3_exit_se"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
 [sub_resource type="Resource" id="Resource_obi83"]
