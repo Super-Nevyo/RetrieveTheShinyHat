@@ -306,7 +306,7 @@ shape = SubResource("CircleShape2D_4ru01")
 texture = ExtResource("30_nktxo")
 
 [node name="BaseEnemy" parent="." unique_id=1227542854 instance=ExtResource("32_wv8yg")]
-position = Vector2(768, 528)
+position = Vector2(1512, 240)
 
 [editable path="EnvTiles/BlueWater"]
 [editable path="EnvTiles/SecretArea"]

@@ -31,6 +31,7 @@ func Enter():
 
 func Exit():
 	Player.player_anim.position = sprite_pipe
+	Player.player_animations.item_anim.stop()
 	Player.player_animations.head_mark.scale = Vector2.ONE
 	current_pipe = null
 
