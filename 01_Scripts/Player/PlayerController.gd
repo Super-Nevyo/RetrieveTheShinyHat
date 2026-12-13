@@ -94,6 +94,7 @@ func isinvincible() -> bool: return (Time.get_ticks_msec() - hitframe < invincib
 @onready var player_anim: AnimatedSprite2D = $PlayerAnim
 #@onready var item_anim: AnimationPlayer = $ItemsAnimations
 @onready var player_animations : PlayerAnimations = $AllAnimations
+@export var condom_foil : ShaderMaterial
 
 #===ANIMATIONPOINTS
 @onready var umbrella: Sprite2D = $HeadAnchor/Umbrella

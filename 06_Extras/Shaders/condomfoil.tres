@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://j7h2fppx3fnx"]
+
+[ext_resource type="Shader" uid="uid://bdsakvyxeeivd" path="res://06_Extras/Shaders/condom.gdshader" id="1_e1aoy"]
+
+[resource]
+shader = ExtResource("1_e1aoy")
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/speed = 0.150000007125
+shader_parameter/outline_color = Color(0, 0.9756058, 0.98335415, 1)
