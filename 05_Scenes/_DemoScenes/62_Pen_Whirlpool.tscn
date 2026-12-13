@@ -659,22 +659,22 @@ puzzle_id = "switch62_5"
 [node name="Door" parent="Doors" unique_id=425038002 instance=ExtResource("9_g77nw")]
 position = Vector2(384, 516)
 rotation = 1.5707964
-DoorMovePosition = Vector2(0, 700)
-move_speed = 1.0
+DoorMovePosition = Vector2(0, 75)
+move_speed = 0.5
 signal_id = 621
 
 [node name="Door2" parent="Doors" unique_id=2091335830 instance=ExtResource("9_g77nw")]
 position = Vector2(480, 516)
 rotation = 1.5707964
-DoorMovePosition = Vector2(0, 700)
-move_speed = 1.0
+DoorMovePosition = Vector2(0, 175)
+move_speed = 0.5
 signal_id = 621
 
 [node name="Door16" parent="Doors" unique_id=608139065 instance=ExtResource("9_g77nw")]
 position = Vector2(572, 516)
 rotation = 1.5707964
-DoorMovePosition = Vector2(0, 700)
-move_speed = 1.0
+DoorMovePosition = Vector2(0, 275)
+move_speed = 0.5
 signal_id = 621
 
 [node name="Door3" parent="Doors" unique_id=1981883871 instance=ExtResource("9_g77nw")]
@@ -696,24 +696,35 @@ position = Vector2(648, 888)
 rotation = 1.5707964
 DoorMovePosition = Vector2(0, -240)
 move_speed = 1.0
+ActivationAmount = 1.0
 signal_id = 622
+
+[node name="Door8" parent="Doors" unique_id=256161056 instance=ExtResource("9_g77nw")]
+position = Vector2(480, 288)
+DoorMovePosition = Vector2(0, 0)
+move_speed = 1.0
+disappear_active = true
+signal_id = 624
 
 [node name="Door6" parent="Doors" unique_id=1109627164 instance=ExtResource("9_g77nw")]
 position = Vector2(550, 288)
-DoorMovePosition = Vector2(0, -500)
+DoorMovePosition = Vector2(0, 0)
 move_speed = 1.0
+disappear_active = true
 signal_id = 621
 
 [node name="Door10" parent="Doors" unique_id=1915074834 instance=ExtResource("9_g77nw")]
 position = Vector2(1680, 144)
-DoorMovePosition = Vector2(0, -500)
+DoorMovePosition = Vector2(0, 0)
 move_speed = 1.0
+disappear_active = true
 signal_id = 624
 
 [node name="Door11" parent="Doors" unique_id=1869692043 instance=ExtResource("9_g77nw")]
 position = Vector2(1332, 264)
-DoorMovePosition = Vector2(0, -500)
+DoorMovePosition = Vector2(0, 0)
 move_speed = 1.0
+disappear_active = true
 signal_id = 621
 
 [node name="Door7" parent="Doors" unique_id=1387449842 instance=ExtResource("9_g77nw")]
@@ -738,12 +749,6 @@ DoorMovePosition = Vector2(0, -192)
 move_speed = 1.0
 ActivationAmount = 1.0
 signal_id = 626
-
-[node name="Door8" parent="Doors" unique_id=256161056 instance=ExtResource("9_g77nw")]
-position = Vector2(480, 288)
-DoorMovePosition = Vector2(0, -500)
-move_speed = 1.0
-signal_id = 624
 
 [node name="sperm_lane" parent="." unique_id=1586465063 instance=ExtResource("14_0qyka")]
 position = Vector2(1104, 792)
