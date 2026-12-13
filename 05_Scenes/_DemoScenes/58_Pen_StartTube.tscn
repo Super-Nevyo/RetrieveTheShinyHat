@@ -6,9 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://bvj02sgdjet27" path="res://02_Prefabs/WorldPrefabs/game_border.tscn" id="3_41hig"]
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_a1c5v"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_hdjj0"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="6_bbpso"]
+[ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="7_gd0io"]
 [ext_resource type="PackedScene" uid="uid://di2ow0eotx1by" path="res://02_Prefabs/Enemies/SpermLane.tscn" id="8_a1c5v"]
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="8_bf1i8"]
+[ext_resource type="Texture2D" uid="uid://dskoe8x7xb72v" path="res://03_Art/Environment/penbg.png" id="8_gugih"]
 [ext_resource type="Script" uid="uid://bwmrfl6xm6j47" path="res://01_Scripts/Enemys/lane_pattern.gd" id="9_hdjj0"]
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="10_hdjj0"]
 [ext_resource type="PackedScene" uid="uid://78o2q62vv8dq" path="res://02_Prefabs/PuzzlePrefabs/pipe_piece.tscn" id="11_bbpso"]
@@ -57,6 +58,14 @@ script = ExtResource("3_8drde")
 display_name = "To_59"
 transition_id = "58_exit_se"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbf16"]
+atlas = ExtResource("8_gugih")
+region = Rect2(672, 1104, 1536, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhhc6"]
+atlas = ExtResource("8_gugih")
+region = Rect2(672, 1104, 1536, 1000)
 
 [sub_resource type="Resource" id="Resource_bf1i8"]
 script = ExtResource("9_hdjj0")
@@ -209,7 +218,13 @@ tile_set = ExtResource("5_hdjj0")
 collision_enabled = false
 metadata/_edit_lock_ = true
 
-[node name="FleshBg" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("6_bbpso")]
+[node name="BG" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("7_gd0io")]
+
+[node name="BackgroundArea" parent="EnvTiles/BG" index="0" unique_id=1999783040]
+texture = SubResource("AtlasTexture_dbf16")
+
+[node name="Darker" parent="EnvTiles/BG" index="1" unique_id=722689931]
+texture = SubResource("AtlasTexture_lhhc6")
 
 [node name="BlueWater" parent="EnvTiles" unique_id=1959433390 instance=ExtResource("8_bf1i8")]
 position = Vector2(840, 276)
@@ -269,17 +284,9 @@ rows = Array[ExtResource("9_hdjj0")]([SubResource("Resource_i2jt8"), SubResource
 position = Vector2(16, 64)
 scale = Vector2(0.5345633, 0.37272516)
 
-[node name="Spikes" parent="." unique_id=1094872775 instance=ExtResource("10_hdjj0")]
-z_index = 0
-position = Vector2(1128, 972)
-
 [node name="Spikes9" parent="." unique_id=1353709364 instance=ExtResource("10_hdjj0")]
 z_index = 0
 position = Vector2(1224, 972)
-
-[node name="Spikes2" parent="." unique_id=957501868 instance=ExtResource("10_hdjj0")]
-z_index = 0
-position = Vector2(948, 972)
 
 [node name="Spikes3" parent="." unique_id=30696274 instance=ExtResource("10_hdjj0")]
 z_index = 0
@@ -710,6 +717,7 @@ region_rect = Rect2(16, 0, 16, 16)
 [editable path="RoomTransition_57SSW"]
 [editable path="RoomTransition_58SSE"]
 [editable path="EnvTiles/SecretArea"]
+[editable path="EnvTiles/BG"]
 [editable path="EnvTiles/BlueWater"]
 [editable path="EnvTiles/BlueWater3"]
 [editable path="EnvTiles/BlueWater2"]

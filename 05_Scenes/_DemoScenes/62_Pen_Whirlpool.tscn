@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_g77nw"]
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="5_1f4st"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_gfkmj"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="6_diqro"]
+[ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="8_2p1il"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="8_vq6bd"]
+[ext_resource type="Texture2D" uid="uid://dskoe8x7xb72v" path="res://03_Art/Environment/penbg.png" id="9_2o5sd"]
 [ext_resource type="PackedScene" uid="uid://ct4ttmynks3os" path="res://02_Prefabs/PuzzlePrefabs/Activated/Door.tscn" id="9_g77nw"]
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="11_diqro"]
 [ext_resource type="PackedScene" uid="uid://78o2q62vv8dq" path="res://02_Prefabs/PuzzlePrefabs/pipe_piece.tscn" id="12_elnsf"]
@@ -68,6 +69,14 @@ metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
 size = Vector2(952.0989, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fqs8"]
+atlas = ExtResource("9_2o5sd")
+region = Rect2(144, 1104, 1536, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qf7d7"]
+atlas = ExtResource("9_2o5sd")
+region = Rect2(48, 1104, 1536, 1000)
 
 [sub_resource type="Resource" id="Resource_ubbif"]
 script = ExtResource("15_ubbif")
@@ -361,7 +370,13 @@ tile_set = ExtResource("5_gfkmj")
 collision_enabled = false
 metadata/_edit_lock_ = true
 
-[node name="FleshBg" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("6_diqro")]
+[node name="BG" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("8_2p1il")]
+
+[node name="BackgroundArea" parent="EnvTiles/BG" index="0" unique_id=1999783040]
+texture = SubResource("AtlasTexture_7fqs8")
+
+[node name="Darker" parent="EnvTiles/BG" index="1" unique_id=722689931]
+texture = SubResource("AtlasTexture_qf7d7")
 
 [node name="Spikes" type="Node" parent="." unique_id=2110279464]
 
@@ -775,6 +790,7 @@ scale = Vector2(0.32000113, 0.40214306)
 [editable path="RoomTransition_60EUp"]
 [editable path="EnvTiles/BlueWater"]
 [editable path="EnvTiles/SecretArea"]
+[editable path="EnvTiles/BG"]
 [editable path="sperm_lane"]
 [editable path="sperm_lane2"]
 [editable path="sperm_lane3"]

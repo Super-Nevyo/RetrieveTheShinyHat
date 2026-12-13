@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="3_mwimi"]
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_uhwco"]
 [ext_resource type="PackedScene" uid="uid://bhkg7dsrv6pv" path="res://02_Prefabs/WorldPrefabs/RoomTransition.tscn" id="5_i308l"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="5_p53ab"]
+[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/WorldPrefabs/flesh_bg.tscn" id="5_p53ab"]
 [ext_resource type="Texture2D" uid="uid://cjyam0umv6ivy" path="res://03_Art/Environment/fullbgtest.png" id="6_8y813"]
 [ext_resource type="Script" uid="uid://uu6skijk5c6s" path="res://01_Scripts/Resources/RoomTransitionData.gd" id="6_m5y54"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="10_tka46"]
@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://b5kgqbsnaxirq" path="res://02_Prefabs/PuzzlePrefabs/Box.tscn" id="14_rkxre"]
 [ext_resource type="PackedScene" uid="uid://bdwhlwfw8xqio" path="res://02_Prefabs/WorldPrefabs/Spikes_Small.tscn" id="15_rkxre"]
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="16_xdch7"]
+[ext_resource type="PackedScene" uid="uid://dc1twfdva4fk" path="res://02_Prefabs/WorldPrefabs/StomachWaterfall.tscn" id="17_n6vxg"]
+[ext_resource type="Texture2D" uid="uid://buwlq4tdntn3d" path="res://03_Art/Environment/acid.png" id="18_s4dnh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8y813"]
 atlas = ExtResource("6_8y813")
@@ -59,6 +61,42 @@ script = ExtResource("6_m5y54")
 display_name = "To_DoorPrice"
 transition_id = "umbrella_exit_ne"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vdcn"]
+atlas = ExtResource("18_s4dnh")
+region = Rect2(98, 144, 49, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgk8l"]
+atlas = ExtResource("18_s4dnh")
+region = Rect2(147, 144, 49, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg37c"]
+atlas = ExtResource("18_s4dnh")
+region = Rect2(196, 144, 49, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pkyk"]
+atlas = ExtResource("18_s4dnh")
+region = Rect2(245, 144, 49, 144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1yl4s"]
+animations = [{
+"frames": [{
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_6vdcn")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_xgk8l")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_dg37c")
+}, {
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_8pkyk")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
 
 [node name="UmbrellaRoom" type="Node2D" unique_id=1910544872]
 metadata/_edit_horizontal_guides_ = [449.0, 200.0, 8.0]
@@ -162,6 +200,10 @@ partly_filled_liquid_level = 200.0
 room_level = 2
 move_speed = 150.0
 
+[node name="Surface" parent="RisingAcid/LiquidTransform/Liquid" parent_id_path=PackedInt32Array(364923058, 1959433390) index="2" unique_id=368556039]
+position = Vector2(0, -528)
+gizmo_extents = 18.0
+
 [node name="Switch" parent="." unique_id=150077233 instance=ExtResource("10_tka46")]
 position = Vector2(792, 888)
 attached_ids = Array[int]([40])
@@ -181,7 +223,7 @@ activation_amount = Array[float]([-1.0])
 puzzle_id = "platform_exit_wb"
 
 [node name="Switch3" parent="." unique_id=1509348970 instance=ExtResource("10_tka46")]
-position = Vector2(1184, 120)
+position = Vector2(1140, 120)
 attached_ids = Array[int]([42])
 activation_amount = Array[float]([1.0])
 puzzle_id = "platform_exit_e"
@@ -309,6 +351,16 @@ z_index = 1
 position = Vector2(584, 976)
 rotation = 1.5707964
 
+[node name="StomachWaterfall" parent="." unique_id=2047632928 instance=ExtResource("17_n6vxg")]
+position = Vector2(1189, 72)
+
+[node name="waterfall" parent="StomachWaterfall" index="0" unique_id=2085438435]
+position = Vector2(0, 24)
+scale = Vector2(1, 0.6666667)
+sprite_frames = SubResource("SpriteFrames_1yl4s")
+frame = 0
+frame_progress = 0.0
+
 [editable path="EnvTiles/SecretArea"]
 [editable path="EnvTiles/FleshBg"]
 [editable path="transition_umbrellasecret"]
@@ -317,5 +369,8 @@ rotation = 1.5707964
 [editable path="transition_downlevel"]
 [editable path="transition_meta2"]
 [editable path="transition_meta2_door"]
+[editable path="RisingAcid"]
+[editable path="RisingAcid/LiquidTransform/Liquid"]
 [editable path="SecretArea2"]
 [editable path="DoorConnection"]
+[editable path="StomachWaterfall"]

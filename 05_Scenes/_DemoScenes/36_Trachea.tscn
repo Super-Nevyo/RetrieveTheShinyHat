@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bhc6vbhh2bcx0" path="res://01_Scripts/WorldInteractions/MapMetadata.gd" id="1_hwmks"]
 [ext_resource type="PackedScene" uid="uid://bvj02sgdjet27" path="res://02_Prefabs/WorldPrefabs/game_border.tscn" id="2_cat3e"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="3_da4rc"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="4_blj44"]
+[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/WorldPrefabs/flesh_bg.tscn" id="4_blj44"]
 [ext_resource type="PackedScene" uid="uid://bhkg7dsrv6pv" path="res://02_Prefabs/WorldPrefabs/RoomTransition.tscn" id="5_h3np5"]
 [ext_resource type="Script" uid="uid://dkwp36q5o6wvu" path="res://01_Scripts/Hazards/Acid.gd" id="6_bogbn"]
 [ext_resource type="Script" uid="uid://uu6skijk5c6s" path="res://01_Scripts/Resources/RoomTransitionData.gd" id="6_s0pme"]

@@ -8,10 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="5_3ywo8"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_lduyy"]
 [ext_resource type="Script" uid="uid://bnje7iyop20vr" path="res://01_Scripts/Hazards/Liquid.gd" id="6_rlg2v"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="6_xgv8y"]
 [ext_resource type="PackedScene" uid="uid://78o2q62vv8dq" path="res://02_Prefabs/PuzzlePrefabs/pipe_piece.tscn" id="8_mjtw6"]
+[ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="9_cptk6"]
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="9_j0ocg"]
 [ext_resource type="PackedScene" uid="uid://ct4ttmynks3os" path="res://02_Prefabs/PuzzlePrefabs/Activated/Door.tscn" id="10_lduyy"]
+[ext_resource type="Texture2D" uid="uid://dskoe8x7xb72v" path="res://03_Art/Environment/penbg.png" id="10_oocim"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="11_xgv8y"]
 [ext_resource type="PackedScene" uid="uid://dbj83dtmk7hmb" path="res://02_Prefabs/ItemsPrefabs/Pickup.tscn" id="12_5va2o"]
 [ext_resource type="Script" uid="uid://c63dx7w1wqdas" path="res://01_Scripts/Inventory/Condom.gd" id="13_daxgi"]
@@ -43,6 +44,14 @@ size = Vector2(500, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lduyy"]
 size = Vector2(95.99988, 57.142838)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haiw8"]
+atlas = ExtResource("10_oocim")
+region = Rect2(2112, 720, 1536, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7vi3"]
+atlas = ExtResource("10_oocim")
+region = Rect2(2112, 720, 1536, 1000)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_72ykk"]
 atlas = ExtResource("16_cptk6")
@@ -187,7 +196,13 @@ tile_set = ExtResource("5_lduyy")
 collision_enabled = false
 metadata/_edit_lock_ = true
 
-[node name="FleshBg" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("6_xgv8y")]
+[node name="BG" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("9_cptk6")]
+
+[node name="BackgroundArea" parent="EnvTiles/BG" index="0" unique_id=1999783040]
+texture = SubResource("AtlasTexture_haiw8")
+
+[node name="Darker" parent="EnvTiles/BG" index="1" unique_id=722689931]
+texture = SubResource("AtlasTexture_n7vi3")
 
 [node name="Pipes" type="Node" parent="." unique_id=1302145420]
 
@@ -335,7 +350,8 @@ activation_amount = Array[float]([1.0])
 puzzle_id = "valve64_1"
 
 [node name="CondomPickup" parent="." unique_id=483234207 instance=ExtResource("12_5va2o")]
-position = Vector2(1680, 240)
+position = Vector2(1680, 256)
+scale = Vector2(0.7, 0.7)
 itemInfo = SubResource("Resource_xgv8y")
 
 [node name="Sprite2D" parent="CondomPickup" index="1" unique_id=1059875453]
@@ -370,6 +386,7 @@ position = Vector2(1405, 312)
 [editable path="EnvTiles/BlueWater"]
 [editable path="EnvTiles/SecretArea"]
 [editable path="EnvTiles/SecretArea2"]
+[editable path="EnvTiles/BG"]
 [editable path="CondomPickup"]
 [editable path="sperm_lane"]
 [editable path="sperm_lane2"]
