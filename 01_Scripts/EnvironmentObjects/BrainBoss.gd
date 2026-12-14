@@ -3,6 +3,7 @@ class_name BrainBoss
 
 @onready var brain_anim: AnimatedSprite2D = $AnimatedSprite2D
 const Area = GlobalAudio.BodyAreaMusic
+@export var boss_id: String
 
 func _ready() -> void:
 	match GlobalAudio.current_area:

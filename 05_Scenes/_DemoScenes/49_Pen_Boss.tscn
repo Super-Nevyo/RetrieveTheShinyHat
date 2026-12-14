@@ -140,6 +140,7 @@ metadata/_edit_lock_ = true
 
 [node name="BrainBoss" parent="." unique_id=1698662619 instance=ExtResource("9_aj0ib")]
 position = Vector2(541, 269)
+boss_id = "boss_penis"
 
 [node name="AnimatedSprite2D" parent="BrainBoss" index="0" unique_id=1075912230]
 animation = &"PenisBoss"

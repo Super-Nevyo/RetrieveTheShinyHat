@@ -3,26 +3,17 @@ class_name EndGameTrigger
 
 @onready var timeline: AnimationPlayer = $EndingAnimation
 @onready var cinematic_player: AnimatedSprite2D = $"../CinematicPlayer"
-
-var has_started: bool = false
+@export var boss: BrainBoss
+@onready var progress = get_tree().get_first_node_in_group("room_persistance") as RoomPersistances
 
 func _ready() -> void:
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 
 func _on_body_entered (body: Node2D) -> void:
-	if has_started:
-		return
-		
-	if body is PlayerController:
-		
-		has_started = true
-		
-		body.set_physics_process(false)
-		body.velocity = Vector2.ZERO
-		body.visible = false
-		
-		cinematic_player.visible = true
-		set_deferred("monitoring", false)
+	if body is PlayerController and !progress.bosses_eaten.has(boss.boss_id):
+		progress.bosses_eaten[boss.boss_id] = true
+		cinematic_player.show()
 		timeline.play("EndingAnimation")
 		await timeline.animation_finished
+		boss.hide()

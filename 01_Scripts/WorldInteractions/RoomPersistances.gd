@@ -9,7 +9,12 @@ var meta_puzzle_values : Dictionary[meta_puzzles,int] = {meta_puzzles.NULL : 0, 
 var revealedsecrets = {} #dictionary of secret rooms
 var collectibles_found = {} #collectibles dictionary
 var healing_found = {}
+
+@export var bosses_win: int = 3
+var bosses_eaten = {}
+
 signal collectible_count_up(total:int)
+
 
 #records the puzzle that was activated
 func remember_active(puzzle_id: String, room_id: String, is_active: bool) -> void:
