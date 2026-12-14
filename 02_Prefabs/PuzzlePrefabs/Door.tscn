@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dpprp5iacy3db" path="res://02_Prefabs/PuzzlePrefabs/door.gd" id="1_7v0e4"]
 [ext_resource type="Texture2D" uid="uid://cu34m48slx3he" path="res://03_Art/Environment/unique.png" id="2_5wh0b"]
-[ext_resource type="Texture2D" uid="uid://b8prbgl2nr1gq" path="res://Sprites/icon.svg" id="2_qd1ed"]
 [ext_resource type="PackedScene" uid="uid://bj3rchurbe3gq" path="res://02_Prefabs/WorldPrefabs/Eye.tscn" id="3_q1nyi"]
 [ext_resource type="Script" uid="uid://s84gxr7ffprs" path="res://01_Scripts/EnvironmentObjects/Eye/move_eye.gd" id="4_egs4r"]
+[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="5_egs4r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p2tw8"]
 size = Vector2(64, 128)
@@ -22,6 +22,10 @@ metadata/_custom_type_script = "uid://s84gxr7ffprs"
 [sub_resource type="AtlasTexture" id="AtlasTexture_5wh0b"]
 atlas = ExtResource("2_5wh0b")
 region = Rect2(624, 528, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxvkl"]
+atlas = ExtResource("5_egs4r")
+region = Rect2(288, 528, 48, 48)
 
 [node name="Door" type="Node2D" unique_id=1888311854]
 script = ExtResource("1_7v0e4")
@@ -48,9 +52,8 @@ texture = SubResource("AtlasTexture_5wh0b")
 
 [node name="TouchIndicator" type="Sprite2D" parent="." unique_id=1182750810]
 visible = false
-position = Vector2(0, -75)
-texture = ExtResource("2_qd1ed")
-region_enabled = true
+position = Vector2(3, 0)
+texture = SubResource("AtlasTexture_dxvkl")
 region_rect = Rect2(48, 48, 32, 32)
 
 [connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]

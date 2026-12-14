@@ -34,7 +34,7 @@ shader = ExtResource("5_1lexo")
 shader_parameter/DarkSecret = Color(0.035294, 0.019608, 0.105882, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1lexo"]
-size = Vector2(48, 96)
+size = Vector2(156, 270)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0so3"]
 atlas = ExtResource("6_pqrrg")
@@ -193,6 +193,7 @@ position = Vector2(816, 264)
 rotation = 1.5707964
 
 [node name="Trigger" parent="Environment/SecretArea/RevealSecret" index="0" unique_id=1857902071]
+position = Vector2(-54, 174)
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_1lexo")
 
