@@ -15,7 +15,6 @@ var bosses_eaten = {}
 
 signal collectible_count_up(total:int)
 
-
 #records the puzzle that was activated
 func remember_active(puzzle_id: String, room_id: String, is_active: bool) -> void:
 	if not activepuzzles.has(room_id): #does this room need a new dictionary for their active things?
@@ -62,6 +61,11 @@ func collect_collectible(collectible_id: String) -> bool:
 
 func collectible_count()-> int:
 	return collectibles_found.size()
+
+func win_condition(delay: float) -> void:
+	if bosses_eaten.size() == bosses_win:
+		await get_tree().create_timer(delay).timeout
+		get_tree().change_scene_to_file("res://05_Scenes/_DemoScenes/WinScene.tscn")
 
 func _enter_tree() -> void:
 	PuzzleSignalTransmiter.activate_meta.connect(change_meta)

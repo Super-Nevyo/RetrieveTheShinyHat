@@ -7,8 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/WorldPrefabs/flesh_bg.tscn" id="4_kbshb"]
 [ext_resource type="Script" uid="uid://uu6skijk5c6s" path="res://01_Scripts/Resources/RoomTransitionData.gd" id="5_hgay3"]
 [ext_resource type="PackedScene" uid="uid://da85jdonec7tu" path="res://02_Prefabs/Hazards/Acid.tscn" id="7_vq8gf"]
+[ext_resource type="Texture2D" uid="uid://crio24fer5crg" path="res://03_Art/bosses3.png" id="11_k5t32"]
 [ext_resource type="PackedScene" uid="uid://drhsj2xcmcups" path="res://02_Prefabs/PuzzlePrefabs/Meta/RisingAcid.tscn" id="12_8orwl"]
 [ext_resource type="PackedScene" uid="uid://7cbkrkj2573a" path="res://02_Prefabs/WorldPrefabs/BrainBoss.tscn" id="12_qavg7"]
+[ext_resource type="Shader" uid="uid://ceo7eyi7ed08l" path="res://06_Extras/Shaders/explosion_shader.gdshader" id="12_ybg2a"]
 [ext_resource type="PackedScene" uid="uid://ct4ttmynks3os" path="res://02_Prefabs/PuzzlePrefabs/Activated/Door.tscn" id="16_hgay3"]
 
 [sub_resource type="Resource" id="Resource_hgay3"]
@@ -28,6 +30,36 @@ script = ExtResource("5_hgay3")
 display_name = "To_WaterPuzzle"
 transition_id = "boss_exit_s"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hr61f"]
+resource_local_to_scene = true
+shader = ExtResource("12_ybg2a")
+shader_parameter/spread = 100.0
+shader_parameter/inherit_emitter_velocity_ratio = 0.0
+shader_parameter/initial_linear_velocity_min = 100.0
+shader_parameter/initial_linear_velocity_max = 100.0
+shader_parameter/orbit_velocity_min = 0.0
+shader_parameter/orbit_velocity_max = 0.0
+shader_parameter/radial_velocity_min = 0.0
+shader_parameter/radial_velocity_max = 0.0
+shader_parameter/linear_accel_min = 0.0
+shader_parameter/linear_accel_max = 5.0
+shader_parameter/radial_accel_min = 0.0
+shader_parameter/radial_accel_max = 0.0
+shader_parameter/tangent_accel_min = 0.0
+shader_parameter/tangent_accel_max = 0.0
+shader_parameter/damping_min = 0.0
+shader_parameter/damping_max = 5.0
+shader_parameter/scale_min = 1.0
+shader_parameter/scale_max = 12.0
+shader_parameter/lifetime_randomness = 0.0
+shader_parameter/emission_shape_offset = Vector3(0, 0, 0)
+shader_parameter/emission_shape_scale = Vector3(1, 1, 1)
+shader_parameter/emission_box_extents = Vector3(100, 100, 0)
+shader_parameter/sprite = ExtResource("11_k5t32")
+shader_parameter/sprite_frame = 0
+shader_parameter/sprite_hframes = 1
+shader_parameter/sprite_vframes = 1
 
 [node name="BossRoom" type="Node2D" unique_id=1910544872]
 metadata/_edit_horizontal_guides_ = [449.0, 200.0]
@@ -110,6 +142,10 @@ signal_id = 31
 [node name="BrainBoss" parent="." unique_id=1698662619 instance=ExtResource("12_qavg7")]
 position = Vector2(552, 276)
 boss_id = "boss_stomach"
+explosion_text = ExtResource("11_k5t32")
+
+[node name="BrainExplosion" parent="BrainBoss" index="4" unique_id=488906399]
+process_material = SubResource("ShaderMaterial_hr61f")
 
 [editable path="EnvTiles/AcidTiles"]
 [editable path="transition_outstomach"]
