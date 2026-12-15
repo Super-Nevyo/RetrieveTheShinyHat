@@ -10,6 +10,8 @@ class_name EndGameTrigger
 func _ready() -> void:
 	if progress != null and progress.bosses_eaten.has(boss.boss_id):
 		boss.hide()
+	else:
+		$"../PulsatingSFX".play()
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 
@@ -17,14 +19,18 @@ func _on_body_entered (body: Node2D) -> void:
 	if body is PlayerController and !progress.bosses_eaten.has(boss.boss_id):
 		progress.bosses_eaten[boss.boss_id] = true
 		cinematic_player.show()
+		$"../EatSFX".play()
 		timeline.play("EndingAnimation")
 		progress.win_condition(timeline.current_animation_length + explosion.lifetime)
 		await timeline.animation_finished
 		
+		$"../EatSFX".stop()
+		$"../PulsatingSFX".stop()
 		cinematic_player.hide()
 		boss.brain_anim.hide()
 		if boss.explosion_text:
 			explosion.process_material.set_shader_parameter("sprite", boss.explosion_text)
 		explosion.restart()
+		$"../ExplosionSFX".play()
 		await explosion.finished
 		boss.hide()

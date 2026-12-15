@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="4_7aa5o"]
 [ext_resource type="Shader" uid="uid://ceo7eyi7ed08l" path="res://06_Extras/Shaders/explosion_shader.gdshader" id="5_7aa5o"]
 [ext_resource type="Texture2D" uid="uid://crio24fer5crg" path="res://03_Art/bosses3.png" id="6_hrkxi"]
+[ext_resource type="AudioStream" uid="uid://cp3gvy5ddtgio" path="res://04_Audio/SFX/bossexplosion.mp3" id="7_be3a2"]
+[ext_resource type="AudioStream" uid="uid://be8fw1rkba7f5" path="res://04_Audio/ambience/bosspenis_ambience_pulse.mp3" id="7_r1td2"]
+[ext_resource type="AudioStream" uid="uid://bfvb51kj1gs66" path="res://04_Audio/SFX/mlemereat.mp3" id="8_r1td2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_axj5o"]
 atlas = ExtResource("2_axj5o")
@@ -300,7 +303,6 @@ animation = &"BossBite"
 frame = 1
 
 [node name="BrainExplosion" type="GPUParticles2D" parent="." unique_id=488906399]
-visible = false
 emitting = false
 amount = 5000
 amount_ratio = 0.5
@@ -312,5 +314,17 @@ explosiveness = 1.0
 randomness = 1.0
 local_coords = true
 process_material = SubResource("ShaderMaterial_updo1")
+
+[node name="PulsatingSFX" type="AudioStreamPlayer2D" parent="." unique_id=354269829]
+stream = ExtResource("7_r1td2")
+volume_db = 3.0
+
+[node name="ExplosionSFX" type="AudioStreamPlayer2D" parent="." unique_id=533593114]
+stream = ExtResource("7_be3a2")
+
+[node name="EatSFX" type="AudioStreamPlayer2D" parent="." unique_id=356757338]
+stream = ExtResource("8_r1td2")
+volume_db = 3.0
+bus = &"sfx"
 
 [connection signal="body_entered" from="EndingTrigger" to="EndingTrigger" method="_on_body_entered"]

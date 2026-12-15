@@ -10,9 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="8_fdfyv"]
 [ext_resource type="PackedScene" uid="uid://b1wr5mv21g2q1" path="res://02_Prefabs/PuzzlePrefabs/DoorConnection.tscn" id="9_7ujma"]
 [ext_resource type="PackedScene" uid="uid://7cbkrkj2573a" path="res://02_Prefabs/WorldPrefabs/BrainBoss.tscn" id="9_aj0ib"]
+[ext_resource type="Texture2D" uid="uid://brq8a482vked2" path="res://03_Art/bosses2.png" id="10_8jauc"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="10_lge0q"]
 [ext_resource type="PackedScene" uid="uid://ct4ttmynks3os" path="res://02_Prefabs/PuzzlePrefabs/Activated/Door.tscn" id="10_yc5i8"]
+[ext_resource type="Shader" uid="uid://ceo7eyi7ed08l" path="res://06_Extras/Shaders/explosion_shader.gdshader" id="11_lqicb"]
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="12_f1ff7"]
+[ext_resource type="Texture2D" uid="uid://crio24fer5crg" path="res://03_Art/bosses3.png" id="12_xaf0g"]
 [ext_resource type="PackedScene" uid="uid://78o2q62vv8dq" path="res://02_Prefabs/PuzzlePrefabs/pipe_piece.tscn" id="14_u6cs4"]
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="15_t60mb"]
 [ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="17_d80c2"]
@@ -40,6 +43,36 @@ metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_abc2k"]
 size = Vector2(48, 96)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_04pcd"]
+resource_local_to_scene = true
+shader = ExtResource("11_lqicb")
+shader_parameter/spread = 100.0
+shader_parameter/inherit_emitter_velocity_ratio = 0.0
+shader_parameter/initial_linear_velocity_min = 100.0
+shader_parameter/initial_linear_velocity_max = 100.0
+shader_parameter/orbit_velocity_min = 0.0
+shader_parameter/orbit_velocity_max = 0.0
+shader_parameter/radial_velocity_min = 0.0
+shader_parameter/radial_velocity_max = 0.0
+shader_parameter/linear_accel_min = 0.0
+shader_parameter/linear_accel_max = 5.0
+shader_parameter/radial_accel_min = 0.0
+shader_parameter/radial_accel_max = 0.0
+shader_parameter/tangent_accel_min = 0.0
+shader_parameter/tangent_accel_max = 0.0
+shader_parameter/damping_min = 0.0
+shader_parameter/damping_max = 5.0
+shader_parameter/scale_min = 1.0
+shader_parameter/scale_max = 12.0
+shader_parameter/lifetime_randomness = 0.0
+shader_parameter/emission_shape_offset = Vector3(0, 0, 0)
+shader_parameter/emission_shape_scale = Vector3(1, 1, 1)
+shader_parameter/emission_box_extents = Vector3(100, 100, 0)
+shader_parameter/sprite = ExtResource("12_xaf0g")
+shader_parameter/sprite_frame = 0
+shader_parameter/sprite_hframes = 1
+shader_parameter/sprite_vframes = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
 atlas = ExtResource("19_75v00")
@@ -141,10 +174,14 @@ metadata/_edit_lock_ = true
 [node name="BrainBoss" parent="." unique_id=1698662619 instance=ExtResource("9_aj0ib")]
 position = Vector2(541, 269)
 boss_id = "boss_penis"
+explosion_text = ExtResource("10_8jauc")
 
 [node name="AnimatedSprite2D" parent="BrainBoss" index="0" unique_id=1075912230]
 animation = &"PenisBoss"
 frame_progress = 0.0
+
+[node name="BrainExplosion" parent="BrainBoss" index="4" unique_id=488906399]
+process_material = SubResource("ShaderMaterial_04pcd")
 
 [node name="Door" parent="." unique_id=425038002 instance=ExtResource("10_yc5i8")]
 position = Vector2(1584, 696)

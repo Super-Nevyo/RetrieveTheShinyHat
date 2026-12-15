@@ -31,7 +31,7 @@ display_name = "To_WaterPuzzle"
 transition_id = "boss_exit_s"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hr61f"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k5t32"]
 resource_local_to_scene = true
 shader = ExtResource("12_ybg2a")
 shader_parameter/spread = 100.0
@@ -145,7 +145,7 @@ boss_id = "boss_stomach"
 explosion_text = ExtResource("11_k5t32")
 
 [node name="BrainExplosion" parent="BrainBoss" index="4" unique_id=488906399]
-process_material = SubResource("ShaderMaterial_hr61f")
+process_material = SubResource("ShaderMaterial_k5t32")
 
 [editable path="EnvTiles/AcidTiles"]
 [editable path="transition_outstomach"]
