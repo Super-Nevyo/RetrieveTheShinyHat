@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_aj0ib"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_7ujma"]
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="6_hn5pw"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="6_yc5i8"]
+[ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="8_fdfyv"]
 [ext_resource type="PackedScene" uid="uid://b1wr5mv21g2q1" path="res://02_Prefabs/PuzzlePrefabs/DoorConnection.tscn" id="9_7ujma"]
 [ext_resource type="PackedScene" uid="uid://7cbkrkj2573a" path="res://02_Prefabs/WorldPrefabs/BrainBoss.tscn" id="9_aj0ib"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="10_lge0q"]
@@ -15,7 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="12_f1ff7"]
 [ext_resource type="PackedScene" uid="uid://78o2q62vv8dq" path="res://02_Prefabs/PuzzlePrefabs/pipe_piece.tscn" id="14_u6cs4"]
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="15_t60mb"]
+[ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="17_d80c2"]
 [ext_resource type="PackedScene" uid="uid://clsgpe00xjxqt" path="res://02_Prefabs/WorldPrefabs/Decoration.tscn" id="17_tst7a"]
+[ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="18_rpbvt"]
+[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="19_75v00"]
 
 [sub_resource type="Resource" id="Resource_abc2k"]
 script = ExtResource("3_25nit")
@@ -37,6 +40,16 @@ metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_abc2k"]
 size = Vector2(48, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
+atlas = ExtResource("19_75v00")
+region = Rect2(48, 720, 96, 96)
+
+[sub_resource type="Resource" id="Resource_8jauc"]
+script = ExtResource("18_rpbvt")
+collectible_id = "heal_06"
+texture = SubResource("AtlasTexture_bqdrj")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
 
 [node name="NewRoom" type="Node2D" unique_id=1910544872]
 metadata/_edit_horizontal_guides_ = [449.0]
@@ -123,10 +136,11 @@ tile_set = ExtResource("5_7ujma")
 collision_enabled = false
 metadata/_edit_lock_ = true
 
-[node name="FleshBg" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("6_yc5i8")]
+[node name="BG" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("8_fdfyv")]
 
 [node name="BrainBoss" parent="." unique_id=1698662619 instance=ExtResource("9_aj0ib")]
 position = Vector2(541, 269)
+boss_id = "boss_penis"
 
 [node name="AnimatedSprite2D" parent="BrainBoss" index="0" unique_id=1075912230]
 animation = &"PenisBoss"
@@ -312,6 +326,10 @@ visible = false
 [node name="Goop" parent="Decoration" index="1" unique_id=623144524]
 visible = true
 flip_h = true
+
+[node name="Healing" parent="." unique_id=200780628 instance=ExtResource("17_d80c2")]
+position = Vector2(1560, 924)
+data = SubResource("Resource_8jauc")
 
 [editable path="RoomTransition_57SW"]
 [editable path="RoomTransition_57SE"]

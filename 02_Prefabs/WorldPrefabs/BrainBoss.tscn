@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bmedv46rwg8dq" path="res://01_Scripts/EnvironmentObjects/BrainBoss.gd" id="1_tgd2t"]
 [ext_resource type="Texture2D" uid="uid://cf4oubsn6yjgj" path="res://03_Art/Environment/brains.png" id="2_axj5o"]
+[ext_resource type="Script" uid="uid://ixs13tk61ybs" path="res://01_Scripts/SpecialThings/EndGameTrigger.gd" id="3_updo1"]
+[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="4_7aa5o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_axj5o"]
 atlas = ExtResource("2_axj5o")
@@ -87,14 +89,182 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrkxi"]
+size = Vector2(243.92102, 51)
+
+[sub_resource type="Animation" id="Animation_uf0fo"]
+resource_name = "EndingAnimation"
+length = 2.8333333
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CinematicPlayer:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.6333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 270), Vector2(-25, 180)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CinematicPlayer:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.26666668, 0.36666667, 0.46666667, 0.56666666, 0.6996738, 0.9011619, 1.0997568, 1.3001825, 1.501164, 1.698533, 2.0033853, 2.30231, 2.4666667, 2.6103857),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 3, 3, 4, 3, 2, 3, 4, 3, 4, 3, 2, 4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CinematicPlayer:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="Animation" id="Animation_p5xto"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CinematicPlayer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1102, 895)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CinematicPlayer:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CinematicPlayer:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e7ch6"]
+_data = {
+&"EndingAnimation": SubResource("Animation_uf0fo"),
+&"RESET": SubResource("Animation_p5xto")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5o0x7"]
+atlas = ExtResource("4_7aa5o")
+region = Rect2(0, 196, 98, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8orwl"]
+atlas = ExtResource("4_7aa5o")
+region = Rect2(98, 196, 98, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alcqo"]
+atlas = ExtResource("4_7aa5o")
+region = Rect2(196, 196, 98, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blv6u"]
+atlas = ExtResource("4_7aa5o")
+region = Rect2(294, 196, 98, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgay3"]
+atlas = ExtResource("4_7aa5o")
+region = Rect2(392, 196, 98, 98)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_be3a2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5o0x7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8orwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alcqo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blv6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgay3")
+}],
+"loop": 1,
+"name": &"BossBite",
+"speed": 5.0
+}]
+
 [node name="BrainBoss" type="Node2D" unique_id=1698662619]
 scale = Vector2(1.2, 1.2)
 script = ExtResource("1_tgd2t")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1075912230]
 sprite_frames = SubResource("SpriteFrames_kw6nx")
-animation = &"TumorBoss"
-frame_progress = 0.78646684
+animation = &"StomachBoss"
+frame_progress = 0.39862707
 
 [node name="BitePoint" type="Marker2D" parent="." unique_id=1193860379]
 position = Vector2(-22, 161)
+
+[node name="EndingTrigger" type="Area2D" parent="." unique_id=1527080383 node_paths=PackedStringArray("boss")]
+position = Vector2(-29.166664, 262.49997)
+scale = Vector2(0.77253795, 3.8000002)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_updo1")
+boss = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndingTrigger" unique_id=155411181]
+position = Vector2(35.96057, -14.499985)
+scale = Vector2(0.8705561, 0.99999994)
+shape = SubResource("RectangleShape2D_hrkxi")
+
+[node name="EndingAnimation" type="AnimationPlayer" parent="EndingTrigger" unique_id=340317553]
+libraries/ = SubResource("AnimationLibrary_e7ch6")
+
+[node name="CinematicPlayer" type="AnimatedSprite2D" parent="." unique_id=825723100]
+visible = false
+z_index = 1
+position = Vector2(1102, 895)
+sprite_frames = SubResource("SpriteFrames_be3a2")
+animation = &"BossBite"
+frame = 1
+
+[connection signal="body_entered" from="EndingTrigger" to="EndingTrigger" method="_on_body_entered"]

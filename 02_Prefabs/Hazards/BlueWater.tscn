@@ -8,6 +8,7 @@
 size = Vector2(500, 300)
 
 [node name="BlueWater" type="Node2D" unique_id=1959433390]
+z_index = 15
 
 [node name="WaterTiles" type="TileMapLayer" parent="." unique_id=1066129013]
 modulate = Color(1, 1, 1, 0.5882353)

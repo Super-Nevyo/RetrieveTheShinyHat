@@ -13,15 +13,15 @@ script = ExtResource("2_2ljfx")
 swap_to = 1
 metadata/_custom_type_script = "uid://cf6fa6iwmmiyj"
 
-[sub_resource type="Resource" id="Resource_hva22"]
+[sub_resource type="Resource" id="Resource_sb72r"]
 script = ExtResource("3_snkjw")
-move_speed = 110.0
+move_speed = 80.0
 accel_ratio = 0.1
 metadata/_custom_type_script = "uid://clvqpadtk1jh8"
 
-[sub_resource type="Resource" id="Resource_7m3nm"]
+[sub_resource type="Resource" id="Resource_1b6rt"]
 script = ExtResource("4_sb72r")
-enemy_movement_stats = SubResource("Resource_hva22")
+enemy_movement_stats = SubResource("Resource_sb72r")
 wall_check = ExtResource("6_sgrf1")
 ground_check = ExtResource("4_1b6rt")
 metadata/_custom_type_script = "uid://dcr2bvq3s174g"
@@ -30,6 +30,6 @@ metadata/_custom_type_script = "uid://dcr2bvq3s174g"
 script = ExtResource("1_gyuln")
 States = Dictionary[int, ExtResource("1_tr486")]({
 0: SubResource("Resource_rr66w"),
-1: SubResource("Resource_7m3nm")
+1: SubResource("Resource_1b6rt")
 })
 metadata/_custom_type_script = "uid://cms4ksi8ats4m"

@@ -55,7 +55,7 @@
 [ext_resource type="PackedScene" uid="uid://ba3xxsrosqolq" path="res://05_Scenes/_DemoScenes/56_Tumor56.tscn" id="28_srojb"]
 [ext_resource type="PackedScene" uid="uid://byf1m56se8gkf" path="res://05_Scenes/_DemoScenes/63_Pen_3Platforms.tscn" id="29_2pbjt"]
 [ext_resource type="PackedScene" uid="uid://bb78ne81qntis" path="res://05_Scenes/_DemoScenes/64_Pen_Condom.tscn" id="30_l0afi"]
-[ext_resource type="PackedScene" uid="uid://chasmb555nw1s" path="res://02_Prefabs/black_bg.tscn" id="41_04q2y"]
+[ext_resource type="PackedScene" uid="uid://chasmb555nw1s" path="res://02_Prefabs/WorldPrefabs/black_bg.tscn" id="41_04q2y"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_82ie3"]
 clip_count = 6

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cgxmht5uckgce"]
+
+[ext_resource type="Texture2D" uid="uid://cnpt20eb2lexw" path="res://03_Art/Environment/penisart.png" id="1_55w47"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
+atlas = ExtResource("1_55w47")
+region = Rect2(624, 0, 144, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdq7c"]
+atlas = ExtResource("1_55w47")
+region = Rect2(816, 0, 48, 96)
+
+[node name="Decoration" type="Node2D" unique_id=905467760]
+z_index = -8
+
+[node name="CornerGoop" type="Sprite2D" parent="." unique_id=1793570406]
+visible = false
+texture = SubResource("AtlasTexture_kw6nx")
+
+[node name="Goop" type="Sprite2D" parent="." unique_id=623144524]
+texture = SubResource("AtlasTexture_cdq7c")

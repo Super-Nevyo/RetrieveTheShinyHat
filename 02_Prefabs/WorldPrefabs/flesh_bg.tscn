@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://bxknvlj4dedya"]
 
-[ext_resource type="TileSet" uid="uid://07dl5o3vc8p6" path="res://03_Art/Environment/Stomach/bgstomach.tres" id="1_mm1is"]
-[ext_resource type="Texture2D" uid="uid://cjyam0umv6ivy" path="res://03_Art/Environment/fullbgtest.png" id="2_l4rup"]
-[ext_resource type="Shader" uid="uid://bg7pgd1n7qb1p" path="res://06_Extras/Shaders/menu_bg.tres" id="2_mpn2t"]
+[ext_resource type="TileSet" uid="uid://07dl5o3vc8p6" path="res://03_Art/Environment/Stomach/bgstomach.tres" id="1_44p4n"]
+[ext_resource type="Shader" uid="uid://bg7pgd1n7qb1p" path="res://06_Extras/Shaders/menu_bg.tres" id="2_j4slp"]
+[ext_resource type="Material" uid="uid://cn0ws4hd0yfu5" path="res://06_Extras/Shaders/bg_shader_pink.tres" id="3_s770j"]
+[ext_resource type="Texture2D" uid="uid://cjyam0umv6ivy" path="res://03_Art/Environment/fullbgtest.png" id="4_j8axr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o7nea"]
-shader = ExtResource("2_mpn2t")
+shader = ExtResource("2_j4slp")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l4rup"]
 load_path = "res://.godot/imported/fullbgtest.png-35a5dcecd46b135818899ba987132eec.ctex"
@@ -15,12 +16,12 @@ atlas = SubResource("CompressedTexture2D_l4rup")
 region = Rect2(0, 0, 1536, 1000)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
-atlas = ExtResource("2_l4rup")
+atlas = ExtResource("4_j8axr")
 region = Rect2(0, 0, 1536, 1000)
 
 [node name="FleshBg" type="TileMapLayer" unique_id=1613371522]
 z_index = -10
-tile_set = ExtResource("1_mm1is")
+tile_set = ExtResource("1_44p4n")
 collision_enabled = false
 collision_visibility_mode = 2
 metadata/_edit_lock_ = true
@@ -34,8 +35,9 @@ position = Vector2(1107, 553)
 texture = SubResource("AtlasTexture_mpn2t")
 
 [node name="Darker" type="Sprite2D" parent="." unique_id=722689931]
-modulate = Color(0.38039216, 0.015686275, 0.07450981, 0.5882353)
+modulate = Color(0.38039216, 0.015686275, 0.07450981, 0.47058824)
 texture_filter = 1
 texture_repeat = 2
+material = ExtResource("3_s770j")
 position = Vector2(1107, 553)
 texture = SubResource("AtlasTexture_kw6nx")

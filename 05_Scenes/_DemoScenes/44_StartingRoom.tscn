@@ -4,13 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://bvj02sgdjet27" path="res://02_Prefabs/WorldPrefabs/game_border.tscn" id="2_4urj5"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="3_uwa2f"]
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_o8o1c"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="4_r0so3"]
+[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/WorldPrefabs/flesh_bg.tscn" id="4_r0so3"]
 [ext_resource type="Shader" uid="uid://fdc7hgj8r3u8" path="res://06_Extras/Shaders/secret_area.tres" id="5_1lexo"]
 [ext_resource type="PackedScene" uid="uid://bhkg7dsrv6pv" path="res://02_Prefabs/WorldPrefabs/RoomTransition.tscn" id="5_5jb7n"]
 [ext_resource type="Texture2D" uid="uid://cjyam0umv6ivy" path="res://03_Art/Environment/fullbgtest.png" id="5_pqrrg"]
 [ext_resource type="Script" uid="uid://uu6skijk5c6s" path="res://01_Scripts/Resources/RoomTransitionData.gd" id="6_0ji6x"]
 [ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="6_pqrrg"]
-[ext_resource type="PackedScene" uid="uid://chasmb555nw1s" path="res://02_Prefabs/black_bg.tscn" id="6_xt701"]
+[ext_resource type="PackedScene" uid="uid://chasmb555nw1s" path="res://02_Prefabs/WorldPrefabs/black_bg.tscn" id="6_xt701"]
 [ext_resource type="PackedScene" uid="uid://da85jdonec7tu" path="res://02_Prefabs/Hazards/Acid.tscn" id="7_hpm1i"]
 [ext_resource type="PackedScene" uid="uid://drhsj2xcmcups" path="res://02_Prefabs/PuzzlePrefabs/Meta/RisingAcid.tscn" id="8_4ryoi"]
 [ext_resource type="PackedScene" uid="uid://dbj83dtmk7hmb" path="res://02_Prefabs/ItemsPrefabs/Pickup.tscn" id="9_ohgqg"]
@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bjxrdf1t11kav" path="res://02_Prefabs/Collectibles/CollectiblePickup.tscn" id="20_xt701"]
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="21_48ye2"]
 [ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="22_1bkh2"]
+[ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="24_48ye2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ju7u5"]
 atlas = ExtResource("5_pqrrg")
@@ -33,7 +34,7 @@ shader = ExtResource("5_1lexo")
 shader_parameter/DarkSecret = Color(0.035294, 0.019608, 0.105882, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1lexo"]
-size = Vector2(48, 96)
+size = Vector2(156, 270)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0so3"]
 atlas = ExtResource("6_pqrrg")
@@ -126,6 +127,11 @@ description = "Lalalalal"
 texture = SubResource("AtlasTexture_uyonm")
 metadata/_custom_type_script = "uid://ci84dnnmaryqs"
 
+[sub_resource type="Resource" id="Resource_48ye2"]
+script = ExtResource("21_48ye2")
+collectible_id = "heal_01"
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
+
 [node name="StartingRoom" type="Node2D" unique_id=1910544872]
 metadata/_edit_horizontal_guides_ = [449.0, 200.0, 0.0]
 metadata/_edit_vertical_guides_ = [336.0, 1872.0]
@@ -180,13 +186,14 @@ reveal_id = "upperlevel"
 tile_map_data = PackedByteArray("AAAPAAUAAQADAAIAAGAQAAUAAQADAAIAAGARAAUAAQADAAIAAGASAAUAAQADAAIAAGA=")
 
 [node name="Cover" parent="Environment/SecretArea/Tiles" parent_id_path=PackedInt32Array(1305360591, 912739327) index="1" unique_id=1548122823]
-tile_map_data = PackedByteArray("AAANAAIAAAACAAUAAAANAAMAAAACAAYAAAANAAQAAAACAAQAAAAOAAIAAAADAAUAAAAOAAMAAAADAAYAAAAOAAQAAAADAAQAAAAPAAIAAAAEAAUAAAAPAAMAAAAEAAYAAAAPAAQAAAAEAAQAAAAQAAIAAAACAAUAAAAQAAMAAAACAAYAAAAQAAQAAAACAAQAAAARAAIAAAADAAUAAAARAAMAAAADAAYAAAARAAQAAAADAAQAAAASAAIAAAAEAAUAAAASAAMAAAAEAAYAAAAQAAUAAAACAAUAAAARAAUAAAADAAUAAAANAAUAAAACAAUAAAAOAAUAAAADAAUAAAAPAAUAAAAEAAUAAAASAAQAAAAEAAQAAAASAAUAAAAEAAUAAAAIAAIAAAADAAUAAAAIAAMAAAADAAYAAAAIAAQAAAADAAQAAAAIAAUAAAADAAUAAAAJAAIAAAAEAAUAAAAJAAMAAAAEAAYAAAAJAAQAAAAEAAQAAAAJAAUAAAAEAAUAAAAKAAIAAAACAAUAAAAKAAMAAAACAAYAAAAKAAQAAAACAAQAAAAKAAUAAAACAAUAAAALAAIAAAADAAUAAAALAAMAAAADAAYAAAALAAQAAAADAAQAAAALAAUAAAADAAUAAAAMAAIAAAAEAAUAAAAMAAMAAAAEAAYAAAAMAAQAAAAEAAQAAAAMAAUAAAAEAAUAAAAHAAEAAAACAAQAAAAHAAIAAAACAAUAAAAHAAMAAAACAAYAAAAIAAEAAAADAAQAAAAJAAEAAAAEAAQAAAAHAAQAAAACAAQAAAAHAAUAAAACAAUAAAAKAAEAAAACAAQAAAALAAEAAAADAAQAAAAMAAEAAAAEAAQAAAANAAEAAAACAAQAAAAOAAEAAAADAAQAAAAPAAEAAAAEAAQAAAAQAAEAAAACAAQAAAARAAEAAAADAAQAAAASAAEAAAAEAAQAAAA=")
+tile_map_data = PackedByteArray("AAANAAIAAAACAAUAAAANAAMAAAACAAYAAAANAAQAAAACAAQAAAAOAAIAAAADAAUAAAAOAAMAAAADAAYAAAAOAAQAAAADAAQAAAAPAAIAAAAEAAUAAAAPAAMAAAAEAAYAAAAPAAQAAAAEAAQAAAANAAUAAAACAAUAAAAOAAUAAAADAAUAAAAPAAUAAAAEAAUAAAAIAAIAAAADAAUAAAAIAAMAAAADAAYAAAAIAAQAAAADAAQAAAAIAAUAAAADAAUAAAAJAAIAAAAEAAUAAAAJAAMAAAAEAAYAAAAJAAQAAAAEAAQAAAAJAAUAAAAEAAUAAAAKAAIAAAACAAUAAAAKAAMAAAACAAYAAAAKAAQAAAACAAQAAAAKAAUAAAACAAUAAAALAAIAAAADAAUAAAALAAMAAAADAAYAAAALAAQAAAADAAQAAAALAAUAAAADAAUAAAAMAAIAAAAEAAUAAAAMAAMAAAAEAAYAAAAMAAQAAAAEAAQAAAAMAAUAAAAEAAUAAAAHAAIAAAACAAUAAAAHAAMAAAACAAYAAAAHAAQAAAACAAQAAAAHAAUAAAACAAUAAAAHAAEAAAACAAQAAAAIAAEAAAADAAQAAAAJAAEAAAAEAAQAAAAKAAEAAAACAAQAAAALAAEAAAADAAQAAAAMAAEAAAAEAAQAAAANAAEAAAACAAQAAAAOAAEAAAADAAQAAAAPAAEAAAAEAAQAAAA=")
 
 [node name="RevealSecret" parent="Environment/SecretArea" index="1" unique_id=1866784657]
 position = Vector2(816, 264)
 rotation = 1.5707964
 
 [node name="Trigger" parent="Environment/SecretArea/RevealSecret" index="0" unique_id=1857902071]
+position = Vector2(-54, 174)
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_1lexo")
 
@@ -327,6 +334,7 @@ scale = Vector2(1, 1.6400049)
 position = Vector2(64, -16.000006)
 
 [node name="RisingAcid" parent="." unique_id=364923058 instance=ExtResource("8_4ryoi")]
+z_index = 17
 partly_filled_liquid_level = 200.0
 room_level = 2
 move_speed = 250.0
@@ -367,6 +375,10 @@ position = Vector2(864, -400)
 [node name="CollectiblePickup" parent="." unique_id=200780628 instance=ExtResource("20_xt701")]
 position = Vector2(1740, 264)
 data = SubResource("Resource_srojb")
+
+[node name="Healing" parent="." unique_id=1534528968 instance=ExtResource("24_48ye2")]
+position = Vector2(1520, 624)
+data = SubResource("Resource_48ye2")
 
 [editable path="Environment/FleshBg"]
 [editable path="Environment/SecretAreaUmbrella"]

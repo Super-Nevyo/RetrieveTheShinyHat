@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bvj02sgdjet27" path="res://02_Prefabs/WorldPrefabs/game_border.tscn" id="3_72a0m"]
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_f8glf"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_5dls2"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="6_ppmpe"]
+[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/WorldPrefabs/flesh_bg.tscn" id="6_ppmpe"]
 [ext_resource type="PackedScene" uid="uid://dympusp6ekyj1" path="res://02_Prefabs/Enemies/Guard.tscn" id="8_72a0m"]
 [ext_resource type="Script" uid="uid://commallgrs0bu" path="res://01_Scripts/Puzzle/reputation_manager.gd" id="9_f8glf"]
 [ext_resource type="PackedScene" uid="uid://r8ifotlyi4ul" path="res://02_Prefabs/GreenArea/house_02.tscn" id="10_5dls2"]

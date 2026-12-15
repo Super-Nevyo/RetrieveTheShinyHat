@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cn0ws4hd0yfu5"]
+
+[ext_resource type="Shader" uid="uid://unibbd1ku6rf" path="res://06_Extras/Shaders/bg_shader.gdshader" id="1_h7tmf"]
+
+[resource]
+shader = ExtResource("1_h7tmf")
+shader_parameter/movement_speed = 0.0
+shader_parameter/movement_scale = 4.518000214605
+shader_parameter/color_1 = Color(0.6627451, 0.20392157, 0.3137255, 1)
+shader_parameter/color_2 = Color(0.15686275, 0.043137256, 0.09803922, 1)

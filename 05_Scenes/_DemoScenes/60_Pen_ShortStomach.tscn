@@ -6,8 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://bvj02sgdjet27" path="res://02_Prefabs/WorldPrefabs/game_border.tscn" id="3_ki76c"]
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_riau6"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_46swt"]
-[ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/flesh_bg.tscn" id="6_dutt5"]
+[ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="7_jtroo"]
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="8_e8rhe"]
+[ext_resource type="Texture2D" uid="uid://dskoe8x7xb72v" path="res://03_Art/Environment/penbg.png" id="8_n4y8a"]
 [ext_resource type="PackedScene" uid="uid://di2ow0eotx1by" path="res://02_Prefabs/Enemies/SpermLane.tscn" id="9_havph"]
 [ext_resource type="Script" uid="uid://bwmrfl6xm6j47" path="res://01_Scripts/Enemys/lane_pattern.gd" id="10_7hvfa"]
 [ext_resource type="PackedScene" uid="uid://ct4ttmynks3os" path="res://02_Prefabs/PuzzlePrefabs/Activated/Door.tscn" id="11_dutt5"]
@@ -19,6 +20,8 @@
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="17_rf17o"]
 [ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="18_13frh"]
 [ext_resource type="PackedScene" uid="uid://dc1twfdva4fk" path="res://02_Prefabs/WorldPrefabs/StomachWaterfall.tscn" id="19_rnyi1"]
+[ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="21_aes8k"]
+[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="22_74jua"]
 
 [sub_resource type="Resource" id="Resource_4hdun"]
 script = ExtResource("3_4hdun")
@@ -67,6 +70,14 @@ script = ExtResource("3_4hdun")
 display_name = "To_61"
 transition_id = "60_exit_ne"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aes8k"]
+atlas = ExtResource("8_n4y8a")
+region = Rect2(1152, 1152, 1536, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74jua"]
+atlas = ExtResource("8_n4y8a")
+region = Rect2(1152, 1152, 1536, 1000)
 
 [sub_resource type="Resource" id="Resource_735ex"]
 script = ExtResource("10_7hvfa")
@@ -134,6 +145,16 @@ collectible_id = "Collectible60_1"
 display_name = "Bow Bae"
 description = "Lalalalalaaaaa"
 texture = SubResource("AtlasTexture_04q2y")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
+atlas = ExtResource("22_74jua")
+region = Rect2(48, 720, 96, 96)
+
+[sub_resource type="Resource" id="Resource_rucbx"]
+script = ExtResource("17_rf17o")
+collectible_id = "heal_04"
+texture = SubResource("AtlasTexture_bqdrj")
 metadata/_custom_type_script = "uid://ci84dnnmaryqs"
 
 [node name="NewRoom" type="Node2D" unique_id=1910544872]
@@ -213,7 +234,7 @@ position = Vector2(-80, 16)
 [node name="EnvTiles" type="Node" parent="." unique_id=1578182652]
 
 [node name="GameBorder" parent="EnvTiles" unique_id=1529811716 instance=ExtResource("3_ki76c")]
-tile_map_data = PackedByteArray("AAAHAAEAAQABAAIAADAHAAQAAQAAAAIAADAHAAUAAQAAAAIAADAHAAYAAQAAAAIAADAHAAcAAQAAAAIAADAHAAgAAQAAAAIAADAHAAkAAQAAAAIAADAHAAoAAQAAAAIAADAHAAsAAQAAAAIAADAHAA4AAQAAAAIAADAHAA8AAQAAAAIAADAHABAAAQAAAAIAADAHABEAAQAAAAIAADAHABUAAQABAAIAAFAIAAEAAQAAAAIAAGAIABUAAQAAAAIAAFAJAAEAAQAAAAIAAGAJABUAAQAAAAIAAFAKAAEAAQAAAAIAAGAKABUAAQAAAAIAAFALAAEAAQAAAAIAAGALABUAAQAAAAIAAFAMAAEAAQAAAAIAAGAMABUAAQAAAAIAAFANAAEAAQAAAAIAAGANABUAAQAAAAIAAFAOAAEAAQAAAAIAAGAOABUAAQAAAAIAAFAPAAEAAQAAAAIAAGAPABUAAQAAAAIAAFAQAAEAAQAAAAIAAGAQABUAAQAAAAIAAFARAAEAAQAAAAIAAGASAAEAAQAAAAIAAGATAAEAAQAAAAIAAGAUAAEAAQAAAAIAAGAZAAEAAQAAAAIAAGAaAAEAAQAAAAIAAGAbAAEAAQAAAAIAAGAcAAEAAQAAAAIAAGAdAAEAAQAAAAIAAGAeAAEAAQAAAAIAAGAeABUAAQAAAAIAAFAfAAEAAQAAAAIAAGAfABUAAQAAAAIAAFAgAAEAAQAAAAIAAGAgABUAAQAAAAIAAFAhAAEAAQAAAAIAAGAhABUAAQAAAAIAAFAiAAEAAQAAAAIAAGAiABUAAQAAAAIAAFAjAAEAAQAAAAIAAGAjABUAAQAAAAIAAFAkAAEAAQAAAAIAAGAkABUAAQAAAAIAAFAlAAEAAQAAAAIAAGAlABUAAQAAAAIAAFAmAAEAAQABAAIAAGAmAAQAAQAAAAIAAAAmAAwAAQAAAAIAAAAmABAAAQAAAAIAAAAmABEAAQAAAAIAAAAmABQAAQAAAAIAAAAdABUAAQAAAAIAAFARABUAAQAAAAIAAFASABUAAQAAAAIAAFATABUAAQAAAAIAAFAUABUAAQAAAAIAAFAVABUAAQAAAAIAAFAWABUAAQAAAAIAAFAXABUAAQAAAAIAAFAYABUAAQAAAAIAAFAZABUAAQAAAAIAAFAaABUAAQAAAAIAAFAbABUAAQAAAAIAAFAcABUAAQAAAAIAAFAmAAUAAQAAAAIAAAAmAAgAAQAAAAIAAAAmAAkAAQAAAAIAAAAmABUAAQABAAIAAAAmAAoAAQAAAAIAAAAmAAsAAQAAAAIAAAA=")
+tile_map_data = PackedByteArray("AAAHAAEAAQABAAIAADAHAAQAAQAAAAIAADAHAAUAAQAAAAIAADAHAAYAAQAAAAIAADAHAAcAAQAAAAIAADAHAAgAAQAAAAIAADAHAAkAAQAAAAIAADAHAAoAAQAAAAIAADAHAAsAAQAAAAIAADAHAA4AAQAAAAIAADAHAA8AAQAAAAIAADAHABAAAQAAAAIAADAHABEAAQAAAAIAADAHABUAAQABAAIAAFAIAAEAAQAAAAIAAGAIABUAAQAAAAIAAFAJAAEAAQAAAAIAAGAJABUAAQAAAAIAAFAKAAEAAQAAAAIAAGAKABUAAQAAAAIAAFALAAEAAQAAAAIAAGALABUAAQAAAAIAAFAMAAEAAQAAAAIAAGAMABUAAQAAAAIAAFANAAEAAQAAAAIAAGANABUAAQAAAAIAAFAOAAEAAQAAAAIAAGAOABUAAQAAAAIAAFAPAAEAAQAAAAIAAGAPABUAAQAAAAIAAFAQAAEAAQAAAAIAAGAQABUAAQAAAAIAAFARAAEAAQAAAAIAAGASAAEAAQAAAAIAAGATAAEAAQAAAAIAAGAUAAEAAQAAAAIAAGAZAAEAAQAAAAIAAGAaAAEAAQAAAAIAAGAbAAEAAQAAAAIAAGAcAAEAAQAAAAIAAGAdAAEAAQAAAAIAAGAeAAEAAQAAAAIAAGAeABUAAQAAAAIAAFAfAAEAAQAAAAIAAGAfABUAAQAAAAIAAFAgAAEAAQAAAAIAAGAgABUAAQAAAAIAAFAhAAEAAQAAAAIAAGAhABUAAQAAAAIAAFAiAAEAAQAAAAIAAGAiABUAAQAAAAIAAFAjAAEAAQAAAAIAAGAjABUAAQAAAAIAAFAkAAEAAQAAAAIAAGAkABUAAQAAAAIAAFAlAAEAAQAAAAIAAGAlABUAAQAAAAIAAFAmAAEAAQABAAIAAGAmAAQAAQAAAAIAAAAmAAoAAQAAAAIAAAAmAAsAAQAAAAIAAAAmAAwAAQAAAAIAAAAmABAAAQAAAAIAAAAmABEAAQAAAAIAAAAmABQAAQAAAAIAAAAdABUAAQAAAAIAAFARABUAAQAAAAIAAFASABUAAQAAAAIAAFATABUAAQAAAAIAAFAUABUAAQAAAAIAAFAVABUAAQAAAAIAAFAWABUAAQAAAAIAAFAXABUAAQAAAAIAAFAYABUAAQAAAAIAAFAZABUAAQAAAAIAAFAaABUAAQAAAAIAAFAbABUAAQAAAAIAAFAcABUAAQAAAAIAAFAmAAUAAQAAAAIAAAAmAAgAAQAAAAIAAAAmAAkAAQAAAAIAAAAmABUAAQABAAIAAAA=")
 metadata/_edit_lock_ = true
 
 [node name="SecretArea" parent="EnvTiles" unique_id=716718294 instance=ExtResource("4_riau6")]
@@ -239,7 +260,13 @@ tile_set = ExtResource("5_46swt")
 collision_enabled = false
 metadata/_edit_lock_ = true
 
-[node name="FleshBg" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("6_dutt5")]
+[node name="BG" parent="EnvTiles" unique_id=1613371522 instance=ExtResource("7_jtroo")]
+
+[node name="BackgroundArea" parent="EnvTiles/BG" index="0" unique_id=1999783040]
+texture = SubResource("AtlasTexture_aes8k")
+
+[node name="Darker" parent="EnvTiles/BG" index="1" unique_id=722689931]
+texture = SubResource("AtlasTexture_74jua")
 
 [node name="BlueWater" parent="EnvTiles" unique_id=1959433390 instance=ExtResource("8_e8rhe")]
 position = Vector2(1476, 696)
@@ -965,6 +992,10 @@ position = Vector2(996, 120)
 [node name="StomachWaterfall2" parent="." unique_id=988850220 instance=ExtResource("19_rnyi1")]
 position = Vector2(1224, 120)
 
+[node name="Healing" parent="." unique_id=1434896668 instance=ExtResource("21_aes8k")]
+position = Vector2(636, 156)
+data = SubResource("Resource_rucbx")
+
 [editable path="RoomTransition_52"]
 [editable path="RoomTransition_59WMid"]
 [editable path="RoomTransition_59SW_Sperm"]
@@ -974,6 +1005,7 @@ position = Vector2(1224, 120)
 [editable path="RoomTransition_61_NWShort"]
 [editable path="RoomTransition_61_NEShort"]
 [editable path="EnvTiles/SecretArea"]
+[editable path="EnvTiles/BG"]
 [editable path="EnvTiles/BlueWater"]
 [editable path="EnvTiles/BlueWater3"]
 [editable path="EnvTiles/BlueWater4"]
