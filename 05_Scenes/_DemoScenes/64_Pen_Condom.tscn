@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="5_3ywo8"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_lduyy"]
 [ext_resource type="Script" uid="uid://bnje7iyop20vr" path="res://01_Scripts/Hazards/Liquid.gd" id="6_rlg2v"]
-[ext_resource type="Material" uid="uid://dm56aohx22yj" path="res://06_Extras/Shaders/mat_secretarea_pen.tres" id="8_1k6w5"]
 [ext_resource type="PackedScene" uid="uid://78o2q62vv8dq" path="res://02_Prefabs/PuzzlePrefabs/pipe_piece.tscn" id="8_mjtw6"]
 [ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="9_cptk6"]
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="9_j0ocg"]
@@ -24,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bjxrdf1t11kav" path="res://02_Prefabs/Collectibles/CollectiblePickup.tscn" id="19_exlbt"]
 [ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="21_oocim"]
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="22_haiw8"]
+[ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="23_1k6w5"]
 
 [sub_resource type="Resource" id="Resource_jo763"]
 script = ExtResource("3_jo763")
@@ -87,6 +87,18 @@ metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 script = ExtResource("16_4yqxt")
 enabled = false
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5kcx"]
+atlas = ExtResource("23_1k6w5")
+region = Rect2(144, 112, 48, 48)
+
+[sub_resource type="Resource" id="Resource_o78jp"]
+script = ExtResource("22_haiw8")
+collectible_id = "collectible_640"
+display_name = "adada"
+description = "adasdasdasdh"
+texture = SubResource("AtlasTexture_k5kcx")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
 atlas = ExtResource("16_cptk6")
@@ -168,7 +180,6 @@ reveal_id = "sa_valve_sw"
 
 [node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
 z_index = 30
-material = ExtResource("8_1k6w5")
 tile_map_data = PackedByteArray("AAAOABIABQARAAQAAAAOABMABQARAAMAAAAOABQABQARAAQAAAAPABIABQASAAQAAAAPABMABQASAAMAAAAPABQABQASAAQAAAAQABIABQAQAAQAAAAQABMABQAQAAMAAAAQABQABQAQAAQAAAARABIABQARAAQAAAARABMABQARAAMAAAARABQABQARAAQAAAASABIABQASAAQAAAASABMABQASAAMAAAASABQABQASAAQAAAAOABUABQAPAAUAAAAPABUABQASAAUAAAAQABUABQAQAAUAAAARABUABQARAAUAAAASABUABQASAAUAAAAOABEABQAPAAUAACAPABEABQAQAAUAACAQABEABQARAAUAACARABEABQASAAUAACASABEABQATAAUAACA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea" index="1" unique_id=1866784657]
@@ -183,7 +194,6 @@ reveal_id = "secret_ne"
 
 [node name="Cover" parent="EnvTiles/SecretArea2/Tiles" parent_id_path=PackedInt32Array(1667265246, 912739327) index="0" unique_id=1548122823]
 z_index = 30
-material = ExtResource("8_1k6w5")
 tile_map_data = PackedByteArray("AAAbAAUABQARAAMAAAAbAAYABQARAAQAAAAcAAUABQASAAMAAAAcAAYABQASAAQAAAAdAAUABQAQAAMAAAAdAAYABQAQAAQAAAAaAAUABQAQAAMAAAAaAAYABQAQAAQAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea2" index="1" unique_id=1866784657]
@@ -388,6 +398,7 @@ scale = Vector2(0.27999625, 0.19999753)
 
 [node name="CollectiblePickup" parent="." unique_id=200780628 instance=ExtResource("19_exlbt")]
 position = Vector2(1405, 312)
+data = SubResource("Resource_o78jp")
 
 [node name="Healing" parent="." unique_id=1562552234 instance=ExtResource("21_oocim")]
 position = Vector2(704, 976)

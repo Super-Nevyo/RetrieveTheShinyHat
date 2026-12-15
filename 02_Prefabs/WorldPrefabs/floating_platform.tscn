@@ -7,7 +7,6 @@
 size = Vector2(96, 36)
 
 [node name="FloatingPlatform" type="RigidBody2D" unique_id=1566761638]
-z_index = 10
 linear_damp = 6.0
 script = ExtResource("1_1r0j4")
 stiffness = 120.0

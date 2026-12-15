@@ -750,13 +750,6 @@ exit_a_id = "60_exit_ne"
 room_b = NodePath("../../61_PenChoice")
 exit_b_id = "61_exit_nw"
 
-[node name="60_61" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=1370534769 node_paths=PackedStringArray("room_a", "room_b")]
-script = ExtResource("6_jsr1b")
-room_a = NodePath("../../60_PenShort")
-exit_a_id = "60_exit_e"
-room_b = NodePath("../../61_PenChoice")
-exit_b_id = "61_exit_w"
-
 [node name="60_61_Upper" type="Node2D" parent="WorldMap/Connections_Penis" unique_id=431956668 node_paths=PackedStringArray("room_a", "room_b")]
 script = ExtResource("6_jsr1b")
 room_a = NodePath("../../60_PenShort")

@@ -4,27 +4,27 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f5gfx"]
 atlas = ExtResource("1_utv6v")
-region = Rect2(1152, 1728, 144, 144)
+region = Rect2(816, 48, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2iy52"]
 atlas = ExtResource("1_utv6v")
-region = Rect2(1440, 1584, 144, 144)
+region = Rect2(816, 288, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o7jyp"]
 atlas = ExtResource("1_utv6v")
-region = Rect2(1872, 1008, 144, 144)
+region = Rect2(624, 192, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wwkfc"]
 atlas = ExtResource("1_utv6v")
-region = Rect2(1584, 1152, 144, 144)
+region = Rect2(528, 288, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bgewv"]
 atlas = ExtResource("1_utv6v")
-region = Rect2(1728, 1152, 144, 144)
+region = Rect2(624, 288, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sklp1"]
 atlas = ExtResource("1_utv6v")
-region = Rect2(1872, 1152, 144, 144)
+region = Rect2(720, 288, 96, 96)
 
 [sub_resource type="Animation" id="Animation_2iy52"]
 resource_name = "Idle"

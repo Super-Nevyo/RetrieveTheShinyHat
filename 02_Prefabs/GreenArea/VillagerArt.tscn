@@ -4,35 +4,35 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f5gfx"]
 atlas = ExtResource("1_h8sw6")
-region = Rect2(1296, 1584, 144, 144)
+region = Rect2(336, 48, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2iy52"]
 atlas = ExtResource("1_h8sw6")
-region = Rect2(1728, 1440, 144, 144)
+region = Rect2(1008, 192, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o7jyp"]
 atlas = ExtResource("1_h8sw6")
-region = Rect2(1728, 1728, 144, 144)
+region = Rect2(1008, 384, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h8sw6"]
 atlas = ExtResource("1_h8sw6")
-region = Rect2(1440, 1872, 144, 144)
+region = Rect2(816, 480, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wwkfc"]
 atlas = ExtResource("1_h8sw6")
-region = Rect2(1584, 1584, 144, 144)
+region = Rect2(912, 288, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bgewv"]
 atlas = ExtResource("1_h8sw6")
-region = Rect2(1872, 1584, 144, 144)
+region = Rect2(1104, 288, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sklp1"]
 atlas = ExtResource("1_h8sw6")
-region = Rect2(1872, 1872, 144, 144)
+region = Rect2(336, 384, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n7rk8"]
 atlas = ExtResource("1_h8sw6")
-region = Rect2(1584, 1872, 144, 144)
+region = Rect2(432, 480, 96, 96)
 
 [sub_resource type="Animation" id="Animation_2iy52"]
 resource_name = "Idle"
@@ -59,7 +59,6 @@ texture = SubResource("AtlasTexture_2iy52")
 texture = SubResource("AtlasTexture_o7jyp")
 
 [node name="cape" type="Sprite2D" parent="body/extras" unique_id=992555890]
-visible = false
 texture = SubResource("AtlasTexture_h8sw6")
 
 [node name="head" type="Sprite2D" parent="body" unique_id=762552591]

@@ -4,31 +4,31 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f5gfx"]
 atlas = ExtResource("1_3wb7r")
-region = Rect2(1152, 1872, 144, 144)
+region = Rect2(1008, 48, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2iy52"]
 atlas = ExtResource("1_3wb7r")
-region = Rect2(1440, 1440, 144, 144)
+region = Rect2(816, 192, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o7jyp"]
 atlas = ExtResource("1_3wb7r")
-region = Rect2(1728, 1008, 144, 144)
+region = Rect2(624, 192, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wwkfc"]
 atlas = ExtResource("1_3wb7r")
-region = Rect2(1584, 1008, 144, 144)
+region = Rect2(528, 192, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bgewv"]
 atlas = ExtResource("1_3wb7r")
-region = Rect2(1872, 1584, 144, 144)
+region = Rect2(1104, 288, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sklp1"]
 atlas = ExtResource("1_3wb7r")
-region = Rect2(1728, 1584, 144, 144)
+region = Rect2(1104, 384, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n7rk8"]
 atlas = ExtResource("1_3wb7r")
-region = Rect2(1872, 1728, 144, 144)
+region = Rect2(1008, 288, 96, 96)
 
 [sub_resource type="Animation" id="Animation_2iy52"]
 resource_name = "Idle"
@@ -43,6 +43,7 @@ z_index = 25
 scale = Vector2(1.5, 1.5)
 
 [node name="full_art" type="Sprite2D" parent="." unique_id=2070923657]
+visible = false
 texture = SubResource("AtlasTexture_f5gfx")
 
 [node name="body" type="Sprite2D" parent="." unique_id=1134838932]

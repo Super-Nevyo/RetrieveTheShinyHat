@@ -192,6 +192,8 @@ metadata/_edit_lock_ = true
 
 [node name="SecretArea" parent="EnvTiles" unique_id=716718294 instance=ExtResource("4_a1c5v")]
 position = Vector2(1716, 504)
+room_id = "58_PenStart"
+reveal_id = "secret_580"
 
 [node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
 z_index = 30
