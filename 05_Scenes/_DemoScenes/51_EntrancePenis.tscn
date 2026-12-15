@@ -298,7 +298,6 @@ position = Vector2(1644, 984)
 data = SubResource("Resource_a6s0u")
 
 [node name="CollectiblePickup2" parent="." unique_id=693337680 instance=ExtResource("15_165pd")]
-z_index = 0
 position = Vector2(1032, 696)
 data = SubResource("Resource_70ic0")
 

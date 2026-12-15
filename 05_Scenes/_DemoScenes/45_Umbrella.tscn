@@ -200,7 +200,6 @@ transition_data = SubResource("Resource_k3p3i")
 position = Vector2(-70, 0)
 
 [node name="RisingAcid" parent="." unique_id=364923058 instance=ExtResource("14_h2pff")]
-z_index = 17
 partly_filled_liquid_level = 200.0
 room_level = 2
 move_speed = 150.0

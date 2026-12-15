@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="3_gl71m"]
 [ext_resource type="PackedScene" uid="uid://bhkg7dsrv6pv" path="res://02_Prefabs/WorldPrefabs/RoomTransition.tscn" id="5_d4k2k"]
 [ext_resource type="Script" uid="uid://uu6skijk5c6s" path="res://01_Scripts/Resources/RoomTransitionData.gd" id="6_fd5yt"]
-[ext_resource type="PackedScene" uid="uid://drhsj2xcmcups" path="res://02_Prefabs/PuzzlePrefabs/Meta/RisingAcid.tscn" id="7_8c4hh"]
 [ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/WorldPrefabs/flesh_bg.tscn" id="8_jl2ci"]
 
 [sub_resource type="Resource" id="Resource_237ml"]
@@ -72,11 +71,6 @@ transition_data = SubResource("Resource_42wlq")
 
 [node name="ArrivalPoint" parent="transition_north" index="1" unique_id=1345594044]
 position = Vector2(-70, 0)
-
-[node name="RisingAcid" parent="." unique_id=364923058 instance=ExtResource("7_8c4hh")]
-partly_filled_liquid_level = 200.0
-room_level = 3
-move_speed = 150.0
 
 [node name="FleshBg" parent="." unique_id=1613371522 instance=ExtResource("8_jl2ci")]
 
