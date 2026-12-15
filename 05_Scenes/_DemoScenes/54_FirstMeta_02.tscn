@@ -169,6 +169,7 @@ bouyancy_depth = 15.0
 float_height = 6.0
 
 [node name="Spikes" parent="." unique_id=1094872775 instance=ExtResource("13_ycvnq")]
+z_index = 0
 position = Vector2(842, 752)
 
 [node name="Door" parent="." unique_id=425038002 instance=ExtResource("14_2ua70")]
@@ -273,6 +274,7 @@ z_index = 0
 position = Vector2(1680, 960)
 
 [node name="Spikes4" parent="." unique_id=27899254 instance=ExtResource("22_jti75")]
+z_index = 0
 position = Vector2(398, 633)
 rotation = 1.5707964
 

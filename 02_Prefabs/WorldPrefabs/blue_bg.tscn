@@ -3,7 +3,7 @@
 [ext_resource type="TileSet" uid="uid://07dl5o3vc8p6" path="res://03_Art/Environment/Stomach/bgstomach.tres" id="1_1tkvl"]
 [ext_resource type="Shader" uid="uid://bg7pgd1n7qb1p" path="res://06_Extras/Shaders/menu_bg.tres" id="2_7vk78"]
 [ext_resource type="Texture2D" uid="uid://dskoe8x7xb72v" path="res://03_Art/Environment/penbg.png" id="3_23fia"]
-[ext_resource type="Material" uid="uid://d0dxsmluxd47t" path="res://06_Extras/Shaders/bg_shader_blue.tres" id="4_hx1xy"]
+[ext_resource type="Material" uid="uid://d0dxsmluxd47t" path="res://06_Extras/Shaders/mat_shader_blue.tres" id="4_hx1xy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o7nea"]
 shader = ExtResource("2_7vk78")

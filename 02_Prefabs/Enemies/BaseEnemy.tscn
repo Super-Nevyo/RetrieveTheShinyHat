@@ -8,15 +8,15 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sb72r"]
 friction = 0.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_on237"]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_g28q7"]
 atlas = ExtResource("3_on237")
 region = Rect2(1056, 1152, 96, 96)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n8wo2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_on237"]
 
 [node name="BaseEnemy" type="RigidBody2D" unique_id=1227542854]
 z_index = 10
@@ -26,24 +26,15 @@ angular_damp = 100.0
 script = ExtResource("1_fbr3f")
 MyStateMachine = ExtResource("2_6p5mt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1235798221]
-visible = false
-shape = SubResource("RectangleShape2D_qsmb2")
-disabled = true
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1939703076]
-position = Vector2(0, 12)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_on237")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267512931]
 texture_filter = 1
-scale = Vector2(0.75, 0.75)
+scale = Vector2(0.65, 0.65)
 texture = SubResource("AtlasTexture_g28q7")
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1624833587]
+scale = Vector2(0.6800011, 0.7600003)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("4_on237")
@@ -52,3 +43,12 @@ script = ExtResource("4_on237")
 position = Vector2(0, 12.000001)
 scale = Vector2(2.0399992, 1.5719517)
 shape = SubResource("CapsuleShape2D_n8wo2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1235798221]
+shape = SubResource("RectangleShape2D_qsmb2")
+disabled = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1939703076]
+position = Vector2(0, 18)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_on237")

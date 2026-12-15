@@ -3,18 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://vcn01q1ejf05" path="res://02_Prefabs/Hazards/Liquid.tscn" id="1_a1qg8"]
 [ext_resource type="Script" uid="uid://dkwp36q5o6wvu" path="res://01_Scripts/Hazards/Acid.gd" id="2_c7ygb"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="2_hmn6h"]
+[ext_resource type="Material" uid="uid://d0lqho0w1125o" path="res://06_Extras/Shaders/mat_penis_water.tres" id="3_nn8wy"]
 [ext_resource type="AudioStream" uid="uid://bo8jkq8lnt64n" path="res://04_Audio/ambience/acid_ambience.mp3" id="4_4yuhq"]
-
-[sub_resource type="GDScript" id="GDScript_viw13"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_a4vtt"]
-script = SubResource("GDScript_viw13")
 
 [node name="AcidTiles" unique_id=1959433390 instance=ExtResource("1_a1qg8")]
 
 [node name="AcidTiles" type="TileMapLayer" parent="." index="0" unique_id=298198251]
 z_index = 5
-material = SubResource("ShaderMaterial_a4vtt")
+material = ExtResource("3_nn8wy")
 tile_set = ExtResource("2_hmn6h")
 
 [node name="Area2D" parent="." index="1" unique_id=1010538046]

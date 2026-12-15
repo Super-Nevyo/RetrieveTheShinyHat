@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="1_31x07"]
 [ext_resource type="Script" uid="uid://bnje7iyop20vr" path="res://01_Scripts/Hazards/Liquid.gd" id="1_g654g"]
+[ext_resource type="Material" uid="uid://d0lqho0w1125o" path="res://06_Extras/Shaders/mat_penis_water.tres" id="2_b5h5g"]
 [ext_resource type="AudioStream" uid="uid://cvocpn7lgtke5" path="res://04_Audio/SFX/waterstream.mp3" id="3_wfci1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
@@ -10,11 +11,8 @@ size = Vector2(500, 300)
 [node name="BlueWater" type="Node2D" unique_id=1959433390]
 z_index = 15
 
-[node name="WaterTiles" type="TileMapLayer" parent="." unique_id=1066129013]
-modulate = Color(1, 1, 1, 0.5882353)
-tile_set = ExtResource("1_31x07")
-
 [node name="Area2D" type="Area2D" parent="." unique_id=1010538046 node_paths=PackedStringArray("surface")]
+visible = false
 collision_mask = 79
 script = ExtResource("1_g654g")
 surface = NodePath("../Surface")
@@ -30,6 +28,10 @@ stream = ExtResource("3_wfci1")
 autoplay = true
 max_distance = 1000.0
 bus = &"sfx"
+
+[node name="WaterTiles" type="TileMapLayer" parent="." unique_id=1066129013]
+material = ExtResource("2_b5h5g")
+tile_set = ExtResource("1_31x07")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]

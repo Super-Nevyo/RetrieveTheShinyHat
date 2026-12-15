@@ -2,7 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://07dl5o3vc8p6" path="res://03_Art/Environment/Stomach/bgstomach.tres" id="1_44p4n"]
 [ext_resource type="Shader" uid="uid://bg7pgd1n7qb1p" path="res://06_Extras/Shaders/menu_bg.tres" id="2_j4slp"]
-[ext_resource type="Material" uid="uid://cn0ws4hd0yfu5" path="res://06_Extras/Shaders/bg_shader_pink.tres" id="3_s770j"]
+[ext_resource type="Material" uid="uid://cn0ws4hd0yfu5" path="res://06_Extras/Shaders/mat_shader_pink.tres" id="3_s770j"]
 [ext_resource type="Texture2D" uid="uid://cjyam0umv6ivy" path="res://03_Art/Environment/fullbgtest.png" id="4_j8axr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o7nea"]

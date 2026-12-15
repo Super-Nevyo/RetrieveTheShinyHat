@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d0lqho0w1125o"]
+
+[ext_resource type="Shader" uid="uid://dn5wj0rmnsbxt" path="res://06_Extras/Shaders/acidbubbling_shader.gdshader" id="1_upsd2"]
+
+[resource]
+shader = ExtResource("1_upsd2")
+shader_parameter/ripple_pixels = 3.0000001425
+shader_parameter/ripple_speed = 0.90000004275
+shader_parameter/flow_speed = 0.0
+shader_parameter/flow_strength = 0.0
