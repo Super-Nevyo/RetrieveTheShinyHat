@@ -9,6 +9,7 @@
 [node name="AcidTiles" unique_id=1959433390 instance=ExtResource("1_a1qg8")]
 
 [node name="AcidTiles" type="TileMapLayer" parent="." index="0" unique_id=298198251]
+modulate = Color(1, 1, 1, 0.5882353)
 z_index = 5
 material = ExtResource("3_nn8wy")
 tile_set = ExtResource("2_hmn6h")

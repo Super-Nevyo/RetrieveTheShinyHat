@@ -68,8 +68,8 @@ room_id = "double_room"
 reveal_id = "lever_underwater"
 metadata/_edit_lock_ = true
 
-[node name="Cover" parent="EnvTiles/SecretAreaLeft/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="1" unique_id=1548122823]
-tile_map_data = PackedByteArray("AAAIABAAAAAAAAYAAAAIABEAAAAAAAQAAAAJABAAAAABAAYAAAAJABEAAAABAAQAAAAKABAAAAACAAYAAAAKABEAAAACAAQAAAAPABIAAAADAAUAAAAPABMAAAADAAYAAAAPABQAAAADAAQAAAAQABIAAAAEAAUAAAAQABMAAAAEAAYAAAAQABQAAAAEAAQAAAA=")
+[node name="Cover" parent="EnvTiles/SecretAreaLeft/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
+tile_map_data = PackedByteArray("AAAIABAAAAACAAEAAAAIABEAAAACAAIAAAAJABAAAAADAAEAAAAJABEAAAADAAIAAAAKABAAAAAEAAEAAAAKABEAAAAEAAIAAAAPABIAAAADAAUAAAAPABMAAAADAAYAAAAPABQAAAADAAQAAAAQABIAAAAEAAUAAAAQABMAAAAEAAYAAAAQABQAAAAEAAQAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretAreaLeft" index="1" unique_id=1866784657]
 position = Vector2(768, 864)
@@ -84,7 +84,7 @@ room_id = "double_room"
 reveal_id = "spike1"
 metadata/_edit_lock_ = true
 
-[node name="Cover" parent="EnvTiles/SecretAreaSpike1/Tiles" parent_id_path=PackedInt32Array(1210350099, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="EnvTiles/SecretAreaSpike1/Tiles" parent_id_path=PackedInt32Array(1210350099, 912739327) index="0" unique_id=1548122823]
 tile_map_data = PackedByteArray("AAAbABQAAAACAAQAAAAcABQAAAADAAQAAAAdABQAAAAEAAQAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretAreaSpike1" index="1" unique_id=1866784657]
@@ -100,7 +100,7 @@ room_id = "double_room"
 reveal_id = "spike2"
 metadata/_edit_lock_ = true
 
-[node name="Cover" parent="EnvTiles/SecretAreaSpike2/Tiles" parent_id_path=PackedInt32Array(1921062320, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="EnvTiles/SecretAreaSpike2/Tiles" parent_id_path=PackedInt32Array(1921062320, 912739327) index="0" unique_id=1548122823]
 tile_map_data = PackedByteArray("AAAbABIAAAACAAQAAAAcABIAAAADAAQAAAAdABIAAAAEAAQAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretAreaSpike2" index="1" unique_id=1866784657]
@@ -116,7 +116,7 @@ room_id = "double_room"
 reveal_id = "secret_correct"
 metadata/_edit_lock_ = true
 
-[node name="Cover" parent="EnvTiles/SecretAreaTru/Tiles" parent_id_path=PackedInt32Array(1740227437, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="EnvTiles/SecretAreaTru/Tiles" parent_id_path=PackedInt32Array(1740227437, 912739327) index="0" unique_id=1548122823]
 tile_map_data = PackedByteArray("AAAeABIAAAAFAAEAAAAeABMAAAAFAAIAAAAeABQAAAAFAAMAAAAeABUAAAACAAMAAAAfABQAAAACAAIAAAAfABUAAAADAAMAAAAgABQAAAADAAIAAAAgABUAAAAEAAMAAAAhABQAAAAEAAIAAAAhABUAAAACAAMAAAAiABQAAAACAAIAAAAiABUAAAADAAMAAAAjABQAAAADAAIAAAAjABUAAAAEAAMAAAAfABIAAAACAAIAAAAfABMAAAACAAEAAAAgABIAAAADAAIAAAAgABMAAAADAAEAAAAhABIAAAAEAAIAAAAhABMAAAAEAAEAAAAiABIAAAACAAIAAAAiABMAAAACAAEAAAAjABIAAAADAAIAAAAjABMAAAADAAEAAAAkABIAAAAEAAIAAAAkABMAAAAEAAEAAAAkABQAAAAEAAIAAAAkABUAAAACAAMAAAAlABIAAAAFAAIAAAAlABMAAAAFAAMAAAAlABQAAAAJAAEAAAAlABUAAAADAAMAAAAeABEAAAABAAMAAAAfABEAAAACAAEAAAAgABEAAAADAAEAAAAhABEAAAAEAAEAAAAiABEAAAACAAEAAAAjABEAAAADAAEAAAAkABEAAAAEAAEAAAAlABEAAAAFAAEAAAAbAA8AAAAAAAQAAAAbABAAAAAAAAUAAAAcAA8AAAABAAQAAAAcABAAAAABAAUAAAAdAA8AAAAAAAEAAAAdABAAAAAAAAIAAAAdABEAAAAAAAMAAAAeAA8AAAABAAEAAAAeABAAAAABAAIAAAAmABUAAAAEAAMAAAAmABIAAAAFAAEAAAAmABMAAAAFAAIAAAAmABQAAAAFAAMAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretAreaTru" index="1" unique_id=1866784657]

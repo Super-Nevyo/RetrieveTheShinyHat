@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="5_dipyd"]
 [ext_resource type="Script" uid="uid://bnje7iyop20vr" path="res://01_Scripts/Hazards/Liquid.gd" id="6_heeeu"]
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="8_1hxm6"]
+[ext_resource type="Material" uid="uid://dm56aohx22yj" path="res://06_Extras/Shaders/mat_secretarea_pen.tres" id="8_p5q1g"]
 [ext_resource type="PackedScene" uid="uid://bdwhlwfw8xqio" path="res://02_Prefabs/WorldPrefabs/Spikes_Small.tscn" id="9_1dono"]
 [ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="9_ds2q5"]
 [ext_resource type="PackedScene" uid="uid://5fq5qe4oicer" path="res://02_Prefabs/WorldPrefabs/tubes_layer.tscn" id="9_lfvh3"]
@@ -275,12 +276,10 @@ shape = SubResource("RectangleShape2D_qsmb2")
 room_id = "61_Pen61"
 reveal_id = "secret61_1"
 
-[node name="Edge" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=884957339]
-tile_map_data = PackedByteArray("AAAaABMAAQADAAIAAAAaABQAAQADAAIAAAA=")
-
-[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
 z_index = 30
-tile_map_data = PackedByteArray("AAAbABMABQAQAAMAAAAbABQABQAQAAQAAAAcABMABQARAAMAAAAcABQABQARAAQAAAAdABMABQASAAMAAAAdABQABQASAAQAAAAeABMABQAQAAMAAAAeABQABQAQAAQAAAAfABMABQARAAMAAAAfABQABQARAAQAAAAgABMABQASAAMAAAAgABQABQASAAQAAAAhABMABQAQAAMAAAAhABQABQAQAAQAAAAiABMABQARAAMAAAAiABQABQARAAQAAAAjABMABQASAAMAAAAjABQABQASAAQAAAAkABMABQAQAAMAAAAkABQABQAQAAQAAAAlABMABQARAAMAAAAlABQABQARAAQAAAAaABMAAQADAAIAAAAaABQAAQADAAIAAAA=")
+material = ExtResource("8_p5q1g")
+tile_map_data = PackedByteArray("AAAbABMABQARAAMAAAAbABQABQARAAQAAAAcABMABQAQAAMAAAAcABQABQAQAAQAAAAdABMABQARAAMAAAAdABQABQARAAQAAAAeABMABQAQAAMAAAAeABQABQAQAAQAAAAfABMABQARAAMAAAAfABQABQARAAQAAAAgABMABQAQAAMAAAAgABQABQAQAAQAAAAhABMABQARAAMAAAAhABQABQARAAQAAAAiABMABQAQAAMAAAAiABQABQAQAAQAAAAjABMABQARAAMAAAAjABQABQARAAQAAAAkABMABQAQAAMAAAAkABQABQAQAAQAAAAlABMABQARAAMAAAAlABQABQARAAQAAAAaABMABQAPAAMAAAAaABQABQAPAAQAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea" index="1" unique_id=1866784657]
 position = Vector2(1284, 948)
@@ -742,7 +741,7 @@ rows = Array[ExtResource("17_68c3o")]([SubResource("Resource_735ex"), SubResourc
 scale = Vector2(0.52, 0.32000065)
 
 [node name="CollectiblePickup" parent="." unique_id=200780628 instance=ExtResource("17_itjsm")]
-position = Vector2(1271, 984)
+position = Vector2(1260, 984)
 data = SubResource("Resource_jid7r")
 
 [node name="Healing" parent="." unique_id=469587279 instance=ExtResource("23_sutnm")]

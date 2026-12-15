@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dkwp36q5o6wvu" path="res://01_Scripts/Hazards/Acid.gd" id="6_bogbn"]
 [ext_resource type="Script" uid="uid://uu6skijk5c6s" path="res://01_Scripts/Resources/RoomTransitionData.gd" id="6_s0pme"]
 [ext_resource type="PackedScene" uid="uid://b1wr5mv21g2q1" path="res://02_Prefabs/PuzzlePrefabs/DoorConnection.tscn" id="8_e68nv"]
+[ext_resource type="Material" uid="uid://dsbt556exw7oj" path="res://06_Extras/Shaders/mat_secretarea_stom.tres" id="8_uui6v"]
 [ext_resource type="PackedScene" uid="uid://da85jdonec7tu" path="res://02_Prefabs/Hazards/Acid.tscn" id="9_odnnf"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="10_dy8cg"]
 [ext_resource type="PackedScene" uid="uid://dtffnjl0bbpf4" path="res://02_Prefabs/PuzzlePrefabs/Activated/PuzzleDoor.tscn" id="11_djwc6"]
@@ -111,7 +112,8 @@ position = Vector2(432, 924)
 
 [node name="SecretArea" parent="EnvTiles" unique_id=716718294 instance=ExtResource("14_djwc6")]
 
-[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
+material = ExtResource("8_uui6v")
 tile_map_data = PackedByteArray("AAAaAAwAAAAIAAIAAAAaAA0AAAAEAAUAAAAbAAwAAAACAAQAAAAbAA0AAAACAAUAAAAZAAoAAAADAAQAAAAZAAsAAAADAAUAAAAaAAoAAAAEAAQAAAAaAAsAAAAIAAEAAAAbAAoAAAACAAQAAAAbAAsAAAACAAUAAAAZAAwAAAADAAQAAAAZAA0AAAADAAUAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea" index="1" unique_id=1866784657]

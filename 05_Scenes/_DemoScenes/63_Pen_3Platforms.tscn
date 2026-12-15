@@ -62,6 +62,52 @@ display_name = "To_63"
 transition_id = "63_exit_e"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
 
+[sub_resource type="Shader" id="Shader_qnmxg"]
+code = "shader_type canvas_item;
+uniform float period = 2.6;
+uniform float width = 0.1;
+uniform float strength = 1.3;
+uniform vec4 shine_color : source_color = vec4(1.0, 0.92, 0.7, 1.0);
+uniform vec2 area_origin = vec2(0.0, 0.0);
+uniform vec2 area_size = vec2(320.0, 192.0);
+varying vec2 world_position;
+void vertex() {
+	world_position = (
+		MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)
+	).xy;
+}
+void fragment() {
+	vec4 b = texture(TEXTURE, UV);
+
+	vec2 area_uv = (world_position - area_origin)
+		/ max(area_size, vec2(1.0));
+	float t = fract(TIME / period) * 2.2 - 0.6;
+	float d = (
+		area_uv.x + (1.0 - area_uv.y) * 0.6
+	) / 1.6;
+	float band = 1.0 - smoothstep(
+		0.0, width, abs(d - t)
+	);
+	float core = 1.0 - smoothstep(
+		0.0, width * 0.25, abs(d - t)
+	);
+	COLOR = vec4(
+		b.rgb + shine_color.rgb *
+		(band * 0.6 + core * 0.8) *
+		strength * b.a,
+		b.a
+	);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvb2t"]
+shader = SubResource("Shader_qnmxg")
+shader_parameter/period = 6.0
+shader_parameter/width = 0.4
+shader_parameter/strength = 0.2
+shader_parameter/shine_color = Color(0.05015997, 0.29085073, 0.34365162, 0.5176471)
+shader_parameter/area_origin = Vector2(1344, 672)
+shader_parameter/area_size = Vector2(240, 96)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_no6bq"]
 atlas = ExtResource("9_5ci2f")
 region = Rect2(2112, 720, 1536, 1000)
@@ -168,12 +214,10 @@ metadata/_edit_lock_ = true
 room_id = "63_Pen"
 reveal_id = "bottom_secret"
 
-[node name="Edge" parent="EnvTiles/SecretArea_Puz/Tiles" parent_id_path=PackedInt32Array(1960932275, 912739327) index="0" unique_id=884957339]
-tile_map_data = PackedByteArray("AAAcAA4ABQAPAAoAAAAcAA8ABQAPAAsAAAAgAA4ABQAPAAoAABAgAA8ABQAPAAsAABA=")
-
-[node name="Cover" parent="EnvTiles/SecretArea_Puz/Tiles" parent_id_path=PackedInt32Array(1960932275, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="EnvTiles/SecretArea_Puz/Tiles" parent_id_path=PackedInt32Array(1960932275, 912739327) index="0" unique_id=1548122823]
 z_index = 30
-tile_map_data = PackedByteArray("AAAdAA4ABQAQAAMAAAAdAA8ABQAQAAQAAAAeAA4ABQARAAMAAAAeAA8ABQARAAQAAAAfAA4ABQASAAMAAAAfAA8ABQASAAQAAAA=")
+material = SubResource("ShaderMaterial_cvb2t")
+tile_map_data = PackedByteArray("AAAdAA4ABQARAAMAAAAdAA8ABQARAAQAAAAeAA4ABQASAAMAAAAeAA8ABQASAAQAAAAfAA4ABQAQAAMAAAAfAA8ABQAQAAQAAAAcAA4ABQAQAAMAAAAcAA8ABQAQAAQAAAAgAA4ABQARAAMAAAAgAA8ABQARAAQAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea_Puz" index="1" unique_id=1866784657]
 position = Vector2(0, 0)

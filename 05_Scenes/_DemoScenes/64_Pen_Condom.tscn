@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="5_3ywo8"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_lduyy"]
 [ext_resource type="Script" uid="uid://bnje7iyop20vr" path="res://01_Scripts/Hazards/Liquid.gd" id="6_rlg2v"]
+[ext_resource type="Material" uid="uid://dm56aohx22yj" path="res://06_Extras/Shaders/mat_secretarea_pen.tres" id="8_1k6w5"]
 [ext_resource type="PackedScene" uid="uid://78o2q62vv8dq" path="res://02_Prefabs/PuzzlePrefabs/pipe_piece.tscn" id="8_mjtw6"]
 [ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="9_cptk6"]
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="9_j0ocg"]
@@ -165,11 +166,9 @@ shape = SubResource("RectangleShape2D_qsmb2")
 room_id = "Pen_End"
 reveal_id = "sa_valve_sw"
 
-[node name="Edge" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=884957339]
-tile_map_data = PackedByteArray("AAATABIABQATAAQAAAATABMABQATAAMAAAATABQABQATAAQAAAATABEABQATAAMAAAATABUABQATAAMAAAA=")
-
-[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
 z_index = 30
+material = ExtResource("8_1k6w5")
 tile_map_data = PackedByteArray("AAAOABIABQARAAQAAAAOABMABQARAAMAAAAOABQABQARAAQAAAAPABIABQASAAQAAAAPABMABQASAAMAAAAPABQABQASAAQAAAAQABIABQAQAAQAAAAQABMABQAQAAMAAAAQABQABQAQAAQAAAARABIABQARAAQAAAARABMABQARAAMAAAARABQABQARAAQAAAASABIABQASAAQAAAASABMABQASAAMAAAASABQABQASAAQAAAAOABUABQAPAAUAAAAPABUABQASAAUAAAAQABUABQAQAAUAAAARABUABQARAAUAAAASABUABQASAAUAAAAOABEABQAPAAUAACAPABEABQAQAAUAACAQABEABQARAAUAACARABEABQASAAUAACASABEABQATAAUAACA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea" index="1" unique_id=1866784657]
@@ -182,12 +181,10 @@ scale = Vector2(1, 1.6800005)
 room_id = "Pen_End"
 reveal_id = "secret_ne"
 
-[node name="Edge" parent="EnvTiles/SecretArea2/Tiles" parent_id_path=PackedInt32Array(1667265246, 912739327) index="0" unique_id=884957339]
-tile_map_data = PackedByteArray("AAAZAAUAAQADAAIAAAAZAAYAAQADAAIAAAA=")
-
-[node name="Cover" parent="EnvTiles/SecretArea2/Tiles" parent_id_path=PackedInt32Array(1667265246, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="EnvTiles/SecretArea2/Tiles" parent_id_path=PackedInt32Array(1667265246, 912739327) index="0" unique_id=1548122823]
 z_index = 30
-tile_map_data = PackedByteArray("AAAbAAUAAQAEAAIAAAAbAAYAAQAEAAIAAAAcAAUAAQAEAAIAAAAcAAYAAQAEAAIAAAAdAAUAAQAEAAIAAAAdAAYAAQAEAAIAAAAaAAUAAQAEAAIAAAAaAAYAAQAEAAIAAAA=")
+material = ExtResource("8_1k6w5")
+tile_map_data = PackedByteArray("AAAbAAUABQARAAMAAAAbAAYABQARAAQAAAAcAAUABQASAAMAAAAcAAYABQASAAQAAAAdAAUABQAQAAMAAAAdAAYABQAQAAQAAAAaAAUABQAQAAMAAAAaAAYABQAQAAQAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea2" index="1" unique_id=1866784657]
 position = Vector2(1272, 288)

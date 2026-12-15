@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/WorldPrefabs/flesh_bg.tscn" id="5_v4or4"]
 [ext_resource type="PackedScene" uid="uid://da85jdonec7tu" path="res://02_Prefabs/Hazards/Acid.tscn" id="6_m1v14"]
 [ext_resource type="Texture2D" uid="uid://cjyam0umv6ivy" path="res://03_Art/Environment/fullbgtest.png" id="6_re327"]
+[ext_resource type="Material" uid="uid://dsbt556exw7oj" path="res://06_Extras/Shaders/mat_secretarea_stom.tres" id="6_yrebx"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="8_4bc4g"]
 [ext_resource type="PackedScene" uid="uid://bke6vx1amkca1" path="res://02_Prefabs/WorldPrefabs/floating_platform.tscn" id="9_1gdf8"]
 [ext_resource type="PackedScene" uid="uid://ct4ttmynks3os" path="res://02_Prefabs/PuzzlePrefabs/Activated/Door.tscn" id="9_6avm4"]
@@ -137,10 +138,8 @@ room_id = "puzzle1"
 reveal_id = "secret_down_newitem"
 metadata/_edit_lock_ = true
 
-[node name="Edge" parent="Environment/SecretAreaCarapaceDown/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=884957339]
-tile_map_data = PackedByteArray("AAAOABEAAQADAAMAAAAPABEAAQADAAMAAAA=")
-
-[node name="Cover" parent="Environment/SecretAreaCarapaceDown/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="Environment/SecretAreaCarapaceDown/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
+material = ExtResource("6_yrebx")
 tile_map_data = PackedByteArray("AAASABIAAAADAAUAAAATABIAAAAEAAUAAAATABEAAAAEAAQAAAASABEAAAADAAQAAAARABEAAAACAAQAAAAQABEAAAAEAAQAAAARABIAAAACAAUAAAAQABIAAAAEAAUAAAAPABIAAAADAAUAAAAOABIAAAACAAUAAAAHABMAAAACAAQAAAAHABQAAAACAAUAAAAHABUAAAACAAYAAAAIABMAAAADAAQAAAAIABQAAAADAAUAAAAIABUAAAADAAYAAAAJABMAAAAEAAQAAAAJABQAAAAEAAUAAAAJABUAAAAEAAYAAAAKABMAAAACAAQAAAAKABQAAAACAAUAAAAKABUAAAACAAYAAAALABMAAAADAAQAAAALABQAAAADAAUAAAALABUAAAADAAYAAAAMABMAAAAEAAQAAAAMABQAAAAEAAUAAAAMABUAAAAEAAYAAAANABMAAAACAAQAAAANABQAAAACAAUAAAANABUAAAACAAYAAAAOABMAAAADAAQAAAAOABQAAAADAAUAAAAOABUAAAADAAYAAAAPABMAAAAEAAQAAAAPABQAAAAEAAUAAAAPABUAAAAEAAYAAAAQABMAAAACAAQAAAAQABQAAAACAAUAAAAQABUAAAACAAYAAAARABMAAAADAAQAAAARABQAAAADAAUAAAARABUAAAADAAYAAAASABMAAAAEAAQAAAASABQAAAAEAAUAAAASABUAAAAEAAYAAAATABMAAAACAAQAAAATABQAAAACAAUAAAATABUAAAACAAYAAAAOABEAAAACAAQAAAAPABEAAAADAAQAAAA=")
 
 [node name="RevealSecret" parent="Environment/SecretAreaCarapaceDown" index="1" unique_id=1866784657]
@@ -151,10 +150,8 @@ room_id = "puzzle1"
 reveal_id = "secret_newitem"
 metadata/_edit_lock_ = true
 
-[node name="Edge" parent="Environment/SecretAreaCarapaceUp/Tiles" parent_id_path=PackedInt32Array(1518684894, 912739327) index="0" unique_id=884957339]
-tile_map_data = PackedByteArray("AAAIAAcAAQADAAIAADAIAAgAAQADAAIAADAHAAcAAQAEAAIAAAAHAAgAAQAEAAIAAAA=")
-
-[node name="Cover" parent="Environment/SecretAreaCarapaceUp/Tiles" parent_id_path=PackedInt32Array(1518684894, 912739327) index="1" unique_id=1548122823]
+[node name="Cover" parent="Environment/SecretAreaCarapaceUp/Tiles" parent_id_path=PackedInt32Array(1518684894, 912739327) index="0" unique_id=1548122823]
+material = ExtResource("6_yrebx")
 tile_map_data = PackedByteArray("AAAHAAcAAAABAAQAAAAHAAgAAAABAAUAAAAIAAcAAAABAAQAAAAIAAgAAAABAAUAAAA=")
 
 [node name="RevealSecret" parent="Environment/SecretAreaCarapaceUp" index="1" unique_id=1866784657]

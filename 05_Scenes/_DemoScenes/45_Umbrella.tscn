@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_uhwco"]
 [ext_resource type="PackedScene" uid="uid://bhkg7dsrv6pv" path="res://02_Prefabs/WorldPrefabs/RoomTransition.tscn" id="5_i308l"]
 [ext_resource type="PackedScene" uid="uid://bxknvlj4dedya" path="res://02_Prefabs/WorldPrefabs/flesh_bg.tscn" id="5_p53ab"]
+[ext_resource type="Material" uid="uid://dsbt556exw7oj" path="res://06_Extras/Shaders/mat_secretarea_stom.tres" id="5_s4dnh"]
 [ext_resource type="Texture2D" uid="uid://cjyam0umv6ivy" path="res://03_Art/Environment/fullbgtest.png" id="6_8y813"]
 [ext_resource type="Script" uid="uid://uu6skijk5c6s" path="res://01_Scripts/Resources/RoomTransitionData.gd" id="6_m5y54"]
 [ext_resource type="PackedScene" uid="uid://c00xddtqq7urj" path="res://02_Prefabs/PuzzlePrefabs/Activators/Switch.tscn" id="10_tka46"]
@@ -120,6 +121,9 @@ metadata/_edit_lock_ = true
 room_id = "boss_room"
 reveal_id = "secret_swim"
 metadata/_edit_lock_ = true
+
+[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(1210350099, 912739327) index="0" unique_id=1548122823]
+material = ExtResource("5_s4dnh")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea" index="1" unique_id=1866784657]
 position = Vector2(0, 0)
@@ -268,8 +272,9 @@ position = Vector2(1672, 987)
 room_id = "umbrella"
 reveal_id = "box_puzzle"
 
-[node name="Cover" parent="SecretArea2/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="1" unique_id=1548122823]
-tile_map_data = PackedByteArray("AAAjABIAAAACAAQAAAAjABMAAAACAAUAAAAjABQAAAACAAYAAAAkABIAAAADAAQAAAAkABMAAAADAAUAAAAkABQAAAADAAYAAAAlABIAAAAEAAQAAAAlABMAAAAEAAUAAAAlABQAAAAEAAYAAAA=")
+[node name="Cover" parent="SecretArea2/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
+material = ExtResource("5_s4dnh")
+tile_map_data = PackedByteArray("AAAjABIAAAAAAAEAAAAjABMAAAAAAAIAAAAjABQAAAAAAAMAAAAkABIAAAABAAEAAAAkABMAAAABAAIAAAAkABQAAAABAAMAAAAlABIAAAAFAAEAAAAlABMAAAAFAAIAAAAlABQAAAAFAAMAAAA=")
 
 [node name="Trigger" parent="SecretArea2/RevealSecret" parent_id_path=PackedInt32Array(716718294, 1866784657) index="0" unique_id=1857902071]
 position = Vector2(1188, 300)

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_6e0fm"]
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="5_1v5n1"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_47ys8"]
+[ext_resource type="Material" uid="uid://dm56aohx22yj" path="res://06_Extras/Shaders/mat_secretarea_pen.tres" id="7_6ux6c"]
 [ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="8_3b0u8"]
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="9_6e0fm"]
 [ext_resource type="Texture2D" uid="uid://dskoe8x7xb72v" path="res://03_Art/Environment/penbg.png" id="9_6ux6c"]
@@ -36,6 +37,52 @@ script = ExtResource("3_38l63")
 display_name = "To_51"
 transition_id = "50_exit_e"
 metadata/_custom_type_script = "uid://uu6skijk5c6s"
+
+[sub_resource type="Shader" id="Shader_3b0u8"]
+code = "shader_type canvas_item;
+uniform float period = 2.6;
+uniform float width = 0.1;
+uniform float strength = 1.3;
+uniform vec4 shine_color : source_color = vec4(1.0, 0.92, 0.7, 1.0);
+uniform vec2 area_origin = vec2(0.0, 0.0);
+uniform vec2 area_size = vec2(320.0, 192.0);
+varying vec2 world_position;
+void vertex() {
+	world_position = (
+		MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)
+	).xy;
+}
+void fragment() {
+	vec4 b = texture(TEXTURE, UV);
+
+	vec2 area_uv = (world_position - area_origin)
+		/ max(area_size, vec2(1.0));
+	float t = fract(TIME / period) * 2.2 - 0.6;
+	float d = (
+		area_uv.x + (1.0 - area_uv.y) * 0.6
+	) / 1.6;
+	float band = 1.0 - smoothstep(
+		0.0, width, abs(d - t)
+	);
+	float core = 1.0 - smoothstep(
+		0.0, width * 0.25, abs(d - t)
+	);
+	COLOR = vec4(
+		b.rgb + shine_color.rgb *
+		(band * 0.6 + core * 0.8) *
+		strength * b.a,
+		b.a
+	);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ux6c"]
+shader = SubResource("Shader_3b0u8")
+shader_parameter/period = 7.0
+shader_parameter/width = 0.4
+shader_parameter/strength = 0.2
+shader_parameter/shine_color = Color(0.05015997, 0.29085073, 0.34365162, 0.5176471)
+shader_parameter/area_origin = Vector2(1392, 864)
+shader_parameter/area_size = Vector2(432, 144)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gjqq4"]
 atlas = ExtResource("9_6ux6c")
@@ -129,11 +176,9 @@ position = Vector2(1680, 336)
 room_id = "pen_preboss"
 reveal_id = "upper_secret"
 
-[node name="Edge" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=884957339]
-tile_map_data = PackedByteArray("AAAiAAYABQAPAAoAAAAiAAcABQAPAAsAAAA=")
-
-[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="1" unique_id=1548122823]
-tile_map_data = PackedByteArray("AAAjAAYABQAQAAMAAAAjAAcABQAQAAQAAAAjAAgABQAQAAMAAAAkAAYABQARAAMAAAAkAAcABQARAAQAAAAkAAgABQARAAMAAAAlAAYABQASAAMAAAAlAAcABQASAAQAAAAlAAgABQASAAMAAAAmAAYABQAQAAMAAAAmAAcABQAQAAQAAAAmAAgABQAQAAMAAAA=")
+[node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
+material = ExtResource("7_6ux6c")
+tile_map_data = PackedByteArray("AAAjAAYABQAPAAMAAAAjAAcABQAPAAQAAAAjAAgABQAPAAMAAAAkAAYABQARAAMAAAAkAAcABQARAAQAAAAkAAgABQARAAMAAAAlAAYABQASAAMAAAAlAAcABQASAAQAAAAlAAgABQASAAMAAAAmAAYABQAQAAMAAAAmAAcABQAQAAQAAAAmAAgABQAQAAMAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea" index="1" unique_id=1866784657]
 position = Vector2(0, 0)
@@ -147,11 +192,9 @@ position = Vector2(1680, 336)
 room_id = "pen_preboss"
 reveal_id = "secret_under_spike"
 
-[node name="Edge" parent="EnvTiles/SecretArea_Down/Tiles" parent_id_path=PackedInt32Array(461441141, 912739327) index="0" unique_id=884957339]
-tile_map_data = PackedByteArray("AAAcABIABQAPAAoAAAAcABMABQAPAAoAAAAcABQABQAPAAoAAAA=")
-
-[node name="Cover" parent="EnvTiles/SecretArea_Down/Tiles" parent_id_path=PackedInt32Array(461441141, 912739327) index="1" unique_id=1548122823]
-tile_map_data = PackedByteArray("AAAdABIABQAQAAoAAAAeABIABQARAAoAAAAfABIABQASAAoAAAAdABMABQAQAAoAAAAeABMABQARAAoAAAAfABMABQASAAoAAAAdABQABQAQAAoAAAAeABQABQARAAoAAAAfABQABQASAAoAAAAgABIABQAQAAoAAAAhABIABQARAAoAAAAiABIABQASAAoAAAAgABMABQAQAAoAAAAhABMABQARAAoAAAAiABMABQASAAoAAAAgABQABQAQAAoAAAAhABQABQARAAoAAAAiABQABQASAAoAAAAjABIABQAQAAoAAAAkABIABQARAAoAAAAlABIABQASAAoAAAAjABMABQAQAAoAAAAkABMABQARAAoAAAAlABMABQASAAoAAAAjABQABQAQAAoAAAAkABQABQARAAoAAAAlABQABQASAAoAAAA=")
+[node name="Cover" parent="EnvTiles/SecretArea_Down/Tiles" parent_id_path=PackedInt32Array(461441141, 912739327) index="0" unique_id=1548122823]
+material = SubResource("ShaderMaterial_6ux6c")
+tile_map_data = PackedByteArray("AAAdABIABQAQAAMAAAAeABIABQARAAMAAAAfABIABQAQAAMAAAAdABMABQAQAAQAAAAeABMABQARAAQAAAAfABMABQAQAAQAAAAdABQABQAQAAMAAAAeABQABQARAAMAAAAfABQABQAQAAMAAAAgABIABQARAAMAAAAhABIABQAQAAMAAAAiABIABQARAAMAAAAgABMABQARAAQAAAAhABMABQAQAAQAAAAiABMABQARAAQAAAAgABQABQARAAMAAAAhABQABQAQAAMAAAAiABQABQARAAMAAAAjABIABQAQAAMAAAAkABIABQARAAMAAAAlABIABQAQAAMAAAAjABMABQAQAAQAAAAkABMABQARAAQAAAAlABMABQAQAAQAAAAjABQABQAQAAMAAAAkABQABQARAAMAAAAlABQABQAQAAMAAAAcABIABQAPAAMAAAAcABMABQAPAAQAAAAcABQABQAPAAMAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea_Down" index="1" unique_id=1866784657]
 position = Vector2(-313, 600)
@@ -711,7 +754,7 @@ visible = false
 visible = false
 
 [node name="Door" parent="." unique_id=425038002 instance=ExtResource("13_ank4g")]
-z_index = 2
+z_index = 16
 position = Vector2(450, 636)
 rotation = 1.5707964
 DoorMovePosition = Vector2(0, 48)
@@ -719,7 +762,7 @@ move_speed = 1.0
 signal_id = 501
 
 [node name="Door2" parent="." unique_id=1133037785 instance=ExtResource("13_ank4g")]
-z_index = 2
+z_index = 16
 position = Vector2(551, 636)
 rotation = 1.5707964
 DoorMovePosition = Vector2(0, -56)
