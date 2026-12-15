@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://5rjx4pwy4x4a" path="res://02_Prefabs/SecretArea.tscn" id="4_6e0fm"]
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="5_1v5n1"]
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="5_47ys8"]
-[ext_resource type="Material" uid="uid://dm56aohx22yj" path="res://06_Extras/Shaders/mat_secretarea_pen.tres" id="7_6ux6c"]
 [ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="8_3b0u8"]
 [ext_resource type="PackedScene" uid="uid://o8fys0rtd0c" path="res://02_Prefabs/WorldPrefabs/WideSpikes.tscn" id="9_6e0fm"]
 [ext_resource type="Texture2D" uid="uid://dskoe8x7xb72v" path="res://03_Art/Environment/penbg.png" id="9_6ux6c"]
@@ -81,8 +80,8 @@ shader_parameter/period = 7.0
 shader_parameter/width = 0.4
 shader_parameter/strength = 0.2
 shader_parameter/shine_color = Color(0.05015997, 0.29085073, 0.34365162, 0.5176471)
-shader_parameter/area_origin = Vector2(1392, 864)
-shader_parameter/area_size = Vector2(432, 144)
+shader_parameter/area_origin = Vector2(1344, 864)
+shader_parameter/area_size = Vector2(480, 144)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gjqq4"]
 atlas = ExtResource("9_6ux6c")
@@ -177,7 +176,6 @@ room_id = "pen_preboss"
 reveal_id = "upper_secret"
 
 [node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
-material = ExtResource("7_6ux6c")
 tile_map_data = PackedByteArray("AAAjAAYABQAPAAMAAAAjAAcABQAPAAQAAAAjAAgABQAPAAMAAAAkAAYABQARAAMAAAAkAAcABQARAAQAAAAkAAgABQARAAMAAAAlAAYABQASAAMAAAAlAAcABQASAAQAAAAlAAgABQASAAMAAAAmAAYABQAQAAMAAAAmAAcABQAQAAQAAAAmAAgABQAQAAMAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea" index="1" unique_id=1866784657]

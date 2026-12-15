@@ -247,21 +247,18 @@ DoorMovePosition = Vector2(-100, 0)
 signal_id = 186
 
 [node name="Spikes" parent="." unique_id=1094872775 instance=ExtResource("15_plfiy")]
-z_index = 15
+z_index = 0
 position = Vector2(624, 913)
 
 [node name="Spikes2" parent="." unique_id=1830906262 instance=ExtResource("16_plfiy")]
-z_index = 21
 position = Vector2(392, 587)
 rotation = 1.5707964
 
 [node name="Spikes3" parent="." unique_id=113234788 instance=ExtResource("16_plfiy")]
-z_index = 21
 position = Vector2(394, 494)
 rotation = 1.5707964
 
 [node name="Spikes4" parent="." unique_id=1683506019 instance=ExtResource("16_plfiy")]
-z_index = 21
 position = Vector2(395, 248)
 rotation = 1.5707964
 

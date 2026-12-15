@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://16s6c8wmosbj" path="res://02_Prefabs/Hazards/BlueWater.tscn" id="5_dipyd"]
 [ext_resource type="Script" uid="uid://bnje7iyop20vr" path="res://01_Scripts/Hazards/Liquid.gd" id="6_heeeu"]
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="8_1hxm6"]
-[ext_resource type="Material" uid="uid://dm56aohx22yj" path="res://06_Extras/Shaders/mat_secretarea_pen.tres" id="8_p5q1g"]
 [ext_resource type="PackedScene" uid="uid://bdwhlwfw8xqio" path="res://02_Prefabs/WorldPrefabs/Spikes_Small.tscn" id="9_1dono"]
 [ext_resource type="PackedScene" uid="uid://fhxuwkwdbh6y" path="res://02_Prefabs/WorldPrefabs/blue_bg.tscn" id="9_ds2q5"]
 [ext_resource type="PackedScene" uid="uid://5fq5qe4oicer" path="res://02_Prefabs/WorldPrefabs/tubes_layer.tscn" id="9_lfvh3"]
@@ -278,7 +277,6 @@ reveal_id = "secret61_1"
 
 [node name="Cover" parent="EnvTiles/SecretArea/Tiles" parent_id_path=PackedInt32Array(716718294, 912739327) index="0" unique_id=1548122823]
 z_index = 30
-material = ExtResource("8_p5q1g")
 tile_map_data = PackedByteArray("AAAbABMABQARAAMAAAAbABQABQARAAQAAAAcABMABQAQAAMAAAAcABQABQAQAAQAAAAdABMABQARAAMAAAAdABQABQARAAQAAAAeABMABQAQAAMAAAAeABQABQAQAAQAAAAfABMABQARAAMAAAAfABQABQARAAQAAAAgABMABQAQAAMAAAAgABQABQAQAAQAAAAhABMABQARAAMAAAAhABQABQARAAQAAAAiABMABQAQAAMAAAAiABQABQAQAAQAAAAjABMABQARAAMAAAAjABQABQARAAQAAAAkABMABQAQAAMAAAAkABQABQAQAAQAAAAlABMABQARAAMAAAAlABQABQARAAQAAAAaABMABQAPAAMAAAAaABQABQAPAAQAAAA=")
 
 [node name="RevealSecret" parent="EnvTiles/SecretArea" index="1" unique_id=1866784657]

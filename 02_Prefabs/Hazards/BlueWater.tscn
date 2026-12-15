@@ -30,6 +30,7 @@ max_distance = 1000.0
 bus = &"sfx"
 
 [node name="WaterTiles" type="TileMapLayer" parent="." unique_id=1066129013]
+z_index = 10
 material = ExtResource("2_b5h5g")
 tile_set = ExtResource("1_31x07")
 

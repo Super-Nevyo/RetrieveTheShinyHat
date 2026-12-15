@@ -337,7 +337,6 @@ scale = Vector2(1, 1.6400049)
 position = Vector2(64, -16.000006)
 
 [node name="RisingAcid" parent="." unique_id=364923058 instance=ExtResource("8_4ryoi")]
-z_index = 17
 partly_filled_liquid_level = 200.0
 room_level = 2
 move_speed = 250.0

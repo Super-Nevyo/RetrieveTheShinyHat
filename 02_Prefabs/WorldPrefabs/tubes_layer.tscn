@@ -3,5 +3,5 @@
 [ext_resource type="TileSet" uid="uid://b3pvmaekwuqir" path="res://02_Prefabs/WorldPrefabs/Environment.tres" id="1_gmopk"]
 
 [node name="Tubes" type="TileMapLayer" unique_id=1176693837]
-z_index = 15
+z_index = 30
 tile_set = ExtResource("1_gmopk")
