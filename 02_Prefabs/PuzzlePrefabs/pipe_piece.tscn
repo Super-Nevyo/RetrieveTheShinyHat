@@ -7,6 +7,8 @@
 size = Vector2(10, 48)
 
 [node name="pipe_piece" type="Node2D" unique_id=1326704238 groups=["pipe_pieces"]]
+z_index = 17
+z_as_relative = false
 script = ExtResource("1_xqjre")
 shape = 2
 

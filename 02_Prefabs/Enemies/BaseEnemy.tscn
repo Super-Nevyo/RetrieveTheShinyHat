@@ -38,6 +38,7 @@ scale = Vector2(0.6800011, 0.7600003)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("4_on237")
+enemy_dmg = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1753779923]
 position = Vector2(0, 12.000001)

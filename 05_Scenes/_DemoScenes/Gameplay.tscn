@@ -836,6 +836,7 @@ exit_b_id = "64_exit_nw"
 
 [node name="RoomPersistances" type="Node2D" parent="." unique_id=944023517 groups=["room_persistance"]]
 script = ExtResource("9_e2ro4")
+bosses_win = 2
 
 [node name="BlackBg" parent="." unique_id=176806073 instance=ExtResource("41_04q2y")]
 

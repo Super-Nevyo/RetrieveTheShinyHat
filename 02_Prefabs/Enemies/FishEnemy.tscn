@@ -103,7 +103,7 @@ atlas = ExtResource("11_cxftj")
 region = Rect2(424, 448, 104, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsmb2"]
-size = Vector2(60, 23)
+size = Vector2(68, 32)
 
 [node name="FishEnemy" type="RigidBody2D" unique_id=1227542854]
 z_index = 10
@@ -118,6 +118,7 @@ scale = Vector2(0.65, 0.65)
 texture = SubResource("AtlasTexture_kw6nx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1235798221]
+position = Vector2(0.5, -1.5)
 shape = SubResource("RectangleShape2D_qsmb2")
 
 [node name="LiquidDetector" parent="." unique_id=555614275 instance=ExtResource("12_cxftj")]
