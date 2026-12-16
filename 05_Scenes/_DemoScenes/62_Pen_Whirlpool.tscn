@@ -16,14 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://4mbxxradlt0r" path="res://02_Prefabs/PuzzlePrefabs/valve.tscn" id="13_1f4st"]
 [ext_resource type="PackedScene" uid="uid://di2ow0eotx1by" path="res://02_Prefabs/Enemies/SpermLane.tscn" id="14_0qyka"]
 [ext_resource type="Script" uid="uid://bwmrfl6xm6j47" path="res://01_Scripts/Enemys/lane_pattern.gd" id="15_ubbif"]
-[ext_resource type="Script" uid="uid://d3ebyys3svqk8" path="res://01_Scripts/Enemys/base_enemy.gd" id="16_bc7l5"]
-[ext_resource type="Script" uid="uid://bxw21dkarelou" path="res://01_Scripts/Enemys/enemy_state.gd" id="17_3a0ak"]
-[ext_resource type="Script" uid="uid://dw5jtxnegtjl" path="res://01_Scripts/Enemys/enemy_forward.gd" id="18_v5vna"]
-[ext_resource type="Script" uid="uid://cms4ksi8ats4m" path="res://01_Scripts/Enemys/enemy_state_machine.gd" id="19_jsnss"]
-[ext_resource type="Texture2D" uid="uid://cnpt20eb2lexw" path="res://03_Art/Environment/penisart.png" id="20_a3cy3"]
-[ext_resource type="PackedScene" uid="uid://i26khqhnbjke" path="res://02_Prefabs/liquid_detector.tscn" id="21_axkr6"]
-[ext_resource type="Script" uid="uid://cekns0gxrmdab" path="res://02_Prefabs/Enemies/liquid_signal.gd" id="22_8oj68"]
-[ext_resource type="Script" uid="uid://cqul4etn4bj1" path="res://01_Scripts/Hazards/hitbox.gd" id="23_gc3pv"]
 [ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="25_2o5sd"]
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="26_qf7d7"]
 [ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="27_i5gn1"]
@@ -169,171 +161,48 @@ shader_parameter/color_2 = Color(0.14509805, 0.6392157, 0.81960785, 1)
 atlas = ExtResource("9_2o5sd")
 region = Rect2(48, 1104, 1536, 1000)
 
-[sub_resource type="Resource" id="Resource_ubbif"]
+[sub_resource type="Resource" id="Resource_t1fyk"]
 script = ExtResource("15_ubbif")
 move_speed = 80.0
-slots = Array[bool]([true, false, false])
+slots = Array[bool]([true, false, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
-[sub_resource type="Resource" id="Resource_pmgyv"]
+[sub_resource type="Resource" id="Resource_kaeex"]
 script = ExtResource("15_ubbif")
 move_speed = 80.0
-slots = Array[bool]([true, false, false])
+slots = Array[bool]([true, false, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
-[sub_resource type="Resource" id="Resource_6phc3"]
+[sub_resource type="Resource" id="Resource_y1ygw"]
 script = ExtResource("15_ubbif")
 move_speed = 80.0
-slots = Array[bool]([true, false, false])
+slots = Array[bool]([true, false, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
-[sub_resource type="Resource" id="Resource_gbi8a"]
+[sub_resource type="Resource" id="Resource_f6h0v"]
 script = ExtResource("15_ubbif")
 move_speed = 80.0
-slots = Array[bool]([true, false, false])
+slots = Array[bool]([true, false, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
-[sub_resource type="Resource" id="Resource_1dw5p"]
-script = ExtResource("18_v5vna")
-move_speed = 144.0
-metadata/_custom_type_script = "uid://dw5jtxnegtjl"
+[sub_resource type="Resource" id="Resource_qf7d7"]
+script = ExtResource("15_ubbif")
+move_speed = 48.0
+slots = Array[bool]([false, true, false, false])
+metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
-[sub_resource type="Resource" id="Resource_m7cgb"]
-script = ExtResource("19_jsnss")
-States = Dictionary[int, ExtResource("17_3a0ak")]({
-0: SubResource("Resource_1dw5p")
-})
-metadata/_custom_type_script = "uid://cms4ksi8ats4m"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3a0ak"]
-size = Vector2(41, 19)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kw6nx"]
-atlas = ExtResource("20_a3cy3")
-region = Rect2(432, 336, 96, 48)
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kw6nx"]
-radius = 8.0
-height = 96.0
-
-[sub_resource type="PackedScene" id="PackedScene_ims1e"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
-"names": PackedStringArray("LaneEnemy", "RigidBody2D", "z_index", "collision_layer", "collision_mask", "gravity_scale", "lock_rotation", "freeze", "freeze_mode", "angular_damp", "script", "MyStateMachine", "CollisionShape2D", "CollisionShape2D", "position", "shape", "Sprite2D", "Sprite2D", "z_index", "scale", "texture", "LiquidDetector", "visible", "LiquidSignal", "Node2D", "visible", "script", "detector", "underwater", "drowned", "HitBox", "Area2D", "position", "scale", "collision_layer", "collision_mask", "script", "damage", "enemy_dmg", "CollisionShape2D", "CollisionShape2D", "rotation", "shape"),
-"node_count": 7,
-"node_ids": PackedInt32Array(1227542854, 1235798221, 922720508, 555614275, 879548525, 1795488665, 1863510905),
-"node_paths": [NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("./HitBox")],
-"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 10, 2, 0, 3, 1, 4, 2, 5, 3, 6, 4, 7, 5, 8, 6, 9, 7, 10, 8, 11, 9, 0, 1073741824, 0, 13, 12, -1, 2, 14, 10, 15, 11, 0, 1073741825, 0, 17, 16, -1, 3, 18, 12, 19, 13, 20, 14, 0, 1073741826, 0, 2147483647, 21, 15, 1, 22, 16, 0, 1073741827, 0, 24, 23, -1, 5, 25, 17, 26, 18, 1073741851, 19, 28, 20, 29, 21, 0, 1073741828, 0, 31, 30, -1, 7, 32, 22, 33, 23, 34, 24, 35, 25, 36, 26, 37, 27, 38, 28, 0, 1073741829, 0, 40, 39, -1, 2, 41, 29, 42, 30, 0),
-"variants": [-5, 80, 2, 0.0, true, true, 1, 100.0, ExtResource("16_bc7l5"), SubResource("Resource_m7cgb"), Vector2(1.5, 1.5), SubResource("RectangleShape2D_3a0ak"), 5, Vector2(0.9975384, 1), SubResource("AtlasTexture_kw6nx"), ExtResource("21_axkr6"), false, false, ExtResource("22_8oj68"), NodePath("../LiquidDetector"), 0, 0, Vector2(16, 14), Vector2(0.6799996, 1), 0, 2, ExtResource("23_gc3pv"), 15.0, true, 1.5707964, SubResource("CapsuleShape2D_kw6nx")],
-"version": 3
-}
-
-[sub_resource type="Resource" id="Resource_v5vna"]
+[sub_resource type="Resource" id="Resource_i5gn1"]
 script = ExtResource("15_ubbif")
 enabled = false
-move_speed = 96.0
+move_speed = 48.0
+slots = Array[bool]([true, false, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
 
-[sub_resource type="Resource" id="Resource_jsnss"]
-script = ExtResource("15_ubbif")
-move_speed = 96.0
-metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="Resource" id="Resource_axkr6"]
-script = ExtResource("15_ubbif")
-enabled = false
-move_speed = 96.0
-metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="PackedScene" id="PackedScene_axkr6"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
-"names": PackedStringArray("LaneEnemy", "RigidBody2D", "z_index", "collision_layer", "collision_mask", "gravity_scale", "lock_rotation", "freeze", "freeze_mode", "angular_damp", "script", "MyStateMachine", "CollisionShape2D", "CollisionShape2D", "position", "shape", "Sprite2D", "Sprite2D", "z_index", "scale", "texture", "LiquidDetector", "visible", "LiquidSignal", "Node2D", "visible", "script", "detector", "underwater", "drowned", "HitBox", "Area2D", "position", "scale", "collision_layer", "collision_mask", "script", "damage", "enemy_dmg", "CollisionShape2D", "CollisionShape2D", "rotation", "shape"),
-"node_count": 7,
-"node_ids": PackedInt32Array(1227542854, 1235798221, 922720508, 555614275, 879548525, 1795488665, 1863510905),
-"node_paths": [NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("./HitBox")],
-"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 10, 2, 0, 3, 1, 4, 2, 5, 3, 6, 4, 7, 5, 8, 6, 9, 7, 10, 8, 11, 9, 0, 1073741824, 0, 13, 12, -1, 2, 14, 10, 15, 11, 0, 1073741825, 0, 17, 16, -1, 3, 18, 12, 19, 13, 20, 14, 0, 1073741826, 0, 2147483647, 21, 15, 1, 22, 16, 0, 1073741827, 0, 24, 23, -1, 5, 25, 17, 26, 18, 1073741851, 19, 28, 20, 29, 21, 0, 1073741828, 0, 31, 30, -1, 7, 32, 22, 33, 23, 34, 24, 35, 25, 36, 26, 37, 27, 38, 28, 0, 1073741829, 0, 40, 39, -1, 2, 41, 29, 42, 30, 0),
-"variants": [-5, 80, 2, 0.0, true, true, 1, 100.0, ExtResource("16_bc7l5"), SubResource("Resource_m7cgb"), Vector2(1.5, 1.5), SubResource("RectangleShape2D_3a0ak"), 5, Vector2(0.9975384, 1), SubResource("AtlasTexture_kw6nx"), ExtResource("21_axkr6"), false, false, ExtResource("22_8oj68"), NodePath("../LiquidDetector"), 0, 0, Vector2(16, 14), Vector2(0.6799996, 1), 0, 2, ExtResource("23_gc3pv"), 15.0, true, 1.5707964, SubResource("CapsuleShape2D_kw6nx")],
-"version": 3
-}
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bc7l5"]
-size = Vector2(1500, 384)
-
-[sub_resource type="Resource" id="Resource_8oj68"]
+[sub_resource type="Resource" id="Resource_br2dl"]
 script = ExtResource("15_ubbif")
 move_speed = 96.0
 slots = Array[bool]([true, false, false])
 metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="Resource" id="Resource_bc7l5"]
-script = ExtResource("15_ubbif")
-move_speed = 96.0
-slots = Array[bool]([true, false, false])
-metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="Resource" id="Resource_3a0ak"]
-script = ExtResource("15_ubbif")
-move_speed = 96.0
-slots = Array[bool]([true, false, false])
-metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="PackedScene" id="PackedScene_gc3pv"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
-"names": PackedStringArray("LaneEnemy", "RigidBody2D", "z_index", "collision_layer", "collision_mask", "gravity_scale", "lock_rotation", "freeze", "freeze_mode", "angular_damp", "script", "MyStateMachine", "CollisionShape2D", "CollisionShape2D", "position", "shape", "Sprite2D", "Sprite2D", "z_index", "scale", "texture", "LiquidDetector", "visible", "LiquidSignal", "Node2D", "visible", "script", "detector", "underwater", "drowned", "HitBox", "Area2D", "position", "scale", "collision_layer", "collision_mask", "script", "damage", "enemy_dmg", "CollisionShape2D", "CollisionShape2D", "rotation", "shape"),
-"node_count": 7,
-"node_ids": PackedInt32Array(1227542854, 1235798221, 922720508, 555614275, 879548525, 1795488665, 1863510905),
-"node_paths": [NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("./HitBox")],
-"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 10, 2, 0, 3, 1, 4, 2, 5, 3, 6, 4, 7, 5, 8, 6, 9, 7, 10, 8, 11, 9, 0, 1073741824, 0, 13, 12, -1, 2, 14, 10, 15, 11, 0, 1073741825, 0, 17, 16, -1, 3, 18, 12, 19, 13, 20, 14, 0, 1073741826, 0, 2147483647, 21, 15, 1, 22, 16, 0, 1073741827, 0, 24, 23, -1, 5, 25, 17, 26, 18, 1073741851, 19, 28, 20, 29, 21, 0, 1073741828, 0, 31, 30, -1, 7, 32, 22, 33, 23, 34, 24, 35, 25, 36, 26, 37, 27, 38, 28, 0, 1073741829, 0, 40, 39, -1, 2, 41, 29, 42, 30, 0),
-"variants": [-5, 80, 2, 0.0, true, true, 1, 100.0, ExtResource("16_bc7l5"), SubResource("Resource_m7cgb"), Vector2(1.5, 1.5), SubResource("RectangleShape2D_3a0ak"), 5, Vector2(0.9975384, 1), SubResource("AtlasTexture_kw6nx"), ExtResource("21_axkr6"), false, false, ExtResource("22_8oj68"), NodePath("../LiquidDetector"), 0, 0, Vector2(16, 14), Vector2(0.6799996, 1), 0, 2, ExtResource("23_gc3pv"), 15.0, true, 1.5707964, SubResource("CapsuleShape2D_kw6nx")],
-"version": 3
-}
-
-[sub_resource type="Resource" id="Resource_4xnvn"]
-script = ExtResource("15_ubbif")
-move_speed = 96.0
-slots = Array[bool]([true, false, false])
-metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="Resource" id="Resource_p6v1q"]
-script = ExtResource("15_ubbif")
-move_speed = 96.0
-metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="Resource" id="Resource_o7tjt"]
-script = ExtResource("15_ubbif")
-move_speed = 96.0
-metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="Resource" id="Resource_a3cy3"]
-script = ExtResource("15_ubbif")
-move_speed = 96.0
-metadata/_custom_type_script = "uid://bwmrfl6xm6j47"
-
-[sub_resource type="PackedScene" id="PackedScene_oabcx"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
-"names": PackedStringArray("LaneEnemy", "RigidBody2D", "z_index", "collision_layer", "collision_mask", "gravity_scale", "lock_rotation", "freeze", "freeze_mode", "angular_damp", "script", "MyStateMachine", "CollisionShape2D", "CollisionShape2D", "position", "shape", "Sprite2D", "Sprite2D", "z_index", "scale", "texture", "LiquidDetector", "visible", "LiquidSignal", "Node2D", "visible", "script", "detector", "underwater", "drowned", "HitBox", "Area2D", "position", "scale", "collision_layer", "collision_mask", "script", "damage", "enemy_dmg", "CollisionShape2D", "CollisionShape2D", "rotation", "shape"),
-"node_count": 7,
-"node_ids": PackedInt32Array(1227542854, 1235798221, 922720508, 555614275, 879548525, 1795488665, 1863510905),
-"node_paths": [NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("./HitBox")],
-"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 10, 2, 0, 3, 1, 4, 2, 5, 3, 6, 4, 7, 5, 8, 6, 9, 7, 10, 8, 11, 9, 0, 1073741824, 0, 13, 12, -1, 2, 14, 10, 15, 11, 0, 1073741825, 0, 17, 16, -1, 3, 18, 12, 19, 13, 20, 14, 0, 1073741826, 0, 2147483647, 21, 15, 1, 22, 16, 0, 1073741827, 0, 24, 23, -1, 5, 25, 17, 26, 18, 1073741851, 19, 28, 20, 29, 21, 0, 1073741828, 0, 31, 30, -1, 7, 32, 22, 33, 23, 34, 24, 35, 25, 36, 26, 37, 27, 38, 28, 0, 1073741829, 0, 40, 39, -1, 2, 41, 29, 42, 30, 0),
-"variants": [-5, 80, 2, 0.0, true, true, 1, 100.0, ExtResource("16_bc7l5"), SubResource("Resource_m7cgb"), Vector2(1.5, 1.5), SubResource("RectangleShape2D_3a0ak"), 5, Vector2(0.9975384, 1), SubResource("AtlasTexture_kw6nx"), ExtResource("21_axkr6"), false, false, ExtResource("22_8oj68"), NodePath("../LiquidDetector"), 0, 0, Vector2(16, 14), Vector2(0.6799996, 1), 0, 2, ExtResource("23_gc3pv"), 15.0, true, 1.5707964, SubResource("CapsuleShape2D_kw6nx")],
-"version": 3
-}
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
 atlas = ExtResource("27_i5gn1")
@@ -461,7 +330,7 @@ scale = Vector2(4.8, 1)
 gizmo_extents = 20.0
 
 [node name="Ground" type="TileMapLayer" parent="EnvTiles" unique_id=1118345256]
-tile_map_data = PackedByteArray("AAAcAAQABQARAAwAAAAdAAQABQARAAwAAAAeAAQABQARAAwAAAAfAAQABQARAAwAAAAgAAQABQARAAwAAAAhAAQABQARAAwAAAAiAAQABQARAAwAAAAjAAQABQARAAwAAAAkAAQABQARAAwAAAAlAAQABQARAAwAAAAmAAQABQARAAwAAAAHAA4ABQAEABAAAAAIAA4ABQAFABAAAAAJAA4ABQAGABAAAAAKAA4ABQAHABAAAAALAA4ABQAMABAAABAMAA4ABQALABAAABARAA4ABQAPAAMAAAAYAA4ABQALABAAAAAZAA4ABQAMABAAAAAaAA4ABQANABAAAAAbAA4ABQAHABAAAAAgAA4ABQAMABAAAAAhAA4ABQAGABAAAAAiAA4ABQAHABAAAAAjAA4ABQAIABAAAAAkAA4ABQAJABAAAAAlAA4ABQAMABAAABAmAA4ABQALABAAABAHABIABQAEABAAACAIABIABQAFABAAACAJABIABQAGABAAACAKABIABQAHABAAACALABIABQAMABAAADAMABIABQALABAAADAMAAkABQAQABMAABAMAAoABQAQABEAABAMAAsABQAQABIAABAMAAwABQAQABMAABAMAA0ABQAQABQAAFAKAA0ABQANAA0AAAALAA0ABQAPAA0AAAAHAAcABQAQAAkAAAAIAAcABQARAAkAAAAJAAcABQASAAkAAAAKAAcABQASAAkAAAARAAsABQAPAAQAAAARAAwABQAPAAMAAAARAA0ABQAPAAQAAAARAAoABQAPAAMAAAARAAkABQAEABAAAAASAAkABQAFABAAAAASAAoABQATAAQAAAASAAsABQAQAAUAAAATAAsABQARAAUAAAAUAAsABQASAAUAAAAVAAsABQAQAAUAAAAWAAsABQARAAUAAAAXAAsABQATAAUAAAAXAAkABQAEABAAAAAXAAoABQAPAAQAAAAbAAkABQATAAMAAAAbAAoABQATAAQAAAAbAAsABQATAAMAAAAbAAwABQATAAQAAAAbAA0ABQATAAMAAAAYAAkABQAFABAAAAAZAAkABQANABAAABAaAAkABQAMABAAABATABIABQAQAAIAAAATABMABQARAAMAAAATABQABQARAAQAAAATABUABQAQAAoAAAAUABIABQARAAIAAAAUABMABQARAAMAAAAUABQABQARAAQAAAAUABUABQAQAAoAAAAVABIABQASAAIAAAAVABMABQARAAMAAAAVABQABQARAAQAAAAVABUABQAQAAoAAAAWABIABQATAAIAAAAWABMABQAPAAMAABAWABQABQAPAAQAABAWABUABQATAAsAAAAdABQABQAPAAkAAAAdABUABQAQAAoAAAAeABQABQARAAkAAAAeABUABQAQAAoAAAAfABQABQASAAkAAAAfABUABQAQAAoAAAAgABQABQAQAAkAAAAgABUABQAQAAoAAAAhABQABQARAAkAAAAhABUABQAQAAoAAAAiABQABQASAAkAAAAiABUABQAQAAoAAAAjABQABQAQAAkAAAAjABUABQAQAAoAAAAkABQABQARAAkAAAAkABUABQAQAAoAAAAlABQABQASAAkAAAAlABUABQAQAAoAAAAmABQABQAQAAkAAAAmABUABQAQAAoAAAAHABMABQAPAAkAAAAHABQABQAQAAoAAAAHABUABQAQAAoAAAAIABMABQAQAAkAAAAIABQABQAQAAoAAAAIABUABQAQAAoAAAAJABMABQARAAkAAAAJABQABQAQAAoAAAAJABUABQAQAAoAAAAKABMABQASAAkAAAAKABQABQAQAAoAAAAKABUABQAQAAoAAAALABMABQAQAAkAAAALABQABQAQAAoAAAALABUABQAQAAoAAAAMABMABQATAAkAAAAMABQABQATAAsAAAAMABUABQATAAoAAAASABIABQAPAAIAAAASABMABQAPAAMAAAASABQABQAPAAQAAAASABUABQAPAAsAAAAVAAkABQANAA0AAAAWAAkABQAOAA0AAAANABUABQAPAAkAAAAOABUABQARAAkAAAAPABUABQASAAkAAAAQABUABQAQAAkAAAARABUABQATAAkAAAAXABUABQAPAAkAAAAYABUABQARAAkAAAAZABUABQASAAkAAAAaABUABQAQAAkAAAAMAAcABQAMABAAAEAMAAgABQANABAAAEARAAYABQALABAAAAASAAYABQAMABAAAAATAAYABQANABAAAAAUAAYABQAHABAAAAAVAAYABQAIABAAAAAWAAYABQAJABAAAAAXAAYABQAKABAAAAAYAAYABQAEABAAAAAZAAYABQAFABAAAAAaAAYABQAGABAAAAAbAAYABQAHABAAAAAcAAYABQAIABAAAAAdAAYABQAJABAAAAAeAAYABQAKABAAAAALAAcABQATAAkAAAAfAAcABQAQABEAAAAfAAgABQAQABIAAAAfAAkABQAQABEAAAAfAAoABQAQABIAAAAfAAsABQAQABEAAAAfAA0ABQALABAAAHAfAAwABQAMABAAAHAfAA4ABQALABAAAAAMAAYABQALABAAAEAfAAYABQAQABAAAAAcABUABQATAAkAAAAbABUABQASAAkAAAAgAAcABQAQAAsAAAAhAAcABQARAAsAAAAiAAcABQASAAsAAAAbAAQABQAQAAwAAAAHAAQABQARAAwAAAAIAAQABQARAAwAAAAJAAQABQARAAwAAAAKAAQABQARAAwAAAALAAQABQARAAwAAAAMAAQABQARAAwAAAANAAQABQARAAwAAAAOAAQABQARAAwAAAAPAAQABQARAAwAAAAQAAQABQARAAwAAAARAAQABQARAAwAAAASAAQABQARAAwAAAATAAQABQARAAwAAAAUAAQABQARAAwAAAAVAAQABQARAAwAAAAWAAQABQASAAwAAAAKAAsABQANAA0AAAALAAsABQAPAA0AAAAdABMABQALABAAACAeABMABQAMABAAACAfABMABQANABAAACAgABMABQAHABAAACAhABMABQAIABAAACAiABMABQAJABAAACAjABMABQAKABAAACAkABMABQAEABAAACAlABMABQAMABAAADAmABMABQALABAAADAUABEABQARAAQAAAAUABAABQARAAMAAAAUAA8ABQARAAIAAAAZAA8ABQARAAMAAAAZABAABQARAAQAAAANABMABQAOAA0AAAAOABMABQAPAA0AAAA=")
+tile_map_data = PackedByteArray("AAAcAAQABQARAAwAAAAdAAQABQARAAwAAAAeAAQABQARAAwAAAAfAAQABQARAAwAAAAgAAQABQARAAwAAAAhAAQABQARAAwAAAAiAAQABQARAAwAAAAjAAQABQARAAwAAAAkAAQABQARAAwAAAAlAAQABQARAAwAAAAmAAQABQARAAwAAAAHAA4ABQAEABAAAAAIAA4ABQAFABAAAAAJAA4ABQAGABAAAAAKAA4ABQAHABAAAAALAA4ABQAMABAAABAMAA4ABQALABAAABARAA4ABQAPAAMAAAAYAA4ABQALABAAAAAZAA4ABQAMABAAAAAaAA4ABQANABAAAAAbAA4ABQAHABAAAAAgAA4ABQAMABAAAAAhAA4ABQAGABAAAAAiAA4ABQAHABAAAAAjAA4ABQAIABAAAAAkAA4ABQAJABAAAAAlAA4ABQAMABAAABAmAA4ABQALABAAABAHABIABQAEABAAACAIABIABQAFABAAACAJABIABQAGABAAACAKABIABQAHABAAACALABIABQAMABAAADAMABIABQALABAAADAMAAkABQAQABMAABAMAAoABQAQABEAABAMAAsABQAQABIAABAMAAwABQAQABMAABAMAA0ABQAQABQAAFAKAA0ABQANAA0AAAALAA0ABQAPAA0AAAAHAAcABQAQAAkAAAAIAAcABQARAAkAAAAJAAcABQASAAkAAAAKAAcABQASAAkAAAARAAsABQAPAAQAAAARAAwABQAPAAMAAAARAA0ABQAPAAQAAAARAAoABQAPAAMAAAARAAkABQAEABAAAAASAAkABQAFABAAAAASAAoABQATAAQAAAASAAsABQAQAAUAAAATAAsABQARAAUAAAAUAAsABQASAAUAAAAVAAsABQAQAAUAAAAWAAsABQARAAUAAAAXAAsABQATAAUAAAAXAAkABQAEABAAAAAXAAoABQAPAAQAAAAbAAkABQATAAMAAAAbAAoABQATAAQAAAAbAAsABQATAAMAAAAbAAwABQATAAQAAAAbAA0ABQATAAMAAAAYAAkABQAFABAAAAAZAAkABQANABAAABAaAAkABQAMABAAABATABIABQAQAAIAAAATABMABQARAAMAAAATABQABQARAAQAAAATABUABQAQAAoAAAAUABIABQARAAIAAAAUABMABQARAAMAAAAUABQABQARAAQAAAAUABUABQAQAAoAAAAVABIABQASAAIAAAAVABMABQARAAMAAAAVABQABQARAAQAAAAVABUABQAQAAoAAAAWABIABQATAAIAAAAWABMABQAPAAMAABAWABQABQAPAAQAABAWABUABQATAAsAAAAdABQABQAPAAkAAAAdABUABQAQAAoAAAAeABQABQARAAkAAAAeABUABQAQAAoAAAAfABQABQASAAkAAAAfABUABQAQAAoAAAAgABQABQAQAAkAAAAgABUABQAQAAoAAAAhABQABQARAAkAAAAhABUABQAQAAoAAAAiABQABQASAAkAAAAiABUABQAQAAoAAAAjABQABQAQAAkAAAAjABUABQAQAAoAAAAkABQABQARAAkAAAAkABUABQAQAAoAAAAlABQABQASAAkAAAAlABUABQAQAAoAAAAmABQABQAQAAkAAAAmABUABQAQAAoAAAAHABMABQAPAAkAAAAHABQABQAQAAoAAAAHABUABQAQAAoAAAAIABMABQAQAAkAAAAIABQABQAQAAoAAAAIABUABQAQAAoAAAAJABMABQARAAkAAAAJABQABQAQAAoAAAAJABUABQAQAAoAAAAKABMABQASAAkAAAAKABQABQAQAAoAAAAKABUABQAQAAoAAAALABMABQAQAAkAAAALABQABQAQAAoAAAALABUABQAQAAoAAAAMABMABQATAAkAAAAMABQABQATAAsAAAAMABUABQATAAoAAAASABIABQAPAAIAAAASABMABQAPAAMAAAASABQABQAPAAQAAAASABUABQAPAAsAAAAVAAkABQANAA0AAAAWAAkABQAOAA0AAAANABUABQAPAAkAAAAOABUABQARAAkAAAAPABUABQASAAkAAAAQABUABQAQAAkAAAARABUABQATAAkAAAAXABUABQAPAAkAAAAYABUABQARAAkAAAAZABUABQASAAkAAAAaABUABQAQAAkAAAAMAAcABQAMABAAAEAMAAgABQANABAAAEARAAYABQALABAAAAASAAYABQAMABAAAAATAAYABQANABAAAAAUAAYABQAHABAAAAAVAAYABQAIABAAAAAWAAYABQAJABAAAAAXAAYABQAKABAAAAAYAAYABQAEABAAAAAZAAYABQAFABAAAAAaAAYABQAGABAAAAAbAAYABQAHABAAAAAcAAYABQAIABAAAAAdAAYABQAJABAAAAAeAAYABQAKABAAAAALAAcABQATAAkAAAAfAAcABQAQABEAAAAfAAgABQAQABIAAAAfAAkABQAQABEAAAAfAAoABQAQABIAAAAfAAsABQAQABEAAAAfAA0ABQALABAAAHAfAAwABQAMABAAAHAfAA4ABQALABAAAAAMAAYABQALABAAAEAfAAYABQAQABAAAAAcABUABQATAAkAAAAbABUABQASAAkAAAAgAAcABQAQAAsAAAAhAAcABQARAAsAAAAiAAcABQASAAsAAAAbAAQABQAQAAwAAAAHAAQABQARAAwAAAAIAAQABQARAAwAAAAJAAQABQARAAwAAAAKAAQABQARAAwAAAALAAQABQARAAwAAAAMAAQABQARAAwAAAANAAQABQARAAwAAAAOAAQABQARAAwAAAAPAAQABQARAAwAAAAQAAQABQARAAwAAAARAAQABQARAAwAAAASAAQABQARAAwAAAATAAQABQARAAwAAAAUAAQABQARAAwAAAAVAAQABQARAAwAAAAWAAQABQASAAwAAAAKAAsABQANAA0AAAALAAsABQAPAA0AAAAdABMABQALABAAACAeABMABQAMABAAACAfABMABQANABAAACAgABMABQAHABAAACAhABMABQAIABAAACAiABMABQAJABAAACAjABMABQAKABAAACAkABMABQAEABAAACAlABMABQAMABAAADAmABMABQALABAAADAUABEABQARAAQAAAAUABAABQARAAMAAAAUAA8ABQARAAIAAAAZABAABQAOAAoAAAANABMABQAOAA0AAAAOABMABQAPAA0AAAAaABAABQAOAAoAAAA=")
 tile_set = ExtResource("5_gfkmj")
 
 [node name="BlackBg" type="TileMapLayer" parent="EnvTiles" unique_id=1008032494]
@@ -860,41 +729,22 @@ move_speed = 1.0
 ActivationAmount = 1.0
 signal_id = 626
 
-[node name="sperm_lane" parent="." unique_id=1586465063 instance=ExtResource("14_0qyka")]
-position = Vector2(1104, 792)
-rows = Array[ExtResource("15_ubbif")]([SubResource("Resource_ubbif"), SubResource("Resource_pmgyv"), SubResource("Resource_6phc3"), SubResource("Resource_gbi8a")])
-enemy_scene = SubResource("PackedScene_ims1e")
+[node name="sperm_lane5" parent="." unique_id=1586465063 instance=ExtResource("14_0qyka")]
+position = Vector2(1137, 810)
+rows = Array[ExtResource("15_ubbif")]([SubResource("Resource_t1fyk"), SubResource("Resource_kaeex"), SubResource("Resource_y1ygw"), SubResource("Resource_f6h0v")])
 
-[node name="CollisionShape2D" parent="sperm_lane/Area2D" parent_id_path=PackedInt32Array(1586465063, 2093319916) index="0" unique_id=930390904]
-scale = Vector2(1, 0.35999757)
+[node name="CollisionShape2D" parent="sperm_lane5/Area2D" parent_id_path=PackedInt32Array(1586465063, 2093319916) index="0" unique_id=930390904]
+position = Vector2(0, -17)
+scale = Vector2(1, 0.34560135)
 
-[node name="sperm_lane2" parent="." unique_id=216131578 instance=ExtResource("14_0qyka")]
-position = Vector2(1056, 384)
+[node name="sperm_lane6" parent="." unique_id=1026747756 instance=ExtResource("14_0qyka")]
+position = Vector2(1045, 359)
 rotation = 3.1415927
-rows = Array[ExtResource("15_ubbif")]([SubResource("Resource_v5vna"), SubResource("Resource_jsnss"), SubResource("Resource_axkr6")])
-enemy_scene = SubResource("PackedScene_axkr6")
+rows = Array[ExtResource("15_ubbif")]([SubResource("Resource_qf7d7"), SubResource("Resource_i5gn1"), SubResource("Resource_br2dl")])
 
-[node name="CollisionShape2D" parent="sperm_lane2/Area2D" parent_id_path=PackedInt32Array(216131578, 2093319916) index="0" unique_id=930390904]
-scale = Vector2(0.59999996, 0.24000004)
-shape = SubResource("RectangleShape2D_bc7l5")
-
-[node name="sperm_lane3" parent="." unique_id=1342724648 instance=ExtResource("14_0qyka")]
-position = Vector2(1420, 646)
-rotation = 4.712389
-rows = Array[ExtResource("15_ubbif")]([SubResource("Resource_8oj68"), SubResource("Resource_bc7l5"), SubResource("Resource_3a0ak")])
-enemy_scene = SubResource("PackedScene_gc3pv")
-
-[node name="CollisionShape2D" parent="sperm_lane3/Area2D" parent_id_path=PackedInt32Array(1342724648, 2093319916) index="0" unique_id=930390904]
-scale = Vector2(0.39999992, 0.3599927)
-
-[node name="sperm_lane4" parent="." unique_id=1648456012 instance=ExtResource("14_0qyka")]
-position = Vector2(720, 579)
-rotation = 1.5707964
-rows = Array[ExtResource("15_ubbif")]([SubResource("Resource_4xnvn"), SubResource("Resource_p6v1q"), SubResource("Resource_o7tjt"), SubResource("Resource_a3cy3")])
-enemy_scene = SubResource("PackedScene_oabcx")
-
-[node name="CollisionShape2D" parent="sperm_lane4/Area2D" parent_id_path=PackedInt32Array(1648456012, 2093319916) index="0" unique_id=930390904]
-scale = Vector2(0.32000113, 0.40214306)
+[node name="CollisionShape2D" parent="sperm_lane6/Area2D" parent_id_path=PackedInt32Array(1026747756, 2093319916) index="0" unique_id=930390904]
+position = Vector2(0, -17)
+scale = Vector2(0.5894215, 0.22773893)
 
 [node name="Healing" parent="." unique_id=200780628 instance=ExtResource("25_2o5sd")]
 position = Vector2(655, 972)
@@ -909,7 +759,5 @@ data = SubResource("Resource_1v3le")
 [editable path="RoomTransition_60EUp"]
 [editable path="EnvTiles/BlueWater"]
 [editable path="EnvTiles/BG"]
-[editable path="sperm_lane"]
-[editable path="sperm_lane2"]
-[editable path="sperm_lane3"]
-[editable path="sperm_lane4"]
+[editable path="sperm_lane5"]
+[editable path="sperm_lane6"]

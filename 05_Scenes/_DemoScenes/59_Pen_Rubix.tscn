@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://bjxrdf1t11kav" path="res://02_Prefabs/Collectibles/CollectiblePickup.tscn" id="19_6fq2u"]
 [ext_resource type="Script" uid="uid://ci84dnnmaryqs" path="res://01_Scripts/Resources/CollectiblesData.gd" id="20_1rkqb"]
 [ext_resource type="Texture2D" uid="uid://c2nxglvjlgj62" path="res://03_Art/Environment/coll_art.png" id="21_shefu"]
+[ext_resource type="PackedScene" uid="uid://bo4saqorjeja" path="res://02_Prefabs/Collectibles/HealingMosquito.tscn" id="24_xcfbq"]
+[ext_resource type="Texture2D" uid="uid://hsom0bbuvkie" path="res://03_Art/_Player/char_sheet.png" id="25_jsew1"]
 
 [sub_resource type="Resource" id="Resource_s5wrv"]
 script = ExtResource("3_s5wrv")
@@ -101,6 +103,16 @@ collectible_id = "C59_2"
 display_name = "A worm"
 description = "lallaa"
 texture = SubResource("AtlasTexture_rf17o")
+metadata/_custom_type_script = "uid://ci84dnnmaryqs"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqdrj"]
+atlas = ExtResource("25_jsew1")
+region = Rect2(48, 720, 96, 96)
+
+[sub_resource type="Resource" id="Resource_m6vc5"]
+script = ExtResource("20_1rkqb")
+collectible_id = "heal_13"
+texture = SubResource("AtlasTexture_bqdrj")
 metadata/_custom_type_script = "uid://ci84dnnmaryqs"
 
 [node name="NewRoom" type="Node2D" unique_id=1910544872]
@@ -375,10 +387,10 @@ rotation = 3.1415927
 position = Vector2(468, 756)
 
 [node name="Spikes10" parent="." unique_id=1442779963 instance=ExtResource("15_5041q")]
-position = Vector2(660, 648)
+position = Vector2(648, 636)
 
 [node name="Spikes11" parent="." unique_id=313512322 instance=ExtResource("16_ihelp")]
-position = Vector2(828, 684)
+position = Vector2(840, 672)
 
 [node name="Pipes" type="Node" parent="." unique_id=1700587072]
 
@@ -789,8 +801,12 @@ scale = Vector2(2.5, 2.5)
 signal_id = 5021
 
 [node name="CollectiblePickup" parent="." unique_id=200780628 instance=ExtResource("19_6fq2u")]
-position = Vector2(828, 792)
+position = Vector2(1464, 168)
 data = SubResource("Resource_rf17o")
+
+[node name="Healing" parent="." unique_id=1744296345 instance=ExtResource("24_xcfbq")]
+position = Vector2(816, 780)
+data = SubResource("Resource_m6vc5")
 
 [connection signal="body_entered" from="EnvTiles/BlueWater/Area2D2" to="EnvTiles/BlueWater/Area2D2" method="_on_body_entered"]
 [connection signal="body_exited" from="EnvTiles/BlueWater/Area2D2" to="EnvTiles/BlueWater/Area2D2" method="_on_body_exited"]

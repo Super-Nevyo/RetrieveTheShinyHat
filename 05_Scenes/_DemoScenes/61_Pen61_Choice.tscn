@@ -348,7 +348,7 @@ puzzle_id = "switch_612"
 
 [node name="Spikes11" parent="Spikes" unique_id=1226809912 instance=ExtResource("9_1dono")]
 z_index = -1
-position = Vector2(1367, 192)
+position = Vector2(1372, 192)
 
 [node name="Spikes24" parent="Spikes" unique_id=1094872775 instance=ExtResource("9_1dono")]
 z_index = -1
@@ -383,11 +383,11 @@ rotation = 3.1415927
 
 [node name="Spikes13" parent="Spikes" unique_id=1231903395 instance=ExtResource("9_1dono")]
 z_index = -1
-position = Vector2(1416, 192)
+position = Vector2(1413, 192)
 
 [node name="Spikes14" parent="Spikes" unique_id=874227839 instance=ExtResource("9_1dono")]
 z_index = -1
-position = Vector2(647, 192)
+position = Vector2(650, 192)
 
 [node name="Spikes15" parent="Spikes" unique_id=1830881097 instance=ExtResource("9_1dono")]
 z_index = -1
@@ -395,7 +395,7 @@ position = Vector2(671, 192)
 
 [node name="Spikes16" parent="Spikes" unique_id=1351412950 instance=ExtResource("9_1dono")]
 z_index = -1
-position = Vector2(695, 192)
+position = Vector2(691, 192)
 
 [node name="Spikes10" parent="Spikes" unique_id=1031130345 instance=ExtResource("12_ucuk5")]
 z_index = -1
