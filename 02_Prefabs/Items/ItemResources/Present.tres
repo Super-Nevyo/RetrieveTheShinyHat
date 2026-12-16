@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Present" format=3 uid="uid://o8i7lrx0svtw"]
+
+[ext_resource type="Script" uid="uid://b0ydwqcr1ct60" path="res://01_Scripts/Inventory/present.gd" id="1_x8p0s"]
+[ext_resource type="Texture2D" uid="uid://d0kaqmiym3ns8" path="res://03_Art/Items/Empty.png" id="2_apwdi"]
+
+[resource]
+script = ExtResource("1_x8p0s")
+tex = ExtResource("2_apwdi")
+metadata/_custom_type_script = "uid://b0ydwqcr1ct60"
