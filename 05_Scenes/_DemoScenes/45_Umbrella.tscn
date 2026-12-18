@@ -223,7 +223,7 @@ puzzle_id = "platform_exit_w"
 [node name="Switch4" parent="." unique_id=615289113 instance=ExtResource("10_tka46")]
 position = Vector2(516, 456)
 attached_ids = Array[int]([453, 454])
-activation_amount = Array[float]([-1.0, 1.0])
+activation_amount = Array[float]([-0.5, 1.0])
 puzzle_id = "platform_exit_wb"
 
 [node name="Switch3" parent="." unique_id=1509348970 instance=ExtResource("10_tka46")]
@@ -261,8 +261,8 @@ signal_id = 453
 
 [node name="PressurePlate" parent="." unique_id=1796088267 instance=ExtResource("13_k3p3i")]
 position = Vector2(624, 720)
-attached_ids = Array[int]([451])
-activation_amount = Array[float]([1.0])
+attached_ids = Array[int]([451, 453])
+activation_amount = Array[float]([1.0, 0.5])
 
 [node name="Box" parent="." unique_id=1254739137 instance=ExtResource("14_rkxre")]
 position = Vector2(1672, 987)
