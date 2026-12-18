@@ -25,19 +25,6 @@ is_leftright_dependant = false
 box_size = Vector2(300, 100)
 metadata/_custom_type_script = "uid://8grosl4ybnac"
 
-[sub_resource type="Resource" id="Resource_wpa8k"]
-script = ExtResource("4_k8nnf")
-state_machine_state = 5
-state_machine_current_reference = "currentstate1"
-is_leftright_dependant = false
-box_position = Vector2(-500, 0)
-metadata/_custom_type_script = "uid://8grosl4ybnac"
-
-[sub_resource type="Resource" id="Resource_fgm7v"]
-script = ExtResource("5_n4xpt")
-states = Array[ExtResource("2_jknwr")]([ExtResource("6_op8lk"), SubResource("Resource_wpa8k")])
-metadata/_custom_type_script = "uid://bwwtmvsresxag"
-
 [sub_resource type="Resource" id="Resource_24fba"]
 script = ExtResource("7_5fucg")
 speaking_frames = 100
@@ -53,6 +40,19 @@ metadata/_custom_type_script = "uid://bap710rumdjav"
 [sub_resource type="Resource" id="Resource_uph83"]
 script = ExtResource("8_jknwr")
 metadata/_custom_type_script = "uid://drou8iwjjbcsj"
+
+[sub_resource type="Resource" id="Resource_wpa8k"]
+script = ExtResource("4_k8nnf")
+state_machine_state = 5
+state_machine_current_reference = "currentstate1"
+is_leftright_dependant = false
+box_position = Vector2(-500, 0)
+metadata/_custom_type_script = "uid://8grosl4ybnac"
+
+[sub_resource type="Resource" id="Resource_fgm7v"]
+script = ExtResource("5_n4xpt")
+states = Array[ExtResource("2_jknwr")]([ExtResource("6_op8lk"), SubResource("Resource_wpa8k")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
 
 [sub_resource type="Resource" id="Resource_sbqkk"]
 script = ExtResource("8_5gmkh")

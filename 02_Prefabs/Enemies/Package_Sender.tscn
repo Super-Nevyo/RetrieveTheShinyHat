@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://pmu8trx3yjf7" path="res://02_Prefabs/Enemies/ConstantStates/PresentState.tres" id="8_4f132"]
 [ext_resource type="Script" uid="uid://chdyipiax5bu8" path="res://01_Scripts/Enemys/state_machine_state.gd" id="8_g4gpf"]
 [ext_resource type="Script" uid="uid://8grosl4ybnac" path="res://01_Scripts/Enemys/Speaking/box_state_change_state.gd" id="9_g4gpf"]
+[ext_resource type="Script" uid="uid://bap710rumdjav" path="res://01_Scripts/Enemys/Speaking/speaking_state.gd" id="10_37a1c"]
 [ext_resource type="Script" uid="uid://drou8iwjjbcsj" path="res://01_Scripts/Enemys/enemy_drowned.gd" id="10_lv76e"]
 
 [sub_resource type="Resource" id="Resource_j7e1h"]
@@ -74,12 +75,23 @@ is_leftright_dependant = false
 box_size = Vector2(220, 100)
 metadata/_custom_type_script = "uid://8grosl4ybnac"
 
+[sub_resource type="Resource" id="Resource_iru5p"]
+script = ExtResource("10_37a1c")
+speaking_frames = 100
+state_machine_current_reference = "currentstatefearful"
+words_reference = "WordsAfraid"
+default_text = "AAA a criminal"
+text_position = Vector2(-200, -100)
+wiggle_period = 0.6
+metadata/_custom_type_script = "uid://bap710rumdjav"
+
 [sub_resource type="Resource" id="Resource_lv76e"]
 script = ExtResource("7_37a1c")
 current_state_ID = "currentstatefearful"
 States = Dictionary[int, ExtResource("2_b4pek")]({
 0: SubResource("Resource_qkdmu"),
-7: SubResource("Resource_t52q0")
+7: SubResource("Resource_t52q0"),
+8: SubResource("Resource_iru5p")
 })
 metadata/_custom_type_script = "uid://cms4ksi8ats4m"
 
