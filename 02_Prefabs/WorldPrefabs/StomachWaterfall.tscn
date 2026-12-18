@@ -56,7 +56,8 @@ frame_progress = 0.10671994
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("2_xgk8l")
-damage = 0.1
+damage_layer = 4
+damage = 0.001
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=833442228]
 position = Vector2(-4, -3)
