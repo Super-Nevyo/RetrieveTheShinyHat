@@ -46,7 +46,7 @@ metadata/_custom_type_script = "uid://bow7qifaxeqyp"
 script = ExtResource("9_dewvl")
 compare_to_ref = "currentreputation"
 compare = Dictionary[Variant, int]({
-2: 2
+2: 6
 })
 metadata/_custom_type_script = "uid://cpxtnwsdmitns"
 

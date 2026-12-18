@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyCompareChangeState" format=3 uid="uid://77doqpmfx06a"]
+
+[ext_resource type="Script" uid="uid://cpxtnwsdmitns" path="res://01_Scripts/Enemys/enemy_compare_change_state.gd" id="1_677dc"]
+
+[resource]
+script = ExtResource("1_677dc")
+compare_to_ref = "currentreputation"
+compare = Dictionary[Variant, int]({
+-1: 14,
+0: 6,
+1: 7,
+2: 8,
+3: 9,
+4: 10,
+5: 11,
+6: 12
+})
+metadata/_custom_type_script = "uid://cpxtnwsdmitns"

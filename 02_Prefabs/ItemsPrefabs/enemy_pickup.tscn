@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dxc7n25tpdqxv"]
+
+[ext_resource type="PackedScene" uid="uid://dbj83dtmk7hmb" path="res://02_Prefabs/ItemsPrefabs/Pickup.tscn" id="1_oem3g"]
+
+[node name="Pickup" unique_id=483234207 instance=ExtResource("1_oem3g")]

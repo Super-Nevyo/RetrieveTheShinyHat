@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://doowsess4qsyc"]
+
+[ext_resource type="Script" uid="uid://d3ebyys3svqk8" path="res://01_Scripts/Enemys/base_enemy.gd" id="1_8c3nc"]
+[ext_resource type="Script" uid="uid://bxw21dkarelou" path="res://01_Scripts/Enemys/enemy_state.gd" id="2_b4pek"]
+[ext_resource type="Texture2D" uid="uid://b4xj07x2j4dvn" path="res://03_Art/Environment/greenchar.png" id="2_sy8ru"]
+[ext_resource type="Script" uid="uid://cf6fa6iwmmiyj" path="res://01_Scripts/Enemys/enemy_null_swap_state.gd" id="3_lgghy"]
+[ext_resource type="Script" uid="uid://bwwtmvsresxag" path="res://01_Scripts/Enemys/state_splitter.gd" id="4_4f132"]
+[ext_resource type="Script" uid="uid://bow7qifaxeqyp" path="res://01_Scripts/Enemys/Speaking/repuation_receiver.gd" id="5_g4gpf"]
+[ext_resource type="Resource" uid="uid://77doqpmfx06a" path="res://02_Prefabs/Enemies/ConstantStates/TownsPersonCompareState.tres" id="6_b4pek"]
+[ext_resource type="Script" uid="uid://cms4ksi8ats4m" path="res://01_Scripts/Enemys/enemy_state_machine.gd" id="7_37a1c"]
+[ext_resource type="Resource" uid="uid://pmu8trx3yjf7" path="res://02_Prefabs/Enemies/ConstantStates/PresentState.tres" id="8_4f132"]
+[ext_resource type="Script" uid="uid://chdyipiax5bu8" path="res://01_Scripts/Enemys/state_machine_state.gd" id="8_g4gpf"]
+[ext_resource type="Script" uid="uid://8grosl4ybnac" path="res://01_Scripts/Enemys/Speaking/box_state_change_state.gd" id="9_g4gpf"]
+[ext_resource type="Script" uid="uid://bap710rumdjav" path="res://01_Scripts/Enemys/Speaking/speaking_state.gd" id="10_37a1c"]
+[ext_resource type="Script" uid="uid://drou8iwjjbcsj" path="res://01_Scripts/Enemys/enemy_drowned.gd" id="10_lv76e"]
+
+[sub_resource type="Resource" id="Resource_j7e1h"]
+script = ExtResource("3_lgghy")
+swap_to = 1
+metadata/_custom_type_script = "uid://cf6fa6iwmmiyj"
+
+[sub_resource type="Resource" id="Resource_nsk1q"]
+script = ExtResource("5_g4gpf")
+metadata/_custom_type_script = "uid://bow7qifaxeqyp"
+
+[sub_resource type="Resource" id="Resource_ldj20"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([SubResource("Resource_nsk1q"), ExtResource("6_b4pek")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_i04hx"]
+script = ExtResource("10_lv76e")
+metadata/_custom_type_script = "uid://drou8iwjjbcsj"
+
+[sub_resource type="Resource" id="Resource_1xsmk"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([ExtResource("6_b4pek")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_yf1uh"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([ExtResource("6_b4pek"), ExtResource("8_4f132")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_82vlg"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([ExtResource("6_b4pek"), ExtResource("8_4f132")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_o62tt"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([ExtResource("6_b4pek")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_rmgs0"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([ExtResource("6_b4pek")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_0afv0"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([ExtResource("6_b4pek")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_qkdmu"]
+script = ExtResource("3_lgghy")
+current_state_ID = "currentstatefearful"
+swap_to = 7
+metadata/_custom_type_script = "uid://cf6fa6iwmmiyj"
+
+[sub_resource type="Resource" id="Resource_t52q0"]
+script = ExtResource("9_g4gpf")
+state_machine_state = 8
+is_leftright_dependant = false
+box_size = Vector2(220, 100)
+metadata/_custom_type_script = "uid://8grosl4ybnac"
+
+[sub_resource type="Resource" id="Resource_iru5p"]
+script = ExtResource("10_37a1c")
+speaking_frames = 100
+state_machine_current_reference = "currentstatefearful"
+words_reference = "WordsAfraid"
+default_text = "AAA a criminal"
+text_position = Vector2(-200, -100)
+wiggle_period = 0.6
+metadata/_custom_type_script = "uid://bap710rumdjav"
+
+[sub_resource type="Resource" id="Resource_lv76e"]
+script = ExtResource("7_37a1c")
+current_state_ID = "currentstatefearful"
+States = Dictionary[int, ExtResource("2_b4pek")]({
+0: SubResource("Resource_qkdmu"),
+7: SubResource("Resource_t52q0"),
+8: SubResource("Resource_iru5p")
+})
+metadata/_custom_type_script = "uid://cms4ksi8ats4m"
+
+[sub_resource type="Resource" id="Resource_37a1c"]
+script = ExtResource("8_g4gpf")
+state_machine = SubResource("Resource_lv76e")
+current_state_ID = "currentstatefearful"
+metadata/_custom_type_script = "uid://chdyipiax5bu8"
+
+[sub_resource type="Resource" id="Resource_mxupl"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([ExtResource("6_b4pek"), SubResource("Resource_37a1c")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_ol5us"]
+script = ExtResource("4_4f132")
+states = Array[ExtResource("2_b4pek")]([ExtResource("6_b4pek")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_whf0b"]
+script = ExtResource("7_37a1c")
+States = Dictionary[int, ExtResource("2_b4pek")]({
+0: SubResource("Resource_j7e1h"),
+1: SubResource("Resource_ldj20"),
+5: SubResource("Resource_i04hx"),
+6: SubResource("Resource_1xsmk"),
+7: SubResource("Resource_yf1uh"),
+8: SubResource("Resource_82vlg"),
+9: SubResource("Resource_o62tt"),
+10: SubResource("Resource_rmgs0"),
+11: SubResource("Resource_0afv0"),
+12: SubResource("Resource_mxupl"),
+14: SubResource("Resource_ol5us")
+})
+metadata/_custom_type_script = "uid://cms4ksi8ats4m"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qsmb2"]
+radius = 32.0
+height = 86.0
+
+[node name="PackageSender" type="RigidBody2D" unique_id=1680949466]
+script = ExtResource("1_8c3nc")
+MyStateMachine = SubResource("Resource_whf0b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=130627974]
+shape = SubResource("CapsuleShape2D_qsmb2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=599676615]
+texture = ExtResource("2_sy8ru")
+region_enabled = true
+region_rect = Rect2(816, 48, 96, 96)

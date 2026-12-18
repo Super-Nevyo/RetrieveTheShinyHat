@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="StateMachineState" format=3 uid="uid://pmu8trx3yjf7"]
+
+[ext_resource type="Script" uid="uid://chdyipiax5bu8" path="res://01_Scripts/Enemys/state_machine_state.gd" id="1_ib7qc"]
+[ext_resource type="Script" uid="uid://bxw21dkarelou" path="res://01_Scripts/Enemys/enemy_state.gd" id="2_jknwr"]
+[ext_resource type="Script" uid="uid://cf6fa6iwmmiyj" path="res://01_Scripts/Enemys/enemy_null_swap_state.gd" id="3_e5gd4"]
+[ext_resource type="Script" uid="uid://8grosl4ybnac" path="res://01_Scripts/Enemys/Speaking/box_state_change_state.gd" id="4_k8nnf"]
+[ext_resource type="Script" uid="uid://bwwtmvsresxag" path="res://01_Scripts/Enemys/state_splitter.gd" id="5_n4xpt"]
+[ext_resource type="Resource" uid="uid://daeonyco8typ8" path="res://02_Prefabs/Enemies/ConstantStates/new_resource.tres" id="6_op8lk"]
+[ext_resource type="Script" uid="uid://bap710rumdjav" path="res://01_Scripts/Enemys/Speaking/speaking_state.gd" id="7_5fucg"]
+[ext_resource type="Script" uid="uid://cms4ksi8ats4m" path="res://01_Scripts/Enemys/enemy_state_machine.gd" id="8_5gmkh"]
+[ext_resource type="Script" uid="uid://drou8iwjjbcsj" path="res://01_Scripts/Enemys/enemy_drowned.gd" id="8_jknwr"]
+
+[sub_resource type="Resource" id="Resource_fs35s"]
+script = ExtResource("3_e5gd4")
+current_state_ID = "currentstate1"
+swap_to = 1
+metadata/_custom_type_script = "uid://cf6fa6iwmmiyj"
+
+[sub_resource type="Resource" id="Resource_ppmpe"]
+script = ExtResource("4_k8nnf")
+state_machine_state = 7
+state_machine_current_reference = "currentstate1"
+box_id = "mybox1"
+is_leftright_dependant = false
+box_size = Vector2(300, 100)
+metadata/_custom_type_script = "uid://8grosl4ybnac"
+
+[sub_resource type="Resource" id="Resource_24fba"]
+script = ExtResource("7_5fucg")
+speaking_frames = 100
+state_machine_state = 5
+state_machine_current_reference = "currentstate1"
+words_reference = "WordsRef"
+default_text = "Oh goodbye then..."
+text_position = Vector2(-100, -100)
+wiggle_amplitude = 0.15
+wiggle_period = 0.25
+metadata/_custom_type_script = "uid://bap710rumdjav"
+
+[sub_resource type="Resource" id="Resource_uph83"]
+script = ExtResource("8_jknwr")
+metadata/_custom_type_script = "uid://drou8iwjjbcsj"
+
+[sub_resource type="Resource" id="Resource_wpa8k"]
+script = ExtResource("4_k8nnf")
+state_machine_state = 5
+state_machine_current_reference = "currentstate1"
+is_leftright_dependant = false
+box_position = Vector2(-500, 0)
+metadata/_custom_type_script = "uid://8grosl4ybnac"
+
+[sub_resource type="Resource" id="Resource_fgm7v"]
+script = ExtResource("5_n4xpt")
+states = Array[ExtResource("2_jknwr")]([ExtResource("6_op8lk"), SubResource("Resource_wpa8k")])
+metadata/_custom_type_script = "uid://bwwtmvsresxag"
+
+[sub_resource type="Resource" id="Resource_sbqkk"]
+script = ExtResource("8_5gmkh")
+current_state_ID = "currentstate1"
+States = Dictionary[int, ExtResource("2_jknwr")]({
+0: SubResource("Resource_fs35s"),
+1: SubResource("Resource_ppmpe"),
+4: SubResource("Resource_24fba"),
+5: SubResource("Resource_uph83"),
+7: SubResource("Resource_fgm7v")
+})
+metadata/_custom_type_script = "uid://cms4ksi8ats4m"
+
+[resource]
+script = ExtResource("1_ib7qc")
+state_machine = SubResource("Resource_sbqkk")
+current_state_ID = "currentstate1"
+metadata/_custom_type_script = "uid://chdyipiax5bu8"
